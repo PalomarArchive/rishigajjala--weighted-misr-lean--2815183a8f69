@@ -2,9 +2,9 @@ import MWISR.Sampling
 import MWISR.AlgFractional
 
 /-!
-# A constant-factor approximation for maximum weight independent set of rectangles
+# The weighted clique LP and fractional coloring
 
-Rishikesh Gajjala, Pramaana Labs
+Based on the earlier LP formalization by Rishikesh Gajjala, Pramaana Labs.
 
 These statements cover the integrality gap and fractional coloring, over
 real inputs. The running time analysis for rational data is in the paper.

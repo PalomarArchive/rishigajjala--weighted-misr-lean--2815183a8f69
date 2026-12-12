@@ -13,13 +13,13 @@ open Classical Finset
 namespace MWISR
 namespace PackingLP
 
-private def masses (N : ℕ) (x : Values) : Mass :=
+def masses (N : ℕ) (x : Values) : Mass :=
   fun i => ⌊(N : ℝ) * x i⌋₊
 
-private def active (s : Family) (N : ℕ) (x : Values) : Family :=
+def active (s : Family) (N : ℕ) (x : Values) : Family :=
   s.filter (fun i => 0 < masses N x i)
 
-private lemma floor_depth {s : Family} {x : Values} {R : Rectangles}
+lemma floor_depth {s : Family} {x : Values} {R : Rectangles}
     (hx : Feas s R x) (N : ℕ) : DepthAtMost (active s N x) R (masses N x) N := by
   intro p
   have ht : active s N x ⊆ s := filter_subset _ _
@@ -37,7 +37,7 @@ private lemma floor_depth {s : Family} {x : Values} {R : Rectangles}
 
 /-- Rounding down loses at most one copy of each rectangle. The singleton
 bound on each profit and the choice N ≥ 2|s| absorb that loss. -/
-private lemma floor_gain {s : Family} {x c : Values} {R : Rectangles}
+lemma floor_gain {s : Family} {x c : Values} {R : Rectangles}
     (hc : ∀ i ∈ s, 0 ≤ c i) (hx : Optimal s R c x) {N : ℕ} (hN : 2 * s.card ≤ N) :
     (N : ℝ) * gain s c x ≤
       2 * (∑ i ∈ active s N x, (masses N x i : ℝ) * c i) := by

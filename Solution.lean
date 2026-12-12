@@ -1,18 +1,24 @@
+import Median.Table
+import Guillotine.LogBound
+import Median.Solution
+import Guillotine.Results
 import Challenge
-import MWISR
+import OpenInput.Order
+import Rounding.Limits
+import Counting.Solution
+import WeightBits.Integer
+import WeightBits.Coordinates
 
-/-! Proofs of the three propositions in Challenge.lean. -/
-
-open Classical Finset
+/-! End-to-end arithmetic checks use rational encodings only where
+bit lengths are at issue. All approximation guarantees are over ℝ. -/
 namespace MWISR
 
-theorem solveWeightedGap : WeightedGap := by
-  intro s R c x hc hx
-  obtain ⟨u, hu, hdisj, hprofit⟩ := weighted_gap s R c x hc hx.1 hx.2
-  exact ⟨u, mem_filter.mpr ⟨mem_powerset.mpr hu, hdisj⟩, hprofit⟩
+theorem enumerationCertified : Enumeration algorithm Growth.traced :=
+  ⟨fun ε s R w => congrArg Prod.fst (Growth.traced_eq ε s R w),
+   Growth.traced_polynomial⟩
 
-theorem solveFractionalCover : FractionalCover := fractional_cover
-
-theorem solveFractionalColoring : FractionalColoring := fractional_coloring
+theorem integerEnumerationCertified :
+    Enumeration integerGridAlgorithm GridMW.Points.traced :=
+  ⟨GridMW.Points.returns,GridMW.Points.polynomial⟩
 
 end MWISR

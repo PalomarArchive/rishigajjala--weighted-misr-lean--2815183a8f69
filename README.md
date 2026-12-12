@@ -1,82 +1,68 @@
-# Weighted maximum independent set of rectangles
+# A (2 + ε)-approximation for maximum weight independent set of rectangles
 
-**Rishikesh Gajjala, Pramaana Labs**
+**Rishikesh Gajjala, Rajiv Raman, Saurabh Ray**
 
-Read [Challenge.lean](Challenge.lean) to check the mathematical statements. It imports only Mathlib. It defines closed axis-parallel rectangles, the point LP and disjoint subfamilies, then states three propositions. [Solution.lean](Solution.lean) proves those propositions using the same definitions.
+Lean 4 supplement to the manuscript of 12 December 2026.
 
-The main result applies to any nonnegative real weights and any feasible point-LP solution. Some disjoint subfamily earns at least $1/2^{18}$ of the fractional weight. The same constant bounds the ratio of fractional chromatic number to clique number. The manuscript *A constant-factor approximation for maximum weight independent set of rectangles* gives the polynomial running time for rational inputs.
+The three main results are the $(2+\varepsilon)$ approximation for arbitrary nonnegative weights, the tight $\Theta(1+\log^* n)$ bound for guillotine packings, and the $2^{18}$ rounding guarantee for the clique LP. The [proof guide](VERIFICATION.md) relates the manuscript sections to the Lean modules.
 
-## Checking the statements alone
+## Start with the statements
 
-Install [elan](https://github.com/leanprover/elan), clone this repository, and run the following commands in its root. Lean 4.33.0 and Mathlib v4.33.0 are pinned. The first run fetches dependencies.
+[Challenge.lean](Challenge.lean) contains the rectangle model, the objectives for Theorems 1 and 3, and the definition of the enumeration guarantee. It imports only Mathlib. [GuillotineStatement.lean](GuillotineStatement.lean) contains the geometric definitions and Theorem 2. Its only project import is `Challenge`. Neither file contains a proof of a result from the paper.
+
+[Check.lean](Check.lean) applies these specifications to the actual functions defined in the development and prints the axioms of the resulting theorems. [Solution.lean](Solution.lean) is the root of the proof.
+
+| Paper | Specification | Lean theorem to check |
+| --- | --- | --- |
+| Theorem 1, arbitrary nonnegative weights | `MWISR.Approximation MWISR.tableAlgorithm` | [`MWISR.tableCertified`](Median/Table.lean) |
+| Theorem 1, interior conflicts | `MWISR.InteriorApproximation MWISR.interiorTableAlgorithm` | [`MWISR.interiorTableCertified`](Median/Table.lean) |
+| Theorem 1, polynomial enumeration for fixed ε | `MWISR.Enumeration MWISR.tableAlgorithm MWISR.tableEnumeration` | [`MWISR.tableEnumerationCertified`](Median/Table.lean) |
+| Theorem 2, the ordinary dynamic program, the partition and both ratio bounds | `Guillotine.LogStarBound Guillotine.best` | [`Guillotine.logStarCertified`](Guillotine/LogBound.lean) |
+| Theorem 2, strict cuts on labelled closed inputs | `Guillotine.ClosedRatio Guillotine.closedBest` | [`Guillotine.closedRatioCertified`](Guillotine/Closed.lean) |
+| Theorem 3, rounding | `MWISR.LPApproximation MWISR.lpAlgorithm` | [`MWISR.lpCertified`](Rounding/Solution.lean) |
+| Theorem 3, integrality gap | `MWISR.WeightedGap` | [`MWISR.solveWeightedGap`](LPResult.lean) |
+| Corollary 33 | `MWISR.FractionalColoring` | [`MWISR.solveFractionalColoring`](LPResult.lean) |
+
+The comparison packing in Theorem 1 and the fractional vector in Theorem 3 are quantified **after** the output has been specified. Neither one is an argument to the respective algorithm. Theorem 2 uses one partition for all assignments of weights.
+
+## Check the statements alone
+
+With Elan installed, run these commands from the root of the project. The first fetches just the dependencies used by the statements. The second checks the definitions and statements without importing the proofs.
 
 ```sh
-lake exe cache get $(grep '^import Mathlib\.' Challenge.lean | cut -d' ' -f2)
-lake build Challenge
+lake exe cache get $(grep -h '^import Mathlib\.' Challenge.lean GuillotineStatement.lean | cut -d' ' -f2 | sort -u)
+lake build Challenge GuillotineStatement
 ```
 
-This checks only the statement file and its dependencies. The proofs are checked separately.
+## Check the proofs
 
-## Checking the proofs
+The project pins Lean 4.33.0 and Mathlib v4.33.0. The manifest fixes the dependency commits. From the root directory, run
 
 ```sh
-lake exe cache get $(grep -h '^import Mathlib\.' Challenge.lean MWISR/*.lean | cut -d' ' -f2 | sort -u)
+lake exe cache get $(cat mathlib-modules.txt)
+sh verify.sh
+```
+
+The first command fetches the cache for the imported Mathlib modules and their dependencies. With dependencies and their compiled files already present, only the second command is needed. To inspect the steps individually, run
+
+```sh
 lake build Solution
-lake env lean Check.lean
-lake env leanchecker -v Challenge MWISR Solution
+lake env lean -DwarningAsError=true Check.lean
+lake env leanchecker -v --fresh Solution
 ```
 
-The cache commands use a POSIX shell. The simpler `lake exe cache get` also works and fetches more of Mathlib. The project pins dependencies in `lake-manifest.json`. No local paths or compiled project files are required.
+The last command replays the declarations in a fresh environment. On a machine with limited memory, setting `LEAN_NUM_THREADS=2` reduces parallelism. [CHECKED.txt](CHECKED.txt) records the checks for this distribution. [VERIFICATION.md](VERIFICATION.md) describes the correspondence with the proof, the conventions and the scope of the running-time analysis.
 
-For a full replay from an empty environment, run `lake env leanchecker -v --fresh Solution`.
+## What is formalized
 
-The last two commands in the block inspect the public statements and replay the declarations with Lean's kernel. The expected axiom set for each challenge solution and each underlying theorem is `[propext, Classical.choice, Quot.sound]`. In particular, no placeholder proof or unproved geometric or rounding lemma is needed. The replay uses the same Lean kernel that checks the original proofs.
+The proofs quantify over real coordinates and real nonnegative weights. The labelled model permits repetitions, segments and points when a shared boundary is a conflict. The interior convention requires positive area. For fixed positive ε the development bounds the number of specified table entries and search choices by a polynomial. Separate lemmas bound several integer encodings for rational weights.
 
-## Statements and proofs
+The code is a mathematical specification. It uses classical choice for finite selections and, in the LP branch, an optimal fractional solution. It provides no extracted executable, verified LP implementation or count of all bit operations. The paper explains how to implement the finite selections deterministically and accounts for bit complexity.
 
-| Proposition in [Challenge.lean](Challenge.lean) | Proof in [Solution.lean](Solution.lean) | Theorem in [MWISR.lean](MWISR.lean) |
-|---|---|---|
-| `WeightedGap` | `solveWeightedGap` | `weighted_gap` |
-| `FractionalCover` | `solveFractionalCover` | `fractional_cover` |
-| `FractionalColoring` | `solveFractionalColoring` | `fractional_coloring` |
+The main approximation uses median lines. A second construction using integer scores is documented in [Grid-without-LP.md](Grid-without-LP.md). It uses the LP bound only in its analysis.
 
-* `MWISR.weighted_gap` quantifies over a finite index set, closed rectangles with real coordinates, real nonnegative weights, and every feasible point-LP vector. It produces a subset of the input with no common point between distinct selected rectangles. Its weight multiplied by 262144 is at least the LP vector's value. The proof first optimizes on the full instance.
-* `MWISR.fractional_cover` covers any feasible LP demand vector by nonnegative weights on actual packings of total weight at most 262144. The proof uses a minimum of squared coverage deficits.
-* `MWISR.fractional_coloring` takes a bound ω on the size of every clique and covers every rectangle by packings of total weight at most 262144ω. Coverage at each rectangle is at least one.
+## Sources and acknowledgments
 
-In [Challenge.lean](Challenge.lean), an index is a natural number. All substantive quantifiers are restricted to the given finite family. Rectangles are pairs of real closed intervals with ordered endpoints. Different indices can have identical data. Both intervals can have length zero. `Box.Hit` uses weak inequalities at both ends. `Box.Meets` means that there exists a common point. The feasibility condition `Feas` quantifies over the entire real plane. There are no constraints on aspect ratios, input depth, or weight ratios.
+The [earlier LP formalization](https://github.com/rishigajjala/weighted-misr-lean/tree/ebbcefd45ae97912fe4a948ba6ad9845ebc11258) remains available. [LP notes](LP-notes.md) give the notation and file map for that argument. The LP proof adapts Sections 3–5 of Shira Zerbib’s [*A linear bound for piercing axis-parallel rectangles*](https://hexagonmath.org/pdf/2612.01301v1). The lower bound for the guillotine program uses the construction of Gajjala, Raman and Ray in [*Guillotine cuts for rectangle packings and independent sets*](https://arxiv.org/abs/2612.06102). All the required Lean modules are included.
 
-## Dependency map
-
-| Manuscript step | Files in `MWISR/` |
-|---|---|
-| Intermediate definitions and statements | `Base`, `Interface` |
-| Real optimum, replacement inequality, integer masses | `AlgOptimal`, `AlgNested`, `Algorithm` |
-| Labels, witnesses, scale assignment, local depth and crossing bound | `GeoBasic`, `GeoLabels`, `GeoRemoval`, `GeoCrossings`, `Geometry` |
-| Classification of intersections | `GeoPairs` |
-| Construction and bounds for the portions | `ShareGeometry`, `ShareLoad`, `ShareStep`, `ShareStages`, `Shares` |
-| Common sign and position | `TickDefs`, `TickSingle`, `Ticks` |
-| Per-pair coverage and the four sums | `ChargeDefs`, `ChargePair`, `ChargeCover`, `ChargeSum`, `ChargeOuter`, `ChargeGlobal` |
-| Scaling and averaging, unconditional sampling statement | `Average`, `Sampling` |
-| Rounding and deletion | `AlgRound`, `Algorithm` |
-| Fractional cover and coloring | `AlgCover`, `AlgFractional` |
-
-In particular, `TargetBound` is an intermediate proposition defined in `Base` and proved as `MWISR.sampling`. The final theorem has no hypothesis requiring the reader to supply it. Similarly `MWISR.geometry` and `MWISR.shares_exist` construct the two intermediate certificates.
-
-## Notation
-
-| Manuscript | Lean | Meaning |
-|---|---|---|
-| $w_R$ | `c i` | Weight of rectangle $R$ with index $i$ |
-| $x_R$ | `x i` | Fraction in the point LP |
-| $m_R$ | `m i` | Integer mass after scaling and rounding |
-| $V, W$ | `w`, `W` | Scales, both powers of four |
-| $+$ | `true` | Vertical direction |
-
-The development establishes mathematical existence. It does not extract executable machine code, formalize the complexity of linear programming, or prove a running-time bound inside Lean.
-
-## Attribution
-
-The proof adapts Shira Zerbib’s [*A linear bound for piercing axis-parallel rectangles*](https://hexagonmath.org/pdf/2612.01301v1), Sections 3–5. Her Lemmas 6 and 7 and estimate (4) give the geometric ingredients. Her Lemmas 9 and 10 give the double count and the allocation argument. Her Lemma 8 bounds intersecting pairs. The weighted extension uses an LP replacement argument, an endpoint condition for directed intersections and a separate estimate for contained rectangles. The scale test here uses the full family at each scale.
-
-OpenAI’s Codex proposed the weighted extension and assisted in developing and checking the proof and writing the Lean formalization.
+OpenAI’s ChatGPT was used to develop the proofs and prepare the manuscript. OpenAI’s Codex assisted with the Lean formalization.

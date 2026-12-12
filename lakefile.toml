@@ -1,4 +1,4 @@
-name = "weighted_misr"
+name = "weighted_rectangle_approximation"
 defaultTargets = ["Solution"]
 
 [[require]]
@@ -8,10 +8,109 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.0"
 
 [[lean_lib]]
+name = "AxisParallelGuillotineCuts"
+
+[[lean_lib]]
+name = "Bands"
+
+[[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "CoarseGrid"
+
+[[lean_lib]]
+name = "Counting"
+
+[[lean_lib]]
+name = "CutGeometry"
+
+[[lean_lib]]
+name = "Decay"
+
+[[lean_lib]]
+name = "Double"
+
+[[lean_lib]]
+name = "Faces"
+
+[[lean_lib]]
+name = "Global"
+
+[[lean_lib]]
+name = "Glue"
+
+[[lean_lib]]
+name = "GridChallenge"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Guillotine"
+
+[[lean_lib]]
+name = "GuillotineStatement"
+
+[[lean_lib]]
+name = "Inner"
+
+[[lean_lib]]
+name = "LPGrid"
+
+[[lean_lib]]
+name = "LPResult"
+
+[[lean_lib]]
+name = "LPShare"
+
+[[lean_lib]]
+name = "Layer"
+
+[[lean_lib]]
+name = "Library"
+
+[[lean_lib]]
+name = "LibraryChallenge"
 
 [[lean_lib]]
 name = "MWISR"
 
 [[lean_lib]]
+name = "Markers"
+
+[[lean_lib]]
+name = "Median"
+
+[[lean_lib]]
+name = "Net"
+
+[[lean_lib]]
+name = "OpenInput"
+
+[[lean_lib]]
+name = "Rounding"
+
+[[lean_lib]]
+name = "Separator"
+
+[[lean_lib]]
+name = "Short"
+
+[[lean_lib]]
+name = "Small"
+
+[[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Support"
+
+[[lean_lib]]
+name = "Sweep"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "WeightBits"

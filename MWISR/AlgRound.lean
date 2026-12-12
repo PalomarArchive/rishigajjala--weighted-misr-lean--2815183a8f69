@@ -42,37 +42,56 @@ private lemma score_affine (s : Family) (R : Rectangles) (c z : Values) (i : ℕ
   rw [g, l]
   ring
 
+/-- Fix one coordinate, comparing just two scores. -/
+def endpoint (s : Family) (R : Rectangles) (c z : Values) (i : ℕ) : ℝ :=
+  if score s R c (setCoord z i 0) ≤ score s R c (setCoord z i 1) then 1 else 0
+
 private lemma round_one (s : Family) (R : Rectangles) (c z : Values) (i : ℕ)
     (hi : 0 ≤ z i ∧ z i ≤ 1) :
-    ∃ t : ℝ, (t = 0 ∨ t = 1) ∧ score s R c z ≤ score s R c (setCoord z i t) := by
+    let t := endpoint s R c z i
+    (t = 0 ∨ t = 1) ∧ score s R c z ≤ score s R c (setCoord z i t) := by
   have he := score_affine s R c z i
-  rcases le_total (score s R c (setCoord z i 0)) (score s R c (setCoord z i 1)) with h | h
-  · refine ⟨1, Or.inr rfl, ?_⟩
-    linarith only [he, mul_le_mul_of_nonneg_left h (sub_nonneg.mpr hi.2)]
-  · refine ⟨0, Or.inl rfl, ?_⟩
-    linarith only [he, mul_le_mul_of_nonneg_left h hi.1]
+  unfold endpoint
+  split
+  next h =>
+    exact ⟨Or.inr rfl, by
+      linarith only [he, mul_le_mul_of_nonneg_left h (sub_nonneg.mpr hi.2)]⟩
+  next h =>
+    exact ⟨Or.inl rfl, by
+      linarith only [he, mul_le_mul_of_nonneg_left (le_of_not_ge h) hi.1]⟩
 
-/-- Round on u while preserving all coordinates outside u. -/
+/-- The list is processed from right to left. -/
+def fixList (s : Family) (R : Rectangles) (c z : Values) : List ℕ → Values
+  | [] => z
+  | i :: u =>
+    let y := fixList s R c z u
+    setCoord y i (endpoint s R c y i)
+
 private lemma round_all (s : Family) (R : Rectangles) (c z : Values)
-    (hz : ∀ i ∈ s, 0 ≤ z i ∧ z i ≤ 1) (u : Family) (hu : u ⊆ s) :
-    ∃ y : Values, (∀ i ∈ u, y i = 0 ∨ y i = 1) ∧
+    (hz : ∀ i ∈ s, 0 ≤ z i ∧ z i ≤ 1) (u : List ℕ) (hu : ∀ i ∈ u, i ∈ s) :
+    let y := fixList s R c z u
+    (∀ i ∈ u, y i = 0 ∨ y i = 1) ∧
       (∀ i ∉ u, y i = z i) ∧ score s R c z ≤ score s R c y := by
-  induction u using Finset.induction_on with
-  | empty => exact ⟨z, by simp, by simp, le_rfl⟩
-  | @insert i u hi ih =>
-    obtain ⟨y, hy, hsame, hscore⟩ := ih (Subset.trans (subset_insert i u) hu)
+  induction u with
+  | nil => exact ⟨by simp, by simp [fixList], le_rfl⟩
+  | cons i u ih =>
+    let y := fixList s R c z u
+    obtain ⟨hy,hsame,hscore⟩ := ih (fun j m => hu j (List.mem_cons_of_mem _ m))
     have hiy : 0 ≤ y i ∧ y i ≤ 1 := by
-      rw [hsame i hi]
-      exact hz i (hu (mem_insert_self i u))
-    obtain ⟨t, ht, hs⟩ := round_one s R c y i hiy
-    refine ⟨setCoord y i t, ?_, ?_, hscore.trans hs⟩
+      by_cases m : i ∈ u
+      · rcases hy i m with e|e <;> simp [y,e]
+      · have e : y i = z i := hsame i m
+        rw [e]
+        exact hz i (hu i (List.mem_cons_self ..))
+    obtain ⟨ht,hs⟩ := round_one s R c y i hiy
+    rw [fixList]
+    refine ⟨?_, ?_, hscore.trans hs⟩
     · intro j hj
-      rcases mem_insert.mp hj with rfl | hju
-      · simpa [setCoord] using ht
-      · have hji : j ≠ i := fun h => hi (h ▸ hju)
-        simpa [setCoord, hji] using hy j hju
+      by_cases e : j = i
+      · simpa [setCoord,e,y] using ht
+      · simpa [setCoord,e] using hy j ((List.mem_cons.mp hj).resolve_left e)
     · intro j hj
-      simp only [mem_insert, not_or] at hj
+      simp only [List.mem_cons, not_or] at hj
       simpa [setCoord, hj.1] using hsame j hj.2
 
 private def cheaper (c : Values) (e : ℕ × ℕ) : ℕ :=
@@ -85,13 +104,22 @@ private lemma cheaper_profit (c : Values) (e : ℕ × ℕ) :
   · exact (min_eq_left ‹_›).symm
   · exact (min_eq_right (le_of_not_ge ‹_›)).symm
 
-/-- Rounding, then deleting a cheaper endpoint of every conflict. -/
-theorem extract (s : Family) (R : Rectangles) (c z : Values)
+/-- Round in an input order, then discard cheaper endpoints. -/
+def produce (s : Family) (R : Rectangles) (c z : Values) : Family :=
+  let y := fixList s R c z s.toList
+  let t := s.filter (fun i => y i = 1)
+  let E := (edges s R).filter (fun e => y e.1 = 1 ∧ y e.2 = 1)
+  t \ E.image (cheaper c)
+
+theorem produce_ok (s : Family) (R : Rectangles) (c z : Values)
     (hc : ∀ i ∈ s, 0 ≤ c i) (hz : ∀ i ∈ s, 0 ≤ z i ∧ z i ≤ 1) :
-    ∃ u : Family, u ⊆ s ∧
+    let u := produce s R c z
+    u ⊆ s ∧
       (∀ i ∈ u, ∀ j ∈ u, i ≠ j → ¬(R i).Meets (R j)) ∧
       gain s c z - loss s R c z ≤ ∑ i ∈ u, c i := by
-  obtain ⟨y, hy, _, hs⟩ := round_all s R c z hz s (Subset.refl s)
+  let y := fixList s R c z s.toList
+  obtain ⟨h, _, hs⟩ := round_all s R c z hz s.toList (fun _ m => mem_toList.mp m)
+  have hy (i) (hi : i ∈ s) : y i = 0 ∨ y i = 1 := h i (mem_toList.mpr hi)
   let t := s.filter (fun i => y i = 1)
   let E := (edges s R).filter (fun e => y e.1 = 1 ∧ y e.2 = 1)
   let d := E.image (cheaper c)
@@ -135,7 +163,7 @@ theorem extract (s : Family) (R : Rectangles) (c z : Values)
     split at hc'
     · exact hid hc'
     · exact hjd hc'
-  refine ⟨t \ d, fun _ hi => ht (mem_sdiff.mp hi).1, ?_, ?_⟩
+  refine ⟨fun _ hi => ht (mem_sdiff.mp hi).1, ?_, ?_⟩
   · intro i hi j hj hne hm
     rcases lt_or_gt_of_ne hne with h | h
     · exact ho i hi j hj h hm
@@ -143,7 +171,15 @@ theorem extract (s : Family) (R : Rectangles) (c z : Values)
       exact ho j hj i hi h ⟨p, hpj, hpi⟩
   · refine hs.trans ?_
     unfold score
+    change gain s c y - loss s R c y ≤ ∑ i ∈ t \ d, c i
     rw [hg, sum_sdiff_eq_sub hd]
     exact sub_le_sub_left hd' _
+
+theorem extract (s : Family) (R : Rectangles) (c z : Values)
+    (hc : ∀ i ∈ s, 0 ≤ c i) (hz : ∀ i ∈ s, 0 ≤ z i ∧ z i ≤ 1) :
+    ∃ u : Family, u ⊆ s ∧
+      (∀ i ∈ u, ∀ j ∈ u, i ≠ j → ¬(R i).Meets (R j)) ∧
+      gain s c z - loss s R c z ≤ ∑ i ∈ u, c i :=
+  ⟨produce s R c z,produce_ok s R c z hc hz⟩
 
 end MWISR.Extraction

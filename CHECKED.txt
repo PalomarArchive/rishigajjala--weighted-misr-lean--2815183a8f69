@@ -1,0 +1,83 @@
+tableCertified : Approximation tableAlgorithm
+interiorTableCertified : InteriorApproximation interiorTableAlgorithm
+tableEnumerationCertified : Enumeration tableAlgorithm tableEnumeration
+medianCertified : Approximation medianAlgorithm
+medianRankedCertified : Approximation medianRankedAlgorithm
+medianInteriorCertified : InteriorApproximation medianInteriorAlgorithm
+medianEnumerationCertified : Enumeration medianAlgorithm GridMW.LineCover.traced
+certified : Approximation algorithm
+lpCertified : LPApproximation lpAlgorithm
+solveWeightedGap : WeightedGap
+solveFractionalCover : FractionalCover
+solveFractionalColoring : FractionalColoring
+interiorCertified : InteriorApproximation interiorAlgorithm
+interiorLPCertified : InteriorLPApproximation interiorLPAlgorithm
+rankedCertified : Approximation rankedAlgorithm
+rankedLPCertified : LPApproximation rankedLPAlgorithm
+integerGridCertified : Approximation integerGridAlgorithm
+enumerationCertified : Enumeration algorithm Growth.traced
+integerEnumerationCertified : Enumeration integerGridAlgorithm GridMW.Points.traced
+logStarCertified : LogStarBound best
+closedBestCertified : ClosedDP closedBest
+closedRatioCertified : ClosedRatio closedBest
+strictOptimalLoss : StrictExample best
+partition : PartitionTheorem
+weighted : WeightTheorem
+bestCertified : GuillDP best
+ratioCertified : GuillRatio best
+optimalLoss : TightExample best
+sharp : Sharpness
+coloring : ColoringTheorem
+'MWISR.tableCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.interiorTableCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.tableEnumerationCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.medianCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.medianRankedCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.medianInteriorCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.medianEnumerationCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.lpCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.solveWeightedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.solveFractionalCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.solveFractionalColoring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.interiorCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.interiorLPCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.rankedCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.rankedLPCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.integerGridCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.enumerationCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.integerEnumerationCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.tabulatedLocal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.tableUpdates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.tableOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.logStar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.closedLogStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.closedBest_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.StrictRank.sep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.StrictRank.colors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.logStarCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.closedBestCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.closedRatioCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.strictOptimalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.bestCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.ratioCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.optimalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.GridDP.grid_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guillotine.GridDP.total_menu_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.LineCover.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.LineCover.bit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.sameOrderMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.OpenInput.SameOrder.outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.PackingLP.solve_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.PackingLP.precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.PackingLP.score_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.LPShare.Encoding.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.WeightBits.polynomial_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.WeightBits.visit_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.WeightBits.integer_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.WeightBits.build_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridMW.WeightBits.block_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
