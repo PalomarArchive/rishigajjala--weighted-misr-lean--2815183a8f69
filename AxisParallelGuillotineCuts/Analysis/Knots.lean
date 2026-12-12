@@ -1,13 +1,17 @@
-import AxisParallelGuillotineCuts.Analysis.Transport
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Transport
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section
 
 /-- Fix a half-line and scale distances above its endpoint by a positive factor. -/
-private def stretchFrom (a t x : ℝ) : ℝ :=
+def stretchFrom (a t x : ℝ) : ℝ :=
   if x ≤ a then x else a + t * (x-a)
 
 private lemma stretch_le {a t x : ℝ} (ht : 0 < t) : stretchFrom a t x ≤ a ↔ x ≤ a := by
@@ -17,7 +21,7 @@ private lemma stretch_le {a t x : ℝ} (ht : 0 < t) : stretchFrom a t x ≤ a �
     simp [stretchFrom,hx]
     linarith
 
-private lemma stretch_strict (a t : ℝ) (ht : 0 < t) : StrictMono (stretchFrom a t) := by
+lemma stretch_strict (a t : ℝ) (ht : 0 < t) : StrictMono (stretchFrom a t) := by
   intro x y xy
   by_cases hy : y ≤ a
   · have hx := xy.le.trans hy
@@ -25,15 +29,15 @@ private lemma stretch_strict (a t : ℝ) (ht : 0 < t) : StrictMono (stretchFrom 
   by_cases hx : x ≤ a
   · exact lt_of_le_of_lt (by simp [stretchFrom,hx])
       (lt_of_not_ge (fun bad => hy ((stretch_le ht).mp bad)))
-  · simp only [stretchFrom, if_neg hx, if_neg hy, add_lt_add_iff_left]
+  · simp only [stretchFrom, ite_eq_right hx, ite_eq_right hy, add_lt_add_iff_left]
     exact mul_lt_mul_of_pos_left (sub_lt_sub_right xy a) ht
 
-private lemma stretch_cancel (a t x : ℝ) (ht : 0 < t) :
+lemma stretch_cancel (a t x : ℝ) (ht : 0 < t) :
     stretchFrom a t⁻¹ (stretchFrom a t x) = x := by
   by_cases hx : x ≤ a
   · simp [stretchFrom,hx]
   · have hn : ¬ stretchFrom a t x ≤ a := fun h => hx ((stretch_le ht).mp h)
-    rw [stretchFrom, if_neg hn]
+    rw [stretchFrom, ite_eq_right hn]
     simp [stretchFrom,hx,ht.ne']
 
 def stretchIso (a t : ℝ) (ht : 0 < t) : ℝ ≃o ℝ where
@@ -43,7 +47,7 @@ def stretchIso (a t : ℝ) (ht : 0 < t) : ℝ ≃o ℝ where
   right_inv x := by simpa using stretch_cancel a t⁻¹ x (inv_pos.mpr ht)
   map_rel_iff' := (stretch_strict a t ht).le_iff_le
 
-private def shiftIso (t : ℝ) : ℝ ≃o ℝ where
+def shiftIso (t : ℝ) : ℝ ≃o ℝ where
   toFun x := x + t
   invFun y := y - t
   left_inv x := by simp
@@ -79,7 +83,7 @@ theorem interpolate_knots (knots : List (ℝ × ℝ))
       intro p hp
       rcases List.mem_cons.mp hp with rfl | hp
       · change stretchFrom b.2 t (f _) = _
-        rw [stretchFrom,if_neg (not_le_of_gt img)]
+        rw [stretchFrom,ite_eq_right (not_le_of_gt img)]
         dsimp [t]
         field_simp [ne_of_gt (sub_pos.mpr img)]
         ring

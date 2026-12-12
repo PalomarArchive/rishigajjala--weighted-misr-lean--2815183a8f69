@@ -1,4 +1,8 @@
-import Markers.Dual
+module
+
+public import Markers.Dual
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

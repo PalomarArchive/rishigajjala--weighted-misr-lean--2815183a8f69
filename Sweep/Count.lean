@@ -1,4 +1,8 @@
-import Sweep.Runs
+module
+
+public import Sweep.Runs
+
+@[expose] public section
 
 /-!
 # Counting the runs

@@ -1,4 +1,8 @@
-import Sweep.Gaps
+module
+
+public import Sweep.Gaps
+
+@[expose] public section
 
 /-!
 # Maximal runs between two persistent vertical guards

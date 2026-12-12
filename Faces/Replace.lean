@@ -1,4 +1,8 @@
-import Faces.Layer
+module
+
+public import Faces.Layer
+
+@[expose] public section
 
 /-! An actual child state stores one permitted original occupant at each
 marked cell. Pairwise compatibility is enough to combine arbitrary fillings. -/

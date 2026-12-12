@@ -1,4 +1,8 @@
-import Guillotine.ForestState
+module
+
+public import Guillotine.ForestState
+
+@[expose] public section
 
 /-!
 # Assigning a row to a signed cut

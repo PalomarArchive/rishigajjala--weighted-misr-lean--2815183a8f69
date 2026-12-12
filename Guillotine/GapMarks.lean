@@ -1,4 +1,8 @@
-import Guillotine.Interface
+module
+
+public import Guillotine.Interface
+
+@[expose] public section
 
 /-!
 Black marks delimit open strips. We only need to compare strip positions,
@@ -153,7 +157,7 @@ lemma make_medians {B R : Finset ℝ} (d : Disjoint B R) :
       have n : (cell B R z).Nonempty := ⟨z,mem_filter.mpr ⟨hz,Same.refl _ _⟩⟩
       have s : Median (sel (cell B R z)) (cell B R z) := by
         unfold sel
-        rw [dif_pos n]
+        rw [dite_eq_left n]
         exact (median_exists n).choose_spec
       refine ⟨_,mem_filter.mpr ⟨(mem_filter.mp s.1).1,?_⟩,s⟩
       rw [← (mem_filter.mp s.1).2.cell_eq R]

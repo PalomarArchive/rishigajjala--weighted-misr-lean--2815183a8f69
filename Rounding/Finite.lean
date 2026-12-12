@@ -1,7 +1,11 @@
-import MWISR.Algorithm
-import MWISR.Sampling
-import Challenge
-import LPShare.Solution
+module
+
+public import MWISR.Algorithm
+public import MWISR.Sampling
+public import RectangleModel
+public import LPShare.Solution
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section
@@ -45,7 +49,7 @@ lemma copies_upper (s : Family) : copies s ≤ 8*s.card+1 := by
   · simp [copies,passes,h]
   have q : 1 < 2*s.card := by omega
   have t : 0 < passes s := Nat.clog_pos (by decide) q
-  have k : 4^(passes s).pred < 2*s.card := Nat.pow_pred_clog_lt_self (by decide) q
+  have k : 4^(passes s).pred < 2*s.card := Nat.pow_pred_clog_lt_self 4 q
   unfold copies
   have p : 4^passes s = 4^(passes s).pred*4 := by
     rw [← pow_succ,← Nat.succ_eq_add_one,Nat.succ_pred_eq_of_pos t]

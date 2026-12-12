@@ -1,4 +1,8 @@
-import Bands.Endpoints
+module
+
+public import Bands.Endpoints
+
+@[expose] public section
 
 /-!
 # A local accounting proof of the box count

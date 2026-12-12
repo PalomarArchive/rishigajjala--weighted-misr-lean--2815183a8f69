@@ -1,4 +1,8 @@
-import Global.Bounds
+module
+
+public import Global.Bounds
+
+@[expose] public section
 
 /-!
 # Finite weighted anchor selection
@@ -70,7 +74,7 @@ lemma chooseMass_accurate (hc : 0 < c) (n : ℕ) (hw : ∀ i ∈ U, 0 ≤ w i)
       have cert : Accurate x w c V A := ih (fun _ m => hw _ (vsub m)) (by omega)
       rw [chooseMass]
       dsimp only
-      rw [dif_pos e]
+      rw [dite_eq_left e]
       change Accurate x w c U (insert z A)
       constructor
       · exact insert_subset a (cert.sub.trans (image_mono x vsub))
@@ -97,7 +101,7 @@ lemma chooseMass_accurate (hc : 0 < c) (n : ℕ) (hw : ∀ i ∈ U, 0 ≤ w i)
           exact cert.gap _ (fun ⟨_,m,h⟩ => clear ⟨_,mem_insert_of_mem m,h⟩)
     · rw [chooseMass]
       dsimp only
-      rw [dif_neg e]
+      rw [dite_eq_right e]
       refine ⟨empty_subset _,?_,?_⟩
       · simp only [card_empty,Nat.cast_zero,zero_mul]
         exact sum_nonneg hw
@@ -120,7 +124,7 @@ lemma pick_nonempty (hc : 0 < c) (hw : ∀ i ∈ U, 0 ≤ w i)
   unfold pick
   rw [hn,chooseMass]
   dsimp only
-  rw [dif_pos ne]
+  rw [dite_eq_left ne]
   exact insert_nonempty _ _
 
 end GridMW.CoarseBuild

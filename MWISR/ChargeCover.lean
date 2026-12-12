@@ -1,4 +1,8 @@
-import MWISR.ChargePair
+module
+
+public import MWISR.ChargePair
+
+@[expose] public section
 
 /-! Classify pairs by scale and orientation. At equal scales a corner
 owner can be chosen first. If neither direction has a corner, choose the

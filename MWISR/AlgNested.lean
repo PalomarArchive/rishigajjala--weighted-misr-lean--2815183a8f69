@@ -1,4 +1,8 @@
-import MWISR.AlgOptimal
+module
+
+public import MWISR.AlgOptimal
+
+@[expose] public section
 
 /-!
 A comparison on the support of an optimum. To bound a family inside i,
@@ -11,7 +15,7 @@ open Classical Finset
 namespace MWISR.PackingLP
 
 /-- Multiplicity on a subfamily, extended by zero to the input family. -/
-private def extendMass (u : Family) (m : Mass) : Values :=
+def extendMass (u : Family) (m : Mass) : Values :=
   fun j => if j ∈ u then (m j : ℝ) else 0
 
 private lemma mass_profit {u s : Family} (hus : u ⊆ s) (m : Mass) (c : Values) :
@@ -37,7 +41,7 @@ private lemma mass_load {u s : Family} (hus : u ⊆ s) (m : Mass)
 
 /-- Scale each inner multiplicity by k and remove the old contribution at i.
 This definition also handles an inner family that contains i itself. -/
-private def replace (x : Values) (i : ℕ) (u : Family) (m : Mass) (k : ℝ) : Values :=
+def replace (x : Values) (i : ℕ) (u : Family) (m : Mass) (k : ℝ) : Values :=
   fun j => (x j - if j = i then x i else 0) + k * extendMass u m j
 
 private lemma replacement_feasible {s u : Family} {R : Rectangles}
@@ -53,12 +57,12 @@ private lemma replacement_feasible {s u : Family} {R : Rectangles}
     apply add_nonneg _ (mul_nonneg hk hm)
     by_cases hji : j = i
     · simp [hji]
-    · simpa only [if_neg hji, sub_zero] using hx.1 j hj
+    · simpa only [ite_eq_right hji, sub_zero] using hx.1 j hj
   · intro p
     unfold replace
     rw [sum_add_distrib, sum_sub_distrib, sum_ite_eq', ← mul_sum, mass_load hus]
     by_cases hpi : (R i).Hit p
-    · rw [if_pos (mem_filter.mpr ⟨hi, hpi⟩)]
+    · rw [ite_eq_left (mem_filter.mpr ⟨hi, hpi⟩)]
       have he : ((∑ j ∈ u with (R j).Hit p, m j : ℕ) : ℝ) ≤ (h : ℝ) := by
         exact_mod_cast hd p
       have hle := mul_le_mul_of_nonneg_left he hk
@@ -71,7 +75,7 @@ private lemma replacement_feasible {s u : Family} {R : Rectangles}
         exact hpi (hin j hju p hpj)
       have hni : i ∉ s.filter (fun j => (R j).Hit p) :=
         fun hmem => hpi (mem_filter.mp hmem).2
-      rw [if_neg hni, hempty, sum_empty, Nat.cast_zero, mul_zero, sub_zero, add_zero]
+      rw [ite_eq_right hni, hempty, sum_empty, Nat.cast_zero, mul_zero, sub_zero, add_zero]
       exact hx.2 p
 
 private lemma replacement_profit {s u : Family} (c x : Values) {i : ℕ}

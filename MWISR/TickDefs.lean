@@ -1,5 +1,9 @@
-import MWISR.Interface
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import MWISR.Interface
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 /-! The common sign and tick, and the resulting unscaled selection weights. -/
 noncomputable section

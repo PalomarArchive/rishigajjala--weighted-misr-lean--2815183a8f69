@@ -1,6 +1,10 @@
-import Net.Rank
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Net.Rank
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Keeping an independent set intact
@@ -26,13 +30,13 @@ private theorem connected_old (symm : ∀ ⦃i j⦄, E i j → E j i)
   let g (v : ℕ) : Prop :=
     if v ∈ S then f v else ∃ u ∈ C ∩ S, E v u ∧ f u
   have old : ∀ v ∈ C ∩ S, g v ↔ f v :=
-    fun v hv => (if_pos (mem_inter.mp hv).2).to_iff
+    fun v hv => (ite_eq_left (mem_inter.mp hv).2).to_iff
   have ins : C ∩ S ⊆ U ∩ S :=
     fun _ h => mem_inter.mpr ⟨sub (mem_inter.mp h).1,(mem_inter.mp h).2⟩
   have next : ∀ v ∈ U \ S, ∀ u ∈ C ∩ S, E v u → (g v ↔ g u) := by
     intro v hv u hu e
     rw [old u hu]
-    simp only [g,if_neg (mem_sdiff.mp hv).2]
+    simp only [g,ite_eq_right (mem_sdiff.mp hv).2]
     constructor
     · rintro ⟨x,hx,evx,hfx⟩
       by_cases he : x = u
@@ -78,7 +82,7 @@ theorem Ranking.restore (hr : Ranking F S r t)
     obtain ⟨x,hx,hm⟩ := hr.2 _ small hcs (connected_old symm ind edge short hc conn)
     refine ⟨x,(mem_inter.mp hx).1,?_⟩
     intro u hu hne
-    simp only [if_pos (small hx)]
+    simp only [ite_eq_left (small hx)]
     split
     · exact hm u (mem_inter.mpr ⟨hu,‹_›⟩) hne
     exact hr.1 x (small hx)
@@ -128,7 +132,7 @@ theorem charged_cost {w : ℕ → ℝ} (hw : ∀ i ∈ U, 0 ≤ w i)
   apply sum_le_sum
   intro i hi
   obtain ⟨hi',v,hv,hvk⟩ := mem_filter.mp hi
-  simpa only [if_pos hvk] using single_le_sum (pos i hi') hv
+  simpa only [ite_eq_left hvk] using single_le_sum (pos i hi') hv
 
 end Weights
 

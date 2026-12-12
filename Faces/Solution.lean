@@ -1,5 +1,9 @@
-import Faces.Bags
-import Faces.Layout
+module
+
+public import Faces.Bags
+public import Faces.Layout
+
+@[expose] public section
 
 /-! Complete proof of the finite geometry underlying the exposed layer. -/
 

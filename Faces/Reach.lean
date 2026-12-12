@@ -1,4 +1,8 @@
-import Faces.Cells
+module
+
+public import Faces.Cells
+
+@[expose] public section
 
 /-! Side components, connectivity within blocks, and the exterior. -/
 open Classical Finset PackingGrid

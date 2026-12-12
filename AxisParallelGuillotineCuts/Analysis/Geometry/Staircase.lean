@@ -1,6 +1,10 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Intervals
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Intervals
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 open AxisParallelGuillotineCuts.Guillotine
@@ -16,14 +20,14 @@ def upper (N : ℕ) (i : Fin N) : Box where
   top := top N i - 2/5
   width_pos := by
     have : (i:ℝ)+1 ≤ (N:ℝ) := by exact_mod_cast i.isLt
-    unfold axis; first | positivity | linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
+    unfold axis; linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
   height_pos := by linarith
 def lower (N : ℕ) (i : Fin N) : Box where
   left := -2*(N:ℝ)
   right := axis i
   bot := bottom i - 3/5
   top := bottom i - 2/5
-  width_pos := by unfold axis; first | positivity | linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
+  width_pos := by unfold axis; linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
   height_pos := by linarith
 
 def blue (N k : ℕ) (i : Fin N) (j : Fin k) : Box where
@@ -34,7 +38,7 @@ def blue (N k : ℕ) (i : Fin N) (j : Fin k) : Box where
   width_pos := by
     apply add_lt_add_right
     exact div_lt_div_of_pos_right (by linarith) (by positivity)
-  height_pos := by unfold bottom top; first | positivity | linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
+  height_pos := by unfold bottom top; linarith [Nat.cast_nonneg (α := ℝ) N, Nat.cast_nonneg (α := ℝ) i.val]
 
 theorem blue_bounds {N k : ℕ} (i : Fin N) (j : Fin k) :
     (i:ℝ)-1/10 < (blue N k i j).left ∧ (blue N k i j).right < (i:ℝ)+1/10 := by
@@ -78,7 +82,7 @@ theorem host_blue {N k : ℕ} (s : Bool) (h i : Fin N) (j : Fin k) :
   have bounds := blue_bounds i j
   cases s with
   | false =>
-    simp only [host, Bool.false_eq_true, if_false]
+    simp only [host, Bool.false_eq_true, ite_false]
     by_cases ih : i ≤ h
     · right; right; left
       have le : (i:ℝ) ≤ (h:ℝ) := by exact_mod_cast ih
@@ -89,7 +93,7 @@ theorem host_blue {N k : ℕ} (s : Bool) (h i : Fin N) (j : Fin k) :
       change (h:ℝ)+1/2 < _
       linarith [bounds.1]
   | true =>
-    simp only [host, if_true]
+    simp only [host, ite_true]
     by_cases ih : i ≤ h
     · right; left
       have le : (i:ℝ) ≤ (h:ℝ) := by exact_mod_cast ih
@@ -108,8 +112,8 @@ theorem host_heights {N : ℕ} {s t : Bool} {i h : Fin N}
   have ni : (0:ℝ) ≤ (i:ℝ) := by positivity
   have nh : (0:ℝ) ≤ (h:ℝ) := by positivity
   cases s <;> cases t
-  all_goals simp only [host, Bool.false_eq_true, if_false, if_true, upper, lower, top, bottom]
-  all_goals first | (left; linarith) | (right; linarith) | skip
+  all_goals simp only [host, Bool.false_eq_true, ite_false, ite_true, upper, lower, top, bottom]
+  all_goals try first | (left; linarith) | (right; linarith)
   all_goals
     rcases lt_trichotomy i h with ih|eq|hi
     · have le : (i:ℝ)+1 ≤ (h:ℝ) := by exact_mod_cast (Nat.succ_le_of_lt ih)

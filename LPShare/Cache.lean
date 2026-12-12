@@ -1,4 +1,8 @@
-import LPShare.Solution
+module
+
+public import LPShare.Solution
+
+@[expose] public section
 
 /-!
 # A finite allocation table
@@ -63,11 +67,11 @@ theorem read_table (s : Family) (u : Finset ℕ) (a : Shares)
   by_cases hv : v ∈ u ∧ i ∈ s
   · have hk : (v,i,d) ∈ u ×ˢ (s ×ˢ (univ : Finset Bool)) :=
       mem_product.mpr ⟨hv.1,mem_product.mpr ⟨hv.2,mem_univ _⟩⟩
-    rw [sum_eq_single_of_mem _ hk (fun k _ e => if_neg e),if_pos rfl]
+    rw [sum_eq_single_of_mem _ hk (fun k _ e => ite_eq_right e),ite_eq_left rfl]
   · rw [h v i d (by tauto)]
     apply sum_eq_zero
     intro k hk
-    refine if_neg fun e => hv ?_
+    refine ite_eq_right fun e => hv ?_
     change k = (v,i,d) at e
     subst k
     exact ⟨(mem_product.mp hk).1,(mem_product.mp (mem_product.mp hk).2).1⟩
@@ -96,7 +100,7 @@ theorem memo_insert (G : GeoCert s R m L) (hu : ∀ v ∈ u, w < v) :
     rcases mem_insert.mp hx with rfl|hx
     · exact le_rfl
     exact (hu _ hx).le
-  rw [memo,dif_pos h]
+  rw [memo,dite_eq_left h]
   simp only [hm,erase_insert hwu]
 
 theorem memo_eq (G : GeoCert s R m L) (u : Finset ℕ) :

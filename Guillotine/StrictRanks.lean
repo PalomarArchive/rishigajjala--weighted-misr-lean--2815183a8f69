@@ -1,8 +1,12 @@
-import GuillotineStatement
-import Guillotine.DPGrid
-import Mathlib.Data.Prod.Lex
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Prod
+module
+
+public import GuillotineStatement
+public import Guillotine.DPGrid
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 
 /-!
 # Separating coincident side coordinates

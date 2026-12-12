@@ -1,12 +1,16 @@
-import GridChallenge
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.ByContra
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import GridChallenge
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.ByContra
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-! Proofs of all the anchor grid assertions. -/
 open Classical Finset
@@ -121,10 +125,10 @@ lemma packing_size (I : IDs) (g : ℕ) (h : ∀ u, (D.anchor u).card ≤ g)
       by_cases m : (D.rect v u).lo ∈ D.anchor u
       · have m' : (D.rect w u).lo ∈ D.anchor u := of_decide_eq_true
           (flag.symm.trans (decide_eq_true m))
-        rw [if_pos m, if_pos m']
+        rw [ite_eq_left m, ite_eq_left m']
       · have m' : (D.rect w u).lo ∉ D.anchor u := of_decide_eq_false
           (flag.symm.trans (decide_eq_false m))
-        rw [if_neg m, if_neg m']
+        rw [ite_eq_right m, ite_eq_right m']
     by_contra ne
     apply pk _ hv _ hw ne
     apply meet_of_overlap

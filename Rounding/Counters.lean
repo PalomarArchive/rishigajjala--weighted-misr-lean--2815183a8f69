@@ -1,5 +1,9 @@
-import Counting.Cover
-import Glue.EndToEnd
+module
+
+public import Counting.Cover
+public import Glue.EndToEnd
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

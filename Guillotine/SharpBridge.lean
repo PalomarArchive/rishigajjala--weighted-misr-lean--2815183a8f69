@@ -1,5 +1,9 @@
-import GuillotineStatement
-import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+module
+
+public import GuillotineStatement
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+
+@[expose] public section
 
 /-!
 # Transport of the lower-bound construction

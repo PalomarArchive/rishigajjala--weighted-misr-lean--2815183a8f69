@@ -1,4 +1,8 @@
-import Separator.Sample
+module
+
+public import Separator.Sample
+
+@[expose] public section
 
 /-!
 # The cost of a collection of selected faces
@@ -100,7 +104,7 @@ private theorem sum_bills (nonneg : ∀ i ∈ O, 0 ≤ w i) (R : Rect) (D : Fins
     push Not at no
     obtain ⟨T,ht,m,h⟩ := no
     have e : Cut R T i := ⟨m,h⟩
-    simpa only [if_pos e] using single_le_sum nn ht
+    simpa only [ite_eq_left e] using single_le_sum nn ht
   exact sum_nonneg nn
 
 theorem cheap (nonneg : ∀ i ∈ O, 0 ≤ w i)

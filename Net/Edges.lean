@@ -1,4 +1,8 @@
-import Net.Traversal
+module
+
+public import Net.Traversal
+
+@[expose] public section
 
 /-!
 # Counting the edges of a rooted tree

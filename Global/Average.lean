@@ -1,4 +1,8 @@
-import Global.Weights
+module
+
+public import Global.Weights
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

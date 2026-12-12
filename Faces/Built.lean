@@ -1,4 +1,8 @@
-import Faces.Promote
+module
+
+public import Faces.Promote
+
+@[expose] public section
 
 /-! Inductive forest certificate. Its incoming port is external to the
 cover, and no descendant can use that port without naming it. -/
@@ -38,7 +42,7 @@ structure Built (D : Plane) (X : IDs) (u : Option Side) (t h : ℕ) (F : Forest)
 
 theorem Built.from_empty (D : Plane) (t h : ℕ) : Built D ∅ none t h ∅ := by
   constructor
-  all_goals try simp [port]
+  all_goals simp [port]
   intro E e
   exact (not_nonempty_empty (e.obstacles))
 

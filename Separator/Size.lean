@@ -1,5 +1,9 @@
-import Separator.Balance
-import Separator.Expense
+module
+
+public import Separator.Balance
+public import Separator.Expense
+
+@[expose] public section
 
 /-!
 # Explicit bounds for the sample and separator

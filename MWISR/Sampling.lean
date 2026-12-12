@@ -1,8 +1,12 @@
-import MWISR.Geometry
-import MWISR.Shares
-import MWISR.ChargeSum
-import MWISR.ChargeGlobal
-import MWISR.Average
+module
+
+public import MWISR.Geometry
+public import MWISR.Shares
+public import MWISR.ChargeSum
+public import MWISR.ChargeGlobal
+public import MWISR.Average
+
+@[expose] public section
 
 /-! A fractional point of the unit cube with sufficiently large score.
 All intermediate geometric and allocation assertions are discharged here. -/

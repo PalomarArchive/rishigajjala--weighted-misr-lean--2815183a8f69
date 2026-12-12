@@ -1,4 +1,8 @@
-import MWISR.Base
+module
+
+public import MWISR.Base
+
+@[expose] public section
 
 /-!
 Finite weighted counts, aligned cells, and the binary search used by the labels.
@@ -118,7 +122,7 @@ theorem search_mono {d f : ℕ → ℕ} (h : ∀ k, d k ≤ f k) (n a : ℕ) :
     rw [search, search]
     split
     next hd =>
-      rw [if_pos (hd.trans (h _))]
+      rw [ite_eq_left (hd.trans (h _))]
       exact ih _
     next hd =>
       split

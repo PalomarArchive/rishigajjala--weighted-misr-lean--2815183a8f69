@@ -1,5 +1,9 @@
-import Guillotine.LineThree
-import Guillotine.SinglePlans
+module
+
+public import Guillotine.LineThree
+public import Guillotine.SinglePlans
+
+@[expose] public section
 
 /-!
 # Local plans protecting a specified line

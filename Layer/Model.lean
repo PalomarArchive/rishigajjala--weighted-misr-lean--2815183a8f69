@@ -1,5 +1,9 @@
-import Faces.Challenge
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Faces.Challenge
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 open Classical Finset PackingGrid
 noncomputable section
 namespace Layer

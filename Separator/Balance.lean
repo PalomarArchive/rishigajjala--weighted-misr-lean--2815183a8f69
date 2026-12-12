@@ -1,4 +1,8 @@
-import Separator.Neighborhood
+module
+
+public import Separator.Neighborhood
+
+@[expose] public section
 
 /-!
 # Weighting each face by its number of assigned ordinary labels

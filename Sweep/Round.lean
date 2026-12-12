@@ -1,4 +1,8 @@
-import Sweep.Patches
+module
+
+public import Sweep.Patches
+
+@[expose] public section
 
 /-!
 # One round for the highest rank

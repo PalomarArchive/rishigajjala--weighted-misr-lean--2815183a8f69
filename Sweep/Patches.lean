@@ -1,4 +1,8 @@
-import Sweep.Exceptions
+module
+
+public import Sweep.Exceptions
+
+@[expose] public section
 
 /-!
 # Filling an exceptional gap
@@ -35,7 +39,7 @@ def patch (A : Finset Box) (E : Box) : Box :=
   if m : (full A E).Nonempty then Classical.choose (patch_exists m) else E
 
 lemma Special.patch_ok (e : Special Q S A L E) : Patch A E (patch A E) := by
-  rw [patch,dif_pos e.occupied]
+  rw [patch,dite_eq_left e.occupied]
   exact Classical.choose_spec (patch_exists e.occupied)
 
 lemma Patch.grid (p : Patch A E R) (job : OpenTask gx gy Q S A) :

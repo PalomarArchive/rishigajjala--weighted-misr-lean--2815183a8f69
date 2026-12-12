@@ -1,4 +1,8 @@
-import Double.Fees
+module
+
+public import Double.Fees
+
+@[expose] public section
 
 /-! Summing the two charges and choosing one mark in each direction. -/
 noncomputable section

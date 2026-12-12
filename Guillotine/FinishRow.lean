@@ -1,5 +1,9 @@
-import Guillotine.Tags
-import Guillotine.LinePlans
+module
+
+public import Guillotine.Tags
+public import Guillotine.LinePlans
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

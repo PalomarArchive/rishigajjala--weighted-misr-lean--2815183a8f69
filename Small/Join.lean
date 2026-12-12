@@ -1,4 +1,8 @@
-import Small.Components
+module
+
+public import Small.Components
+
+@[expose] public section
 
 /-!
 # Combining component tables

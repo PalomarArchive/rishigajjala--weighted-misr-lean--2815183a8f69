@@ -1,4 +1,8 @@
-import Separator.Size
+module
+
+public import Separator.Size
+
+@[expose] public section
 
 /-!
 # A short list of face boxes as a balanced separator

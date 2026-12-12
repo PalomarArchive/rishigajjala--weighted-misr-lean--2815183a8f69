@@ -1,4 +1,8 @@
-import LPGrid.Endpoints
+module
+
+public import LPGrid.Endpoints
+
+@[expose] public section
 
 /-!
 # Ordered label table

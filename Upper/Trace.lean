@@ -1,4 +1,8 @@
-import Growth.Solution
+module
+
+public import Growth.Solution
+
+@[expose] public section
 
 /-!
 # Charging the actual table updates

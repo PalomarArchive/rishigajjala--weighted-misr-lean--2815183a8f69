@@ -1,7 +1,11 @@
-import LPShare.Bits
-import MWISR.TickSingle
-import MWISR.Average
-import MWISR.AlgRound
+module
+
+public import LPShare.Bits
+public import MWISR.TickSingle
+public import MWISR.Average
+public import MWISR.AlgRound
+
+@[expose] public section
 
 /-!
 # Numerators through vector selection and coordinate rounding
@@ -46,11 +50,11 @@ theorem Bounded.change (hz : Bounded s b z) (i : ℕ) {x : ℝ} (hx : x = 0 ∨ 
     Bounded s b (fun j => if j = i then x else z j) := by
   intro j hj
   by_cases he : j = i
-  · simp only [if_pos he]
+  · simp only [ite_eq_left he]
     rcases hx with rfl|rfl
     · exact ⟨Dyadic.zero _,le_rfl,zero_le_one⟩
     · exact ⟨by simpa using Dyadic.nat b 1,zero_le_one,le_rfl⟩
-  · simp only [if_neg he]
+  · simp only [ite_eq_right he]
     exact hz _ hj
 
 theorem Bounded.round (hz : Bounded s b z) (R : Rectangles) (c : Values) (l : List ℕ) :

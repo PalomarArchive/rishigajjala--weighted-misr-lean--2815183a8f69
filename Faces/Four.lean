@@ -1,4 +1,8 @@
-import Faces.Circuit
+module
+
+public import Faces.Circuit
+
+@[expose] public section
 
 /-! Four disjoint components touching the same two marked sides in
 order would give a current with two incompatible values on the first
@@ -57,13 +61,13 @@ theorem Setting.no_detour (σ : Setting D M K s t)
     have eq := σ.potential_wall hf hd hp hs e
     simpa only [f,g0,sub_zero] using eq
   have h0 : l (sidePoint D s w) (!s.2.1) = 0 := by
-    apply if_neg
+    apply ite_eq_right
     intro e
     have lt := e.2.2.2
     rw [sidePoint,axis_pair_other] at lt
     exact (not_lt.mpr hw.le) lt
   have h1 : l (sidePoint D s z) (!s.2.1) = 1 := by
-    apply if_pos
+    apply ite_eq_left
     simp only [Segment,Bool.not_not,sidePoint,axis_pair,axis_pair_other]
     exact ⟨trivial,trivial,hz.le,hy⟩
   have h2 := (event z vz ez).2 ((event w vw ew).1 h0)

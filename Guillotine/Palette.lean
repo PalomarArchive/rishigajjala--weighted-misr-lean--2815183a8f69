@@ -1,7 +1,11 @@
-import Guillotine.High
-import Guillotine.Forests
-import Guillotine.FinishRow
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Guillotine.High
+public import Guillotine.Forests
+public import Guillotine.FinishRow
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

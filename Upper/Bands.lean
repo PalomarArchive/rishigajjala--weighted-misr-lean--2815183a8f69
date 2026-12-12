@@ -1,4 +1,8 @@
-import Upper.Choices
+module
+
+public import Upper.Choices
+
+@[expose] public section
 
 /-!
 # Number of nodes examined in a band construction

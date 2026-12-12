@@ -1,4 +1,8 @@
-import Support
+module
+
+public import Support
+
+@[expose] public section
 
 /-! Two independent partitions of a packing. Any witness in the member
 list may extend beyond the walls of its support box. -/

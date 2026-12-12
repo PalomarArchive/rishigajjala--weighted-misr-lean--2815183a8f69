@@ -1,4 +1,8 @@
-import Inner.Solution
+module
+
+public import Inner.Solution
+
+@[expose] public section
 
 /-!
 # Access to the previous stage

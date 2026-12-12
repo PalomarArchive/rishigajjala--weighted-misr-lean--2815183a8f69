@@ -1,4 +1,8 @@
-import Global.Groups
+module
+
+public import Global.Groups
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -42,7 +46,7 @@ lemma Board.Valid.validTrial (h : A.Valid) (hr : r < A.scale.T) : (A.trial r).Va
     have jj : j ≤ A.scale.D := A.tag_le r i
     change A.tariff r j ≤ A.w i ∧ A.w i ≤ A.scale.Γ^A.scale.T * A.tariff r j
     unfold Board.tariff
-    rw [if_pos jj]
+    rw [ite_eq_left jj]
     have large := pow_pos g ((A.scale.D-j+1)*A.scale.T)
     constructor
     · rw [div_le_iff₀ large,mul_comm (A.w i)]

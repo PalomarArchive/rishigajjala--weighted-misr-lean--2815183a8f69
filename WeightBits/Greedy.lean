@@ -1,5 +1,9 @@
-import Median.Sums
-import WeightBits.Solution
+module
+
+public import Median.Sums
+public import WeightBits.Solution
+
+@[expose] public section
 
 /-!
 # Greedy point increments on the input scale
@@ -45,8 +49,8 @@ lemma OnScale.amount (h : OnScale E a) (P : MWISR.Point → Prop) :
     obtain ⟨v,f,t⟩ := ih (fun _ m => h _ (List.mem_cons_of_mem _ m))
     rw [List.length_cons,Nat.succ_mul,LineCover.amount,mul_add,t]
     by_cases test : P e.1
-    · exact ⟨v+u,Nat.add_le_add f g,by rw [if_pos test,k,Nat.cast_add,add_comm]⟩
-    · exact ⟨v,f.trans (Nat.le_add_right _ _),by rw [if_neg test,mul_zero,zero_add]⟩
+    · exact ⟨v+u,Nat.add_le_add f g,by rw [ite_eq_left test,k,Nat.cast_add,add_comm]⟩
+    · exact ⟨v,f.trans (Nat.le_add_right _ _),by rw [ite_eq_right test,mul_zero,zero_add]⟩
 
 lemma OnScale.subtract (h : OnScale E a) (m : i ∈ s) (P : MWISR.Point → Prop) :
     ∃ v : ℕ, v ≤ a.length * 2^E.bits ∧ (E.factor : ℝ)*LineCover.amount P a = v ∧

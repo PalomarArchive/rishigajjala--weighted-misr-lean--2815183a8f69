@@ -1,4 +1,8 @@
-import Layer.Basic
+module
+
+public import Layer.Basic
+
+@[expose] public section
 
 /-! An equal key preserves the entire free-cell geometry of a tuple,
 even though the labels filling its cavities may all change. -/

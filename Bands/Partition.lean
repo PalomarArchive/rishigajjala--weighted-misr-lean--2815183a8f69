@@ -1,5 +1,9 @@
-import Bands.Construction
-import Bands.Fees
+module
+
+public import Bands.Construction
+public import Bands.Fees
+
+@[expose] public section
 
 /-!
 # Small-box partition theorem

@@ -1,5 +1,9 @@
-import WeightBits.Direct
-import WeightBits.Visits
+module
+
+public import WeightBits.Direct
+public import WeightBits.Visits
+
+@[expose] public section
 
 /-!
 # Bit bound for the count-based algorithm on the original input

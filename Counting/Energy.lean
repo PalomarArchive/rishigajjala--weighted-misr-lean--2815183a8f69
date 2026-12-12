@@ -1,4 +1,8 @@
-import Counting.Visits
+module
+
+public import Counting.Visits
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -21,7 +25,7 @@ lemma Ready.pushed (a : Ready A) (m : u ∈ A.V) (L : List Atom) :
   intro i hi
   rw [push_hits m]
   by_cases h : i ∈ u
-  · rw [if_pos h,if_pos h]
+  · rw [ite_eq_left h,ite_eq_left h]
     exact reserve_step (a.need_pos hi)
   · simp [h]
 
@@ -56,7 +60,7 @@ lemma Ready.count (a : Ready A) (k : ℕ) :
     split
     · exact ih
     · simp only [List.count_cons,beq_iff_eq,sum_add_distrib,sum_ite_eq,
-        if_pos (a.chosen _),ih,List.length_cons]
+        ite_eq_left (a.chosen _),ih,List.length_cons]
 
 lemma visit_length (A : Instance) (k : ℕ) : (A.visit k).length ≤ k := by
   induction k with
@@ -72,7 +76,7 @@ lemma steady (zero : A.energy (A.visit j) = 0) (le : j ≤ k) : A.visit k = A.vi
   | refl => rfl
   | @step k _ ih =>
     rw [Instance.visit]
-    rw [ih,if_pos zero]
+    rw [ih,ite_eq_left zero]
 
 lemma Ready.fixed (a : Ready A) {B : ℕ} (p : 0 < B) (c : ∀ L, A.energy L ≤ B * A.best L)
     (b : B ≤ 4*A.n^2) :

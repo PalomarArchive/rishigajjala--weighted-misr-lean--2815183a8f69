@@ -1,4 +1,8 @@
-import OpenInput.Solution
+module
+
+public import OpenInput.Solution
+
+@[expose] public section
 
 /-!
 # Dependence only on endpoint comparisons
@@ -109,9 +113,9 @@ theorem AxisOrder.shrink_eq (h : AxisOrder s f g) (hi : i ∈ s) :
   simp [endpoint] at hlo hhi
   unfold shrink
   by_cases p : (f i).lo < (f i).hi
-  · rw [dif_pos ⟨start_mem f hi,p⟩,dif_pos ⟨start_mem g hi,e.mp p⟩]
+  · rw [dite_eq_left ⟨start_mem f hi,p⟩,dite_eq_left ⟨start_mem g hi,e.mp p⟩]
     apply seg_eq <;> simp only [hlo,hhi]
-  · rw [dif_neg (fun x => p x.2),dif_neg (fun x => p (e.mpr x.2))]
+  · rw [dite_eq_right (fun x => p x.2),dite_eq_right (fun x => p (e.mpr x.2))]
 
 theorem AxisOrder.widen_eq (h : AxisOrder s f g) (hi : i ∈ s) :
     widen (endpoints s f) (f i) = widen (endpoints s g) (g i) := by
@@ -123,14 +127,14 @@ theorem AxisOrder.widen_eq (h : AxisOrder s f g) (hi : i ∈ s) :
 theorem SameOrder.shrunk_eq (h : SameOrder s R S) : shrunk s R = shrunk s S := by
   funext i
   by_cases hi : i ∈ s
-  · rw [shrunk,shrunk,if_pos hi,if_pos hi]
+  · rw [shrunk,shrunk,ite_eq_left hi,ite_eq_left hi]
     exact congrArg₂ Box.mk (h.1.shrink_eq hi) (h.2.shrink_eq hi)
   · simp [shrunk,hi]
 
 theorem SameOrder.widened_eq (h : SameOrder s R S) : widened s R = widened s S := by
   funext i
   by_cases hi : i ∈ s
-  · rw [widened,widened,if_pos hi,if_pos hi]
+  · rw [widened,widened,ite_eq_left hi,ite_eq_left hi]
     exact congrArg₂ Box.mk (h.1.widen_eq hi) (h.2.widen_eq hi)
   · simp [widened,hi]
 

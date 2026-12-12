@@ -1,4 +1,8 @@
-import Double.Greedy
+module
+
+public import Double.Greedy
+
+@[expose] public section
 
 /-! A crossing missed in both counts forces an intersection in the packing. -/
 noncomputable section

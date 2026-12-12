@@ -1,6 +1,10 @@
-import Small.Grid
-import Separator.Size
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Small.Grid
+public import Separator.Size
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Trial and depth budgets

@@ -1,4 +1,8 @@
-import Guillotine.LineIntervals
+module
+
+public import Guillotine.LineIntervals
+
+@[expose] public section
 
 /-!
 # One separating height per horizontal span

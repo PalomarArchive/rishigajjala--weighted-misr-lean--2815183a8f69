@@ -1,6 +1,10 @@
-import Growth.Search
-import Glue.EndToEnd
-import Upper.Build
+module
+
+public import Growth.Search
+public import Glue.EndToEnd
+public import Upper.Build
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

@@ -1,4 +1,8 @@
-import Guillotine.LineLevels
+module
+
+public import Guillotine.LineLevels
+
+@[expose] public section
 
 /-!
 # Ruling out an inseparable subfamily
@@ -32,7 +36,7 @@ lemma mask_count {n : ℕ} (h : ∀ x, (Z x).card ≤ n) (q : Rect) :
 
 lemma mask_contains (out : q ∉ P) (e : z = q.x.l ∨ z = q.x.r) (m : y ∈ Z z) :
     y ∈ mask P Z q := by
-  rw [mask,if_neg out]
+  rw [mask,ite_eq_right out]
   rcases e with rfl | rfl
   · exact mem_union_left _ m
   exact mem_union_right _ m

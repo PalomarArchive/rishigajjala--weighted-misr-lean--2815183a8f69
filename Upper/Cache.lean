@@ -1,4 +1,8 @@
-import Upper.Local
+module
+
+public import Upper.Local
+
+@[expose] public section
 
 /-!
 # Bottom-up evaluation of the global table
@@ -94,7 +98,7 @@ lemma step_ok (locality : GridLocal f) (agree : OnBoxes A (readCache old) target
     refine biUnion_congr rfl ?_
     intro P p
     have small := subsize g m p
-    rw [below,dif_pos small]
+    rw [below,dite_eq_left small]
     exact ready P ((split_iff.mp m).2.2.1 P p) small
   rw [eq]
 
@@ -119,13 +123,13 @@ lemma evaluate_ok (locality : GridLocal f) (agree : OnBoxes A (readCache old) ta
     dsimp only
     rw [readCache]
     by_cases e : R = Q
-    · rw [if_pos e,e]
+    · rw [ite_eq_left e,e]
       apply step_ok locality agree frame
       intro P g sm
       have m := down Q List.mem_cons_self P g sm
       exact ok P ((List.mem_cons.mp m).resolve_left
         (fun h => sm.ne (congrArg A.size h)))
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       exact ok R ((List.mem_cons.mp r).resolve_left e)
 
 end CacheProof

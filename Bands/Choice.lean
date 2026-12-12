@@ -1,4 +1,8 @@
-import Bands.Vertical
+module
+
+public import Bands.Vertical
+
+@[expose] public section
 
 /-!
 # A median and its surrounding cheap vertical probes

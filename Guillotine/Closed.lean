@@ -1,5 +1,9 @@
-import Guillotine.ClosedExact
-import Guillotine.Results
+module
+
+public import Guillotine.ClosedExact
+public import Guillotine.Results
+
+@[expose] public section
 
 /-!
 # The weighted guarantee for labelled closed rectangles

@@ -1,4 +1,8 @@
-import GridChallenge
+module
+
+public import GridChallenge
+
+@[expose] public section
 
 /-!
 # Representative selection for a layer of a packing

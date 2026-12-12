@@ -1,4 +1,8 @@
-import MWISR.Interface
+module
+
+public import MWISR.Interface
+
+@[expose] public section
 
 /-!
 Two-point bounds and the propagation of the narrow load to the next
@@ -95,7 +99,7 @@ lemma propagate (hi : i ∈ s) (hj : j ∈ s)
   · have li := G.label_lt i hi
     have lj := G.label_lt j hj
     cases d <;> cases e <;>
-      simp only [GeoCert.pos, if_true, Bool.false_eq_true, if_false] at * <;> omega
+      simp only [GeoCert.pos, ite_true, Bool.false_eq_true, ite_false] at * <;> omega
 
 def cost (G : GeoCert s R m L) (w j : ℕ) (p : Point) (i : ℕ) : ℝ :=
   if Window G w j i ∧ (R i).Hit p then (m i : ℝ) else 0
@@ -151,12 +155,12 @@ lemma double_count {a : Shares} (hw : w ∈ scales L) (hj : j ∈ s)
       refine sum_le_sum fun i h => ?_
       obtain ⟨hi,hc⟩ := mem_filter.mp h
       by_cases hki : G.narrow (4*w) d k i e
-      · have hz' : z = a (4*w) k e := if_pos (propagate hi hj hc hki)
+      · have hz' : z = a (4*w) k e := ite_eq_left (propagate hi hj hc hki)
         have hc' := window hi hj hc.1 hc.2.2.1 hc.2.2.2
         have hp := hit_probes hc.2.1.1 hki.1.1.2
-        rw [if_pos hki, hz']
+        rw [ite_eq_left hki, hz']
         exact mul_le_mul_of_nonneg_right (two_hit hc' hp) (hn k hk e)
-      · rw [if_neg hki, mul_zero]
+      · rw [ite_eq_right hki, mul_zero]
         exact mul_nonneg (two_nn ..) hz
     _ ≤ ∑ i ∈ s, two G w j (R k) d i * z :=
       sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun _ _ _ =>

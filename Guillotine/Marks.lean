@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Nat.Size
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 The vertical record of a node consists of black coordinates B and red coordinates R.

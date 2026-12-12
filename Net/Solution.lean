@@ -1,6 +1,10 @@
-import Net.Capacity
-import Net.Delete
-import Net.Separator
+module
+
+public import Net.Capacity
+public import Net.Delete
+public import Net.Separator
+
+@[expose] public section
 
 /-!
 # Rectangle contact graph theorems

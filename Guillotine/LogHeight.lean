@@ -1,5 +1,9 @@
-import GuillotineStatement
-import Guillotine.Results
+module
+
+public import GuillotineStatement
+public import Guillotine.Results
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

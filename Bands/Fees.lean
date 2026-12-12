@@ -1,6 +1,10 @@
-import Bands.Plans
-import Bands.Choice
-import Double.Count
+module
+
+public import Bands.Plans
+public import Bands.Choice
+public import Double.Count
+
+@[expose] public section
 
 /-! Bounding the complete direct loss. The weighted charges are kept
 separate from the geometric induction and count repeated tests by label. -/

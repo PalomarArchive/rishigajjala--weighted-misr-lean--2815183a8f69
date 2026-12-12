@@ -1,4 +1,8 @@
-import Layer.Plan
+module
+
+public import Layer.Plan
+
+@[expose] public section
 
 /-! The answers chosen independently in the child states are mutually
 compatible. One designated child may be kept outside all records. -/

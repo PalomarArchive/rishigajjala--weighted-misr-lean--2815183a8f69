@@ -1,8 +1,12 @@
-import AxisParallelGuillotineCuts.Analysis.Shells
-import AxisParallelGuillotineCuts.Analysis.PlaceCopy
-import AxisParallelGuillotineCuts.Analysis.StaircaseHits
-import AxisParallelGuillotineCuts.Analysis.Assembly
-import AxisParallelGuillotineCuts.Analysis.HorizontalPackets
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Shells
+public import AxisParallelGuillotineCuts.Analysis.PlaceCopy
+public import AxisParallelGuillotineCuts.Analysis.StaircaseHits
+public import AxisParallelGuillotineCuts.Analysis.Assembly
+public import AxisParallelGuillotineCuts.Analysis.HorizontalPackets
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 open AxisParallelGuillotineCuts.Guillotine Finset
@@ -48,8 +52,8 @@ theorem saved_in_one_copy (F : Finset Box) (C : ℕ) (hc : 16 ≤ C)
     rw [conv] at hi
     change near C j < _ at lo
     obtain ⟨d,i⟩ := s
-    cases d <;> simp only [interval, PriceInterval.Hit, Bool.false_eq_true, if_true,
-      if_false, distance] at * <;> constructor <;> linarith
+    cases d <;> simp only [interval, PriceInterval.Hit, Bool.false_eq_true, ite_true,
+      ite_false, distance] at * <;> constructor <;> linarith
   · intro q hq
     obtain ⟨inS,inT⟩ := Finset.mem_inter.mp hq
     obtain ⟨_,_,bot,top⟩ := pc.inside q inT

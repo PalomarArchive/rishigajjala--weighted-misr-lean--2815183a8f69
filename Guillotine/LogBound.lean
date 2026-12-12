@@ -1,6 +1,10 @@
-import Guillotine.LogHeight
-import Guillotine.Strict
-import Guillotine.Closed
+module
+
+public import Guillotine.LogHeight
+public import Guillotine.Strict
+public import Guillotine.Closed
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

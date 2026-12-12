@@ -1,4 +1,8 @@
-import Faces.NoNew
+module
+
+public import Faces.NoNew
+
+@[expose] public section
 
 /-! The one-block splitting lemma, including both frame persistence and
 separation of opposite cavities at grid vertices. -/

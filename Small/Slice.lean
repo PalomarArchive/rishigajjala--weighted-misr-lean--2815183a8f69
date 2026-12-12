@@ -1,4 +1,8 @@
-import Small.Grid
+module
+
+public import Small.Grid
+
+@[expose] public section
 
 /-!
 # Guillotine cuts for the protected packing
@@ -31,13 +35,13 @@ theorem low_grid (h : t ∈ windows G) (g : c ∈ cuts G) : low t c ∈ windows 
   intro a
   obtain ⟨x,y⟩ := mem_windows.mp h a
   by_cases e : a = c.1
-  · rw [low,if_pos e]
+  · rw [low,ite_eq_left e]
     refine ⟨x,?_⟩
     change min _ _ ∈ G a
     rcases min_choice (t a).2 c.2 with eq | eq <;> rw [eq]
     · exact y
     exact e.symm ▸ mem_cuts.mp g
-  rw [low,if_neg e]
+  rw [low,ite_eq_right e]
   exact ⟨x,y⟩
 
 theorem high_grid (h : t ∈ windows G) (g : c ∈ cuts G) : high t c ∈ windows G := by
@@ -45,13 +49,13 @@ theorem high_grid (h : t ∈ windows G) (g : c ∈ cuts G) : high t c ∈ window
   intro a
   obtain ⟨x,y⟩ := mem_windows.mp h a
   by_cases e : a = c.1
-  · rw [high,if_pos e]
+  · rw [high,ite_eq_left e]
     refine ⟨?_,y⟩
     change max _ _ ∈ G a
     rcases max_choice (t a).1 c.2 with eq | eq <;> rw [eq]
     · exact x
     exact e.symm ▸ mem_cuts.mp g
-  rw [high,if_neg e]
+  rw [high,ite_eq_right e]
   exact ⟨x,y⟩
 
 theorem fits_low : Fits (low t c) R ↔ Fits t R ∧ Below c R := by
@@ -60,18 +64,18 @@ theorem fits_low : Fits (low t c) R ↔ Fits t R ∧ Below c R := by
     refine ⟨fun a => ?_,?_⟩
     · have f := h a
       by_cases e : a = c.1
-      · rw [low,if_pos e] at f
+      · rw [low,ite_eq_left e] at f
         exact ⟨f.1,f.2.trans (min_le_left _ _)⟩
-      rwa [low,if_neg e] at f
+      rwa [low,ite_eq_right e] at f
     have f := h c.1
-    rw [low,if_pos rfl] at f
+    rw [low,ite_eq_left rfl] at f
     exact f.2.trans (min_le_right _ _)
   rintro ⟨h,l⟩ a
   by_cases e : a = c.1
   · subst a
-    rw [low,if_pos rfl]
+    rw [low,ite_eq_left rfl]
     exact ⟨(h _).1,le_min (h _).2 l⟩
-  rw [low,if_neg e]
+  rw [low,ite_eq_right e]
   exact h a
 
 theorem fits_high : Fits (high t c) R ↔ Fits t R ∧ Above c R := by
@@ -80,18 +84,18 @@ theorem fits_high : Fits (high t c) R ↔ Fits t R ∧ Above c R := by
     refine ⟨fun a => ?_,?_⟩
     · have f := h a
       by_cases e : a = c.1
-      · rw [high,if_pos e] at f
+      · rw [high,ite_eq_left e] at f
         exact ⟨(le_max_left _ _).trans f.1,f.2⟩
-      rwa [high,if_neg e] at f
+      rwa [high,ite_eq_right e] at f
     have f := h c.1
-    rw [high,if_pos rfl] at f
+    rw [high,ite_eq_left rfl] at f
     exact (le_max_right _ _).trans f.1
   rintro ⟨h,l⟩ a
   by_cases e : a = c.1
   · subst a
-    rw [high,if_pos rfl]
+    rw [high,ite_eq_left rfl]
     exact ⟨max_le (h _).1 l,(h _).2⟩
-  rw [high,if_neg e]
+  rw [high,ite_eq_right e]
   exact h a
 
 theorem sides_apart (l : ∀ i ∈ I, Below c (B.rect i)) (r : ∀ i ∈ J, Above c (B.rect i)) :

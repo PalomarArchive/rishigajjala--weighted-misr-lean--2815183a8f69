@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # A finite integer schedule of decreasing priorities
@@ -26,7 +30,7 @@ theorem priority_le (n d c : ℕ) : priority n d c ≤ 2^n := by
 private theorem active (h : 0 < d) (hc : c < n*d) :
     d < (2*d-c%d) * priority n d c := by
   have rem := Nat.mod_lt c h
-  have pos : 0 < priority n d c := by rw [priority,if_pos hc]; exact Nat.two_pow_pos _
+  have pos : 0 < priority n d c := by rw [priority,ite_eq_left hc]; exact Nat.two_pow_pos _
   exact lt_of_lt_of_le (by omega : d < 2*d-c%d) (Nat.le_mul_of_pos_right _ pos)
 
 private theorem restore (h : 0 < d) (hc : c < n*d) :
@@ -50,7 +54,7 @@ theorem reserve_start (n d : ℕ) : reserve n d 0 ≤ d*2^n := by
   by_cases h : 0 < n*d
   · have pos : 0 < n := Nat.pos_of_mul_pos_right h
     apply (Nat.sub_le _ _).trans
-    rw [priority,if_pos h,Nat.zero_mod,Nat.zero_div,Nat.sub_zero,Nat.sub_zero]
+    rw [priority,ite_eq_left h,Nat.zero_mod,Nat.zero_div,Nat.sub_zero,Nat.sub_zero]
     have e : 2^n = 2^(n-1)*2 := by rw [← pow_succ,Nat.sub_add_cancel pos]
     rw [e]
     exact le_of_eq (by ring)
@@ -65,7 +69,7 @@ theorem reserve_step (h : 0 < d) :
     have old := Nat.mod_add_div c d
     have new := Nat.mod_add_div (c+1) d
     by_cases endBlock : d ∣ c+1
-    · rw [if_pos endBlock] at div
+    · rw [ite_eq_left endBlock] at div
       have zero := Nat.mod_eq_zero_of_dvd endBlock
       rw [div,Nat.mul_succ] at new
       have a : 2*d-c%d = d+1 := by omega
@@ -74,24 +78,24 @@ theorem reserve_step (h : 0 < d) :
         by_cases next : c+1 < n*d
         · have small := (Nat.div_lt_iff_lt_mul h).mpr next
           have e : n-1-c/d = (n-1-(c+1)/d)+1 := by omega
-          rw [restore h next,zero,Nat.sub_zero,priority,priority,if_pos next,if_pos hc,
+          rw [restore h next,zero,Nat.sub_zero,priority,priority,ite_eq_left next,ite_eq_left hc,
             e,pow_succ]
           ring
         have large := mt (Nat.div_lt_iff_lt_mul h).mp next
         have e : n-1-c/d = 0 := by omega
-        rw [(reserve_zero h).mpr (le_of_not_gt next),priority,if_pos hc,e,pow_zero,mul_one,zero_add]
+        rw [(reserve_zero h).mpr (le_of_not_gt next),priority,ite_eq_left hc,e,pow_zero,mul_one,zero_add]
       omega
-    simp only [if_neg endBlock,Nat.add_zero] at div
+    simp only [ite_eq_right endBlock,Nat.add_zero] at div
     rw [div] at new
     have next := (Nat.div_lt_iff_lt_mul h).mp (div.trans_lt below)
     have eq : priority n d (c+1) = priority n d c := by
-      simp only [priority,if_pos next,if_pos hc,div]
+      simp only [priority,ite_eq_left next,ite_eq_left hc,div]
     have a : 2*d-c%d = (2*d-(c+1)%d)+1 := by have := Nat.mod_lt (c+1) h; omega
     rw [a,Nat.succ_mul] at cur
     have tail := restore h next
     rw [eq] at tail
     omega
-  rw [(reserve_zero h).mpr (by omega),(reserve_zero h).mpr (by omega),priority,if_neg hc]
+  rw [(reserve_zero h).mpr (by omega),(reserve_zero h).mpr (by omega),priority,ite_eq_right hc]
 
 /-- During B steps each payment times B is at least the final reserve. -/
 theorem blocks {B n : ℕ} {F M : ℕ → ℕ} (pos : 0 < B)

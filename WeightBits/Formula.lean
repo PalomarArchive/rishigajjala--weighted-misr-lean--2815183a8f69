@@ -1,4 +1,8 @@
-import WeightBits.Trial
+module
+
+public import WeightBits.Trial
+
+@[expose] public section
 
 /-!
 # Explicit integer formulas
@@ -33,7 +37,7 @@ lemma cap_eq (A : Board) (r : ℕ) (hj : j ≤ A.scale.D) :
       A.best * (exponent A.scale r : ℝ) / exponent A.scale (offset A.scale j+1) := by
   rw [Trial.cap,Board.trial]
   dsimp only
-  rw [Board.tariff,if_pos hj,exponent_cast,exponent_cast,pow_succ,div_div]
+  rw [Board.tariff,ite_eq_left hj,exponent_cast,exponent_cast,pow_succ,div_div]
   rfl
 
 lemma large_threshold (A : Board) (r : ℕ) (hj : j ≤ A.scale.D) :
@@ -41,7 +45,7 @@ lemma large_threshold (A : Board) (r : ℕ) (hj : j ≤ A.scale.D) :
       A.best * (exponent A.scale (r+A.scale.T+1) : ℝ) / exponent A.scale (offset A.scale j) := by
   rw [Board.trial]
   dsimp only
-  rw [Board.tariff,if_pos hj,exponent_cast,exponent_cast,pow_succ,pow_add]
+  rw [Board.tariff,ite_eq_left hj,exponent_cast,exponent_cast,pow_succ,pow_add]
   unfold offset
   ring
 
@@ -88,7 +92,7 @@ lemma scaled_unit (E : Encoding A.labels A.w) (r : ℕ)
   unfold roundingUnit divisor
   rw [Board.trial]
   dsimp only
-  rw [Board.tariff,if_pos hj,acc,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul,← e,
+  rw [Board.tariff,ite_eq_left hj,acc,Nat.cast_mul,Nat.cast_mul,Nat.cast_mul,← e,
     exponent_cast,exponent_cast]
   unfold offset
   simp only [div_eq_mul_inv,mul_inv_rev]

@@ -1,4 +1,8 @@
-import Global.Join
+module
+
+public import Global.Join
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -61,7 +65,7 @@ lemma trace_exists (h : A.Valid) (b : B.Valid A) (p : A.Packing F A.outer)
     (c : Call A B F j r Q U) (hj : j ≤ A.scale.D) :
     ∃ R, Score A B F v j r Q U R := by
   induction n : j+r using Nat.strong_induction_on generalizing j r U Q with
-  | h n ih =>
+  | ind n ih =>
     by_cases ne : U.Nonempty
     · have pj := c.positive ne
       obtain ⟨l,rfl⟩ := Nat.exists_eq_succ_of_ne_zero pj.ne'

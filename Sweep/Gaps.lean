@@ -1,4 +1,8 @@
-import Sweep.Core
+module
+
+public import Sweep.Core
+
+@[expose] public section
 
 /-!
 # Maximal horizontal gaps

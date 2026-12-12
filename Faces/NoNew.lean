@@ -1,5 +1,9 @@
-import Faces.Bounds
-import Faces.Integrate
+module
+
+public import Faces.Bounds
+public import Faces.Integrate
+
+@[expose] public section
 /-! No new cavity at a one-block sum. Split the gradient of a cavity
 indicator, fixing the shared rectangle as a hole in the grid. -/
 open Classical Finset PackingGrid
@@ -29,7 +33,7 @@ def partialGradient (D : Plane) (I : IDs) (E : Set Cell) (p q : Cell) : ℤ :=
   if Free D I p ∧ Free D I q then 0 else flag E q - flag E p
 
 theorem partial_left (E : Set Cell) (fp : Free D I p) (fq : Free D I q) :
-    partialGradient D I E p q = 0 := if_pos ⟨fp,fq⟩
+    partialGradient D I E p q = 0 := ite_eq_left ⟨fp,fq⟩
 
 theorem partial_right (hE : Cavity D (I ∪ J) E) (fp : Free D J p) (fq : Free D J q)
     (s : Step p q) : partialGradient D I E p q = flag E q - flag E p := by
@@ -125,7 +129,7 @@ theorem Split.old (h : Split D I J) (hel : ∀ i ∈ I, Eligible D i)
     · rfl
     · exact same _ _ hx hy ed
     · exact (same _ _ hy hx ed).symm
-  simp only [flag,if_neg hE.1,if_pos hp] at g
+  simp only [flag,ite_eq_right hE.1,ite_eq_left hp] at g
   omega
 
 end Faces

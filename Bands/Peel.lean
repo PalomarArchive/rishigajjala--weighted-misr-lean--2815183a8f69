@@ -1,4 +1,8 @@
-import Bands.Vertical
+module
+
+public import Bands.Vertical
+
+@[expose] public section
 
 /-! Removing one full-height fragment by cuts at its two true sides.
 There is no need to sort the full-height fragments. The x-endpoint

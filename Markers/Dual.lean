@@ -1,5 +1,9 @@
-import Global.Basic
-import LPResult
+module
+
+public import Global.Basic
+public import LPResult
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -25,7 +29,7 @@ lemma rows_card (s : IDSet) (R : MWISR.Rectangles) : (rows s R).card ≤ s.card^
 
 lemma witness_spec (hu : u ∈ rows s R) : cliqueAt s R (witness s R u) = u := by
   have e := mem_image.mp hu
-  rw [witness,dif_pos e]
+  rw [witness,dite_eq_left e]
   exact e.choose_spec.2
 
 lemma rows_sub (hu : u ∈ rows s R) : u ⊆ s := by
@@ -110,7 +114,7 @@ def dualPrices (s : IDSet) (R : MWISR.Rectangles) (w : MWISR.Values) : Atom → 
 lemma dualPrices_ok (ne : s.Nonempty) (hw : ∀ i ∈ s, 0 ≤ w i) :
     Dual s R w (dualPrices s R w) := by
   have ex := dual_exists (R := R) ne hw
-  rw [dualPrices,dif_pos ex]
+  rw [dualPrices,dite_eq_left ex]
   exact ex.choose_spec
 
 end GridMW

@@ -1,4 +1,8 @@
-import Small.Slice
+module
+
+public import Small.Slice
+
+@[expose] public section
 
 /-!
 # Finite table for the protected base case
@@ -42,7 +46,7 @@ def best (w : Layer.Profits) (L : Finset Ids) : Ids :=
 
 theorem best_spec (w : Layer.Profits) {L : Finset Ids} (h : L.Nonempty) :
     best w L ∈ L ∧ ∀ I ∈ L, Layer.total w true I ≤ Layer.total w true (best w L) := by
-  rw [best,dif_pos h]
+  rw [best,dite_eq_left h]
   exact (exists_max_image L (Layer.total w true) h).choose_spec
 
 abbrev Rows := Finset (Window × Ids)

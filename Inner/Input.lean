@@ -1,4 +1,8 @@
-import Inner.Candidates
+module
+
+public import Inner.Candidates
+
+@[expose] public section
 
 /-!
 # Feasibility and profit bounds for every candidate
@@ -109,7 +113,7 @@ lemma protected_band {P : Box}
 lemma Valid.short (v : t.Valid) : Short.Valid t.problem t.plane t.all t.Z.rank := by
   refine ⟨fun _ m => fit m,fun i _ j _ => same t i j,?_,?_⟩
   · intro i _
-    exact ⟨fun h => if_pos h,fun h => if_neg h⟩
+    exact ⟨fun h => ite_eq_left h,fun h => ite_eq_right h⟩
   · exact ⟨fun _ m => ⟨v.z.tree.rank_pos _ (protected_band m),v.z.height _ (protected_band m)⟩,
       fun _ m _ k => v.z.tree.laminar _ (protected_band m) _ (protected_band k),
       fun _ m _ k => v.z.nested _ (protected_band m) _ (protected_band k)⟩

@@ -1,5 +1,9 @@
-import Guillotine.GapMarks
-import Guillotine.WallGeometry
+module
+
+public import Guillotine.GapMarks
+public import Guillotine.WallGeometry
+
+@[expose] public section
 
 /-!
 All the coordinates of a plan are specified before choosing the fillings
@@ -60,7 +64,7 @@ lemma right_pay (b : ℕ) (A C : Finset Rect) (B R J : Finset ℝ)
   intro q _ h
   have g : First b B R q.x.r := by simpa [mirrorZone,view] using h
   have j : wallChild b B R q := Or.inl g
-  rw [vertical,if_pos j,horizontal,if_pos g]
+  rw [vertical,ite_eq_left j,horizontal,ite_eq_left g]
   exact ⟨subset_union_right,Subset.rfl⟩
 
 lemma left_pay (b : ℕ) (A C : Finset Rect) (B R J : Finset ℝ)
@@ -72,7 +76,7 @@ lemma left_pay (b : ℕ) (A C : Finset Rect) (B R J : Finset ℝ)
   change lastZone b B R q.x.l at h
   have g : ¬First b B R q.x.r := fun e => h.2 (e.down q.x.pos.le)
   have j : wallChild b B R q := Or.inr h
-  rw [vertical,if_pos j,horizontal,if_neg g,if_pos h]
+  rw [vertical,ite_eq_left j,horizontal,ite_eq_right g,ite_eq_left h]
   exact ⟨subset_union_right,Subset.rfl⟩
 
 lemma horizontal_card : (horizontal b A C B R t q).card ≤ 2 := by
@@ -112,7 +116,7 @@ lemma next_wall (small : A.card ≤ k) (tag : wallChild (width k) B R q) :
     ?_,Or.inr ⟨few,empty,?_,horizontal_card⟩⟩
   · rw [empty]
     exact empty_subset _
-  · rw [vertical,if_pos tag]
+  · rw [vertical,ite_eq_left tag]
     exact union_subset subset_union_left recolor
 
 lemma next_balanced (small : A.card ≤ k) (dj : Disjoint B R)
@@ -140,8 +144,8 @@ lemma next_balanced (small : A.card ≤ k) (dj : Disjoint B R)
       (m.along_end dj _ _ _ _) (m.reverse.along_end dj _ _ _ _)
   refine ⟨D,E,disjoint_sdiff,step,(card_le_card er).trans few,
     Subset.trans subset_union_left subset_union_left,recolor,Or.inl ⟨er,?_,?_⟩⟩
-  · rw [horizontal,if_neg (fun h => tag (Or.inl h)),if_neg (fun h => tag (Or.inr h))]
-  · rw [vertical,if_neg tag]
+  · rw [horizontal,ite_eq_right (fun h => tag (Or.inl h)),ite_eq_right (fun h => tag (Or.inr h))]
+  · rw [vertical,ite_eq_right tag]
 
 lemma next_cuts (small : A.card ≤ k) (dj : Disjoint B R)
     (safe : Safe (width k) (hgt k) B R) (few : R.card ≤ 2*k)

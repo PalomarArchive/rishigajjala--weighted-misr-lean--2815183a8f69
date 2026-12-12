@@ -1,4 +1,8 @@
-import Library.Rank
+module
+
+public import Library.Rank
+
+@[expose] public section
 
 /-! A simultaneous replacement at all bags, including their fillings. -/
 open Classical Finset

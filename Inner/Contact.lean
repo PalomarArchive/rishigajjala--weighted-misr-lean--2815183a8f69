@@ -1,4 +1,8 @@
-import Inner.Comparison
+module
+
+public import Inner.Comparison
+
+@[expose] public section
 
 /-!
 # Noncontact of protected blocks

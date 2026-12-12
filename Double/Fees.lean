@@ -1,4 +1,8 @@
-import Double.Witness
+module
+
+public import Double.Witness
+
+@[expose] public section
 
 /-! The two charges at a single box. -/
 noncomputable section

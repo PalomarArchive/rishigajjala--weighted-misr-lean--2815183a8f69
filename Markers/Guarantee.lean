@@ -1,5 +1,9 @@
-import Markers.Board
-import Challenge
+module
+
+public import Markers.Board
+public import RectangleModel
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -81,7 +85,7 @@ theorem for_prices (hf : MenuCorrect f) (he : 0 < ε)
   obtain ⟨F,p,best⟩ := exists_max_image (MWISR.packings s R) A.W
     (show (MWISR.packings s R).Nonempty from ⟨_,nil_legal _ _⟩)
   have top : A.best ≤ A.W F := by
-    rw [Board.best,dif_pos (show A.labels.Nonempty from ne)]
+    rw [Board.best,dite_eq_left (show A.labels.Nonempty from ne)]
     apply sup'_le
     intro i m
     have q := best {i} (single_legal m)
@@ -119,14 +123,14 @@ theorem supplied {engine : Engine} (hf : MenuCorrect f)
   · have hp : ∀ i ∈ t, 0 < w i := fun _ m => (mem_filter.mp m).2
     have d := spec (R := R) ne hp
     obtain ⟨p,b⟩ := for_prices hf he ne hp d
-    have e1 : withPrices engine f ε s R w = runBoard f ε t R w (engine t R w) := if_pos ne
+    have e1 : withPrices engine f ε s R w = runBoard f ε t R w (engine t R w) := ite_eq_left ne
     rw [e1]
     refine ⟨mem_filter.mpr ⟨mem_powerset.mpr (Subset.trans (legal_sub p) (filter_subset _ _)),
       (mem_filter.mp p).2⟩,?_⟩
     intro I m
     rw [← positive_sum hw (legal_sub m)]
     exact b _ (legal_positive m w)
-  · have e1 : withPrices engine f ε s R w = ∅ := if_neg ne
+  · have e1 : withPrices engine f ε s R w = ∅ := ite_eq_right ne
     rw [e1]
     refine ⟨nil_legal _ _,?_⟩
     intro I m

@@ -1,8 +1,12 @@
-import AxisParallelGuillotineCuts.Analysis.Counting
-import AxisParallelGuillotineCuts.Analysis.Separator
-import AxisParallelGuillotineCuts.Analysis.Shells
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Counting
+public import AxisParallelGuillotineCuts.Analysis.Separator
+public import AxisParallelGuillotineCuts.Analysis.Shells
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 
@@ -341,7 +345,7 @@ theorem hit_price_witness {S : Family ℝ} {N C k : ℕ} (hC : 16 ≤ C)
   change near C j < distance d i (x j) at lo
   refine ⟨x j,?_,avoid⟩
   cases d <;>
-    simp only [interval,Bool.false_eq_true,if_false,if_true,PriceInterval.Hit,distance] at * <;>
+    simp only [interval,Bool.false_eq_true,ite_false,ite_true,PriceInterval.Hit,distance] at * <;>
     constructor <;> linarith
 
 end

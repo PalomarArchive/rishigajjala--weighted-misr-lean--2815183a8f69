@@ -1,4 +1,8 @@
-import Small.Core
+module
+
+public import Small.Core
+
+@[expose] public section
 
 /-!
 # Local grid and cut menu
@@ -102,7 +106,7 @@ theorem mem_boxes {T : Box} (h : OnGrid (G false) (G true) T) : T ∈ boxes Q G 
   have x : (frame T false).1 < (frame T false).2 := T.X.proper
   have y : (frame T true).1 < (frame T true).2 := T.Y.proper
   unfold asBox
-  rw [dif_pos x,dif_pos y]
+  rw [dite_eq_left x,dite_eq_left y]
   rfl
 
 /-- Extend a trial by one grid box or leave it unchanged. -/

@@ -1,4 +1,8 @@
-import Separator.Encode
+module
+
+public import Separator.Encode
+
+@[expose] public section
 
 /-!
 # A finite closed cover

@@ -1,6 +1,10 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
-import Mathlib.Algebra.Order.Group.Defs
-import Mathlib.Algebra.Order.Group.OrderIso
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+public import Mathlib.Algebra.Order.Group.Defs
+public import Mathlib.Algebra.Order.Group.OrderIso
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section

@@ -1,5 +1,9 @@
-import Growth.Global
-import Upper.Solution
+module
+
+public import Growth.Global
+public import Upper.Solution
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

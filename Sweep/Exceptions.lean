@@ -1,4 +1,8 @@
-import Sweep.Levels
+module
+
+public import Sweep.Levels
+
+@[expose] public section
 
 /-!
 # The exceptions at one rank

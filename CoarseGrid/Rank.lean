@@ -1,4 +1,8 @@
-import CoarseGrid.Greedy
+module
+
+public import CoarseGrid.Greedy
+
+@[expose] public section
 
 /-!
 # Choosing the cuts of a band
@@ -44,13 +48,13 @@ lemma Fits.contains (h : a.Fits) (I : Span) : a.level I ∈ a.exponents I := by
   have ne : (a.exponents I).Nonempty :=
     ⟨a.k-1,mem_filter.mpr ⟨mem_range.mpr (by omega),
       lt_of_le_of_lt (card_filter_le _ _) h.size⟩⟩
-  rw [level,dif_pos ne]
+  rw [level,dite_eq_left ne]
   exact min'_mem _ _
 
 lemma min_level (inside : r < a.k) (bound : (a.interior I).card < a.D^r) :
     a.level I ≤ r := by
   have m : r ∈ a.exponents I := mem_filter.mpr ⟨mem_range.mpr inside,bound⟩
-  rw [level,dif_pos (show (a.exponents I).Nonempty from ⟨_,m⟩)]
+  rw [level,dite_eq_left (show (a.exponents I).Nonempty from ⟨_,m⟩)]
   exact min'_le _ _ m
 
 lemma Fits.max_level (h : a.Fits) (I : Span) : a.level I < a.k :=

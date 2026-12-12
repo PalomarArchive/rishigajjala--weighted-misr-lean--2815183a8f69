@@ -1,5 +1,9 @@
-import Global.Choices
-import Global.Basic
+module
+
+public import Global.Choices
+public import Global.Basic
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -56,14 +60,14 @@ lemma members (g : A.grid Q) (m : C ∈ A.splits Q) (ans : Stage) :
     C.biUnion (below A Q ans) = C.biUnion ans := by
   apply biUnion_congr rfl
   intro P hp
-  exact dif_pos (subsize g m hp)
+  exact dite_eq_left (subsize g m hp)
 
 lemma filled (h : A.Valid) (b : B.Valid A) (fc : MenuCorrect f)
     (hj : j+1 ≤ A.scale.D) (mem : Stored A B j old) :
     Stored A B (j+1) (fill A B f (j+1) old) := by
   intro Q g a
   induction n : A.size Q using Nat.strong_induction_on generalizing Q with
-  | h n ih =>
+  | ind n ih =>
     rw [fill_eq]
     let ans := fill A B f (j+1) old
     let L := proposals A B f (j+1) old Q (below A Q ans)
@@ -141,6 +145,6 @@ lemma bellman (h : A.Valid) (b : B.Valid A) (fc : MenuCorrect f) :
     obtain ⟨I,m,le⟩ := ok F sub pf inside stages live C pcs test
     apply le.trans
     apply chosen _ _ _ _ _ _ g
-    exact mem_insert_of_mem (mem_union_left _ ((if_pos sm).symm ▸ m))
+    exact mem_insert_of_mem (mem_union_left _ ((ite_eq_left sm).symm ▸ m))
 
 end GridMW

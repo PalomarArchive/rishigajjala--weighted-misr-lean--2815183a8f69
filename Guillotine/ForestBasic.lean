@@ -1,4 +1,8 @@
-import Guillotine.Interface
+module
+
+public import Guillotine.Interface
+
+@[expose] public section
 
 /-! Turning a slicing tree and taking a subfamily of a row forest. -/
 noncomputable section

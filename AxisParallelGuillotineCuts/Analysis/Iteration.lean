@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-! Arithmetic of the rail amplification. All estimates are cross-multiplied
 natural-number inequalities. The only geometric inputs of the final theorem
@@ -92,7 +96,7 @@ private theorem self_le_tower (n : Nat) : n ≤ tower n := by
 
 /-- Compute the least witnessing height up to the given fuel, returning the
 fuel when no height suffices. -/
-private def firstHeight (n : Nat) : Nat → Nat
+def firstHeight (n : Nat) : Nat → Nat
   | 0 => 0
   | h + 1 => if n ≤ tower h then firstHeight n h else h + 1
 

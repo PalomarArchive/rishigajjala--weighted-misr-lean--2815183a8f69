@@ -1,4 +1,8 @@
-import Upper.Frame
+module
+
+public import Upper.Frame
+
+@[expose] public section
 
 /-!
 # Cached trials in both orientations

@@ -1,4 +1,8 @@
-import Net.Edges
+module
+
+public import Net.Edges
+
+@[expose] public section
 
 /-!
 # From connected bag occurrences to a layered elimination order

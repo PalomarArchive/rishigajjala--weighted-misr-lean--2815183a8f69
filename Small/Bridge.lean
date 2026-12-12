@@ -1,7 +1,11 @@
-import Small.Search
-import Separator.Solution
-import Sweep.Solution
-import Net.Solution
+module
+
+public import Small.Search
+public import Separator.Solution
+public import Sweep.Solution
+public import Net.Solution
+
+@[expose] public section
 
 /-!
 # Separator witnesses for the finite menu

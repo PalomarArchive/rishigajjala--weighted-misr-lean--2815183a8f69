@@ -1,6 +1,10 @@
-import AxisParallelGuillotineCuts.Analysis.Budget
-import AxisParallelGuillotineCuts.Analysis.Construction
-import AxisParallelGuillotineCuts.Analysis.Padding
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Budget
+public import AxisParallelGuillotineCuts.Analysis.Construction
+public import AxisParallelGuillotineCuts.Analysis.Padding
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section

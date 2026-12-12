@@ -1,4 +1,8 @@
-import Guillotine.StrictGrid
+module
+
+public import Guillotine.StrictGrid
+
+@[expose] public section
 
 /-!
 # Transporting guillotine trees through the perturbation
@@ -76,7 +80,7 @@ def place (S : Finset Rect) (A : Rect) : Rect :=
 
 theorem place_preserves (S : Finset Rect) : Preserves S (place S) := by
   intro A hA B hB d h
-  rw [place,dif_pos hA,place,dif_pos hB]
+  rw [place,dite_eq_left hA,place,dite_eq_left hB]
   exact (forward (a := ⟨A,hA⟩) (b := ⟨B,hB⟩) (d := d) h).le
 
 theorem recover (sub : U ⊆ family S) : (U.image (back S)).image (place S) = U := by
@@ -84,7 +88,7 @@ theorem recover (sub : U ⊆ family S) : (U.image (back S)).image (place S) = U 
   refine (image_congr (g := id) ?_).trans (by simp)
   intro A hA
   obtain ⟨a,rfl⟩ := mem_family.mp (sub hA)
-  simp only [Function.comp_apply,back_placed,place,dif_pos a.property,id_eq]
+  simp only [Function.comp_apply,back_placed,place,dite_eq_left a.property,id_eq]
 
 /-- Exact transport of trees in both directions on every subset. -/
 theorem sep_iff (sub : U ⊆ family S) : Sep U ↔ Sep (U.image (back S)) := by

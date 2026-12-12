@@ -1,5 +1,9 @@
-import Guillotine.Interface
-import Guillotine.ForestRestore
+module
+
+public import Guillotine.Interface
+public import Guillotine.ForestRestore
+
+@[expose] public section
 
 /-!
 # Four forests of horizontal or vertical rows

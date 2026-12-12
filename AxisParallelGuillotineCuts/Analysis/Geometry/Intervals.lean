@@ -1,7 +1,11 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 

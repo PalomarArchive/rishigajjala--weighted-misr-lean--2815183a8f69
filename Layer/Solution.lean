@@ -1,4 +1,8 @@
-import Layer.Budget
+module
+
+public import Layer.Budget
+
+@[expose] public section
 
 /-! Correctness of the bottom-up table, and the bound on solver queries. -/
 open Classical Finset PackingGrid Faces
@@ -17,11 +21,11 @@ theorem entries_ok (a : A.OK) (sol : A.Solves θ f) (lo : 0 ≤ 1-θ) (hi : 1-θ
   | succ k ih =>
     rw [Instance.entries]
     by_cases eq : A.level s = k
-    · simp only [if_pos (And.intro m eq)]
+    · simp only [ite_eq_left (And.intro m eq)]
       apply row_step a sol lo hi m
       intro c hc v
       exact ih hc (v.trans_eq eq)
-    · simp only [if_neg (show ¬(s ∈ A.states ∧ A.level s = k) from fun h => eq h.2)]
+    · simp only [ite_eq_right (show ¬(s ∈ A.states ∧ A.level s = k) from fun h => eq h.2)]
       exact ih m (by omega)
 
 theorem entries_card (a : A.OK) (sol : A.Solves θ f) (k : ℕ) (s : State) :
@@ -91,6 +95,6 @@ def clip (U : IDs) (g J t : ℕ) (f : Solver) : Solver :=
 
 theorem compute_eq_clip (D : Plane) (U : IDs) (w : Profits) (g J t : ℕ) (f : Solver) :
     compute D U w g J t f = compute D U w g J t (clip U g J t f) :=
-  queries fun _ h k => (if_pos ⟨h,k⟩).symm
+  queries fun _ h k => (ite_eq_left ⟨h,k⟩).symm
 
 end Layer

@@ -1,5 +1,9 @@
-import Growth.Parameters
-import Small.Size
+module
+
+public import Growth.Parameters
+public import Small.Size
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

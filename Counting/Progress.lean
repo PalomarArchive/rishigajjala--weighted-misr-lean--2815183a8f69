@@ -1,4 +1,8 @@
-import Counting.Energy
+module
+
+public import Counting.Energy
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

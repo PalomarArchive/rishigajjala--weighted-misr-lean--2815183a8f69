@@ -1,7 +1,11 @@
-import AxisParallelGuillotineCuts.Analysis.Prefix
-import AxisParallelGuillotineCuts.Analysis.Knots
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Fin.Rev
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Prefix
+public import AxisParallelGuillotineCuts.Analysis.Knots
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Fin.Rev
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section

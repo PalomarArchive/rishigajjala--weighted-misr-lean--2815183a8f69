@@ -1,4 +1,8 @@
-import Net.Protect
+module
+
+public import Net.Protect
+
+@[expose] public section
 
 /-!
 # Uniform protected deletion on ordered layered graphs

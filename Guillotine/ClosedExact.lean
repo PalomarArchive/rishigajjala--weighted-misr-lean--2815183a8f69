@@ -1,5 +1,9 @@
-import Guillotine.ClosedLabels
-import Guillotine.DP
+module
+
+public import Guillotine.ClosedLabels
+public import Guillotine.DP
+
+@[expose] public section
 
 /-!
 # Exact optimization on original labels

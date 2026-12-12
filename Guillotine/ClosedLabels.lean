@@ -1,4 +1,8 @@
-import Guillotine.ClosedTransfer
+module
+
+public import Guillotine.ClosedTransfer
+
+@[expose] public section
 
 /-!
 # Repeated rectangles and real weights
@@ -46,7 +50,7 @@ theorem owner_ok (w : Values) (ha : a ∈ input s R) :
   have h : (fiber s R a).Nonempty := ⟨j,mem_filter.mpr ⟨hj,e⟩⟩
   obtain ⟨m,mx⟩ := (exists_max_image _ w h).choose_spec
   obtain ⟨u,v⟩ := mem_filter.mp m
-  simp only [price,owner,dif_pos h]
+  simp only [price,owner,dite_eq_left h]
   exact ⟨u,v,fun i hi f => mx i (mem_filter.mpr ⟨hi,f⟩)⟩
 
 theorem price_nonneg (R : Rectangles) (hw : ∀ i ∈ s, 0 ≤ w i) :

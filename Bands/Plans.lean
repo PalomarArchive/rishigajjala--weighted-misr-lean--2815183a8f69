@@ -1,4 +1,8 @@
-import Bands.Potential
+module
+
+public import Bands.Potential
+
+@[expose] public section
 
 /-! Certificates and elementary operations for recursive partitions. -/
 noncomputable section

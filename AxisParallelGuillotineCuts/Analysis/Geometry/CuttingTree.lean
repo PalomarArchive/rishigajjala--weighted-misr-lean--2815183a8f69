@@ -1,4 +1,8 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
 
 /-!
 The separator used in the staircase counting argument. Coordinates can belong

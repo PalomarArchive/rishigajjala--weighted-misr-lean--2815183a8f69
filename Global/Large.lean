@@ -1,4 +1,8 @@
-import Global.Model
+module
+
+public import Global.Model
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

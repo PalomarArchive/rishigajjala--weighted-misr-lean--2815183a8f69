@@ -1,4 +1,8 @@
-import MWISR.Base
+module
+
+public import MWISR.Base
+
+@[expose] public section
 
 /-!
 The objective gain − loss is affine separately in each indicator. Fixing
@@ -10,10 +14,10 @@ noncomputable section
 open Classical Finset
 namespace MWISR.Extraction
 
-private def setCoord (z : Values) (i : ℕ) (t : ℝ) : Values :=
+def setCoord (z : Values) (i : ℕ) (t : ℝ) : Values :=
   fun j => if j = i then t else z j
 
-private def score (s : Family) (R : Rectangles) (c z : Values) : ℝ :=
+def score (s : Family) (R : Rectangles) (c z : Values) : ℝ :=
   gain s c z - loss s R c z
 
 private lemma score_affine (s : Family) (R : Rectangles) (c z : Values) (i : ℕ) :
@@ -94,7 +98,7 @@ private lemma round_all (s : Family) (R : Rectangles) (c z : Values)
       simp only [List.mem_cons, not_or] at hj
       simpa [setCoord, hj.1] using hsame j hj.2
 
-private def cheaper (c : Values) (e : ℕ × ℕ) : ℕ :=
+def cheaper (c : Values) (e : ℕ × ℕ) : ℕ :=
   if c e.1 ≤ c e.2 then e.1 else e.2
 
 private lemma cheaper_profit (c : Values) (e : ℕ × ℕ) :

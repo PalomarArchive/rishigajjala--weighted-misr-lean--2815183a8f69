@@ -1,4 +1,8 @@
-import Small.Core
+module
+
+public import Small.Core
+
+@[expose] public section
 
 /-!
 # Computing components of the surviving list

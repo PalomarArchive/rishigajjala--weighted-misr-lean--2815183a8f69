@@ -1,5 +1,9 @@
-import WeightBits.Points
-import Growth.Parameters
+module
+
+public import WeightBits.Points
+public import Growth.Parameters
+
+@[expose] public section
 
 /-!
 # A uniform polynomial bit budget

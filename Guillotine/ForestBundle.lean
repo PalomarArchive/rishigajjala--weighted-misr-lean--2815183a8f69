@@ -1,4 +1,8 @@
-import Guillotine.ForestGrove
+module
+
+public import Guillotine.ForestGrove
+
+@[expose] public section
 
 /-!
 # Joining four oriented forests
@@ -22,15 +26,15 @@ def put (M : Records) (w : Wall) (A : Family) : Records :=
   fun z => if z = w then A else M z
 
 @[simp] theorem put_same (M : Records) (w : Wall) (A : Family) :
-    put M w A w = A := if_pos rfl
+    put M w A w = A := ite_eq_left rfl
 
 @[simp] theorem put_other (h : z ≠ w) (M : Records) (A : Family) :
-    put M w A z = M z := if_neg h
+    put M w A z = M z := ite_eq_right h
 
 def switch (w z : Wall) : Wall :=
   if z = w then opp w else if z = opp w then w else z
 
-@[simp] theorem switch_self (w : Wall) : switch w w = opp w := if_pos rfl
+@[simp] theorem switch_self (w : Wall) : switch w w = opp w := ite_eq_left rfl
 
 @[simp] theorem switch_opp (w : Wall) : switch w (opp w) = w := by simp [switch]
 

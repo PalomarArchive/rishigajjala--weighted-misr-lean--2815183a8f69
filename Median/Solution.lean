@@ -1,7 +1,11 @@
-import Median.Trace
-import Median.Bits
-import OpenInput.Order
-import Challenge
+module
+
+public import Median.Trace
+public import Median.Bits
+public import OpenInput.Order
+public import RectangleModel
+
+@[expose] public section
 
 open GridMW
 noncomputable section

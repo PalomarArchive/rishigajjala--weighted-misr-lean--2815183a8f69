@@ -1,8 +1,12 @@
-import GuillotineStatement
-import Guillotine.Geometry
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Finset.Prod
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import GuillotineStatement
+public import Guillotine.Geometry
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # The endpoint grid
@@ -74,7 +78,7 @@ theorem mem_allowed : a ∈ allowed S q ↔ a ∈ S ∧ Fits q a := mem_filter
 theorem root_fits (ha : a ∈ S) : Fits (root S) a := by
   intro d
   have h : (ends S d).Nonempty := ⟨_,ends_left ha d⟩
-  simp only [root,dif_pos h]
+  simp only [root,dite_eq_left h]
   exact ⟨min'_le _ _ (ends_left ha d),le_max' _ _ (ends_right ha d)⟩
 
 theorem root_mem (h : S.Nonempty) : root S ∈ grid S := by
@@ -84,7 +88,7 @@ theorem root_mem (h : S.Nonempty) : root S ∈ grid S := by
   have e : (ends S d).Nonempty := ⟨_,ends_left ha d⟩
   have ht := root_fits ha d
   refine ⟨?_,(ht.1.trans_lt (proj d a).pos).trans_le ht.2⟩
-  simp only [root,dif_pos e]
+  simp only [root,dite_eq_left e]
   exact ⟨min'_mem _ _,max'_mem _ _⟩
 
 theorem mem_lines : c ∈ lines S ↔ c.2 ∈ ends S c.1 := by
@@ -108,16 +112,16 @@ theorem child_grid (hq : q ∈ grid S) (hc : c ∈ cuts S q) :
   · intro d
     by_cases h : d = c.1
     · subst d
-      simp only [low,if_true]
+      simp only [low,ite_true]
       exact ⟨⟨(mem_grid.mp hq _).1.1,e⟩,l⟩
-    simp only [low,if_neg h]
+    simp only [low,ite_eq_right h]
     exact mem_grid.mp hq _
   · intro d
     by_cases h : d = c.1
     · subst d
-      simp only [high,if_true]
+      simp only [high,ite_true]
       exact ⟨⟨e,(mem_grid.mp hq _).1.2⟩,r⟩
-    simp only [high,if_neg h]
+    simp only [high,ite_eq_right h]
     exact mem_grid.mp hq _
 
 theorem child_level (hc : c ∈ cuts S q) :
@@ -130,9 +134,9 @@ theorem child_level (hc : c ∈ cuts S q) :
       obtain ⟨m,p,t⟩ := mem_cuts.mp hk
       apply mem_cuts.mpr
       by_cases e : k.1 = c.1
-      · simp only [low,e,if_true] at p t ⊢
+      · simp only [low,e,ite_true] at p t ⊢
         exact ⟨e ▸ m,p,t.trans r⟩
-      simp only [low,if_neg e] at p t
+      simp only [low,ite_eq_right e] at p t
       exact ⟨m,p,t⟩
     · have v := (mem_cuts.mp (h hc)).2.2
       simp [low] at v
@@ -142,9 +146,9 @@ theorem child_level (hc : c ∈ cuts S q) :
       obtain ⟨m,p,t⟩ := mem_cuts.mp hk
       apply mem_cuts.mpr
       by_cases e : k.1 = c.1
-      · simp only [high,e,if_true] at p t ⊢
+      · simp only [high,e,ite_true] at p t ⊢
         exact ⟨e ▸ m,l.trans p,t⟩
-      simp only [high,if_neg e] at p t
+      simp only [high,ite_eq_right e] at p t
       exact ⟨m,p,t⟩
     · have v := (mem_cuts.mp (h hc)).2.1
       simp [high] at v
@@ -157,7 +161,7 @@ theorem grid_card (S : Family) : (grid S).card ≤ (2*S.card)^4 := by
   rw [grid,Fintype.card_piFinset]
   calc
     _ ≤ ∏ _ : Bool, (2*S.card)^2 := by
-      apply prod_le_prod'
+      apply prod_le_prod
       intro d _
       apply (card_filter_le _ _).trans
       rw [card_product,pow_two]

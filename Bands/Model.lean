@@ -1,4 +1,8 @@
-import Support
+module
+
+public import Support
+
+@[expose] public section
 
 /-!
 # Horizontal partition of a small box

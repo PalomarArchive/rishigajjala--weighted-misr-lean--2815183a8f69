@@ -1,5 +1,9 @@
-import Faces.Challenge
-import Library.Grid
+module
+
+public import Faces.Challenge
+public import Library.Grid
+
+@[expose] public section
 
 /-! Elementary geometry of integer cells and rectangular blocks. -/
 open Classical Finset PackingGrid
@@ -174,9 +178,9 @@ theorem side_toward {d : Direction} (ha : Eligible D i) (hx : Eligible D j)
   have y := hs.1
   unfold SideToward
   split_ifs with f
-  · rw [if_pos f] at y
+  · rw [ite_eq_left f] at y
     exact ⟨by omega,hh.symm⟩
-  · rw [if_neg f] at y
+  · rw [ite_eq_right f] at y
     exact ⟨by omega,hh⟩
 
 theorem incomingTheorem : IncomingTheorem := by

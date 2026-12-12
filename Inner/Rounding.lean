@@ -1,4 +1,8 @@
-import Inner.Comparison
+module
+
+public import Inner.Comparison
+
+@[expose] public section
 
 /-!
 # A single rounding budget for the two kinds of entries
@@ -63,7 +67,7 @@ lemma Comparison.regular (c : t.Comparison H C) (v : t.Valid) :
   rw [e,add_zero]
   apply sum_le_sum
   intro i m
-  rw [profit,if_neg (c.only_ordinary m)]
+  rw [profit,ite_eq_right (c.only_ordinary m)]
   have z : t.label i ∈ t.all := mem_union_left _ (c.ordinary m)
   have g := v.credit_le z
   rw [value,label_payload (c.labels m),Board.W,sum_singleton] at g

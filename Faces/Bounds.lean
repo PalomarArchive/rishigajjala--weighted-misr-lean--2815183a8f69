@@ -1,8 +1,12 @@
-import Faces.Pinch
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Order.Interval.Finset.Basic
+module
+
+public import Faces.Pinch
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Order.Interval.Finset.Basic
+
+@[expose] public section
 
 /-! Every cavity is bounded. From a westernmost and an easternmost cell
 one obtains two distinct neighbors. -/

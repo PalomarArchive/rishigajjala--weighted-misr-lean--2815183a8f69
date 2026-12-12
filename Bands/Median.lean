@@ -1,5 +1,9 @@
-import Bands.Choice
-import Bands.Peel
+module
+
+public import Bands.Choice
+public import Bands.Peel
+
+@[expose] public section
 
 /-! The median step, with the middle and the two outer parts treated
 separately. All witnesses for a costly middle part use the family before

@@ -1,6 +1,10 @@
-import Net.Graph
-import Mathlib.Data.Prod.Lex
-import Mathlib.Data.Finset.Max
+module
+
+public import Net.Graph
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-!
 # Ordered completions
@@ -89,7 +93,7 @@ theorem Elim.erase (g : Elim S H o) (h : C ⊆ S) (hc : Connected H C)
   let F : ℕ → Prop := fun v =>
     if v = x then ∃ u ∈ C.erase x, H x u ∧ f u else f v
   have transfer : ∀ u ∈ C.erase x, F u ↔ f u :=
-    fun u hu => if_neg (mem_erase.mp hu).1 |>.to_iff
+    fun u hu => ite_eq_right (mem_erase.mp hu).1 |>.to_iff
   have neig : ∀ u ∈ C.erase x, H x u → (F x ↔ F u) := by
     intro u hu hxu
     have ear : ∀ v ∈ C.erase x, H x v → v ∈ earlier S H o x := by

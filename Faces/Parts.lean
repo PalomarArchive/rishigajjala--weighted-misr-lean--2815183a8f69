@@ -1,4 +1,8 @@
-import Faces.Clean
+module
+
+public import Faces.Clean
+
+@[expose] public section
 
 /-! Components of the finite graph of closed-block contacts. -/
 open Classical Finset PackingGrid

@@ -1,4 +1,8 @@
-import Small.Table
+module
+
+public import Small.Table
+
+@[expose] public section
 
 /-!
 # Zero or one ordinary member

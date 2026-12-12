@@ -1,5 +1,9 @@
-import Net.Faces
-import Net.Clusters
+module
+
+public import Net.Faces
+public import Net.Clusters
+
+@[expose] public section
 
 /-!
 # Draw a finite family of rectangles on a padded square grid
@@ -131,7 +135,7 @@ theorem color_owner (he : A.color p = label i) : i ∈ S ∧ A.Core i p := by
 theorem color_core (hi : i ∈ S) (hp : A.Core i p) : A.color p = label i := by
   have hn := (A.body_in hi (A.core_sub hp)).2
   have h : ∃ j ∈ S, A.Core j p := ⟨i,hi,hp⟩
-  rw [color,if_neg hn,dif_pos h]
+  rw [color,ite_eq_right hn,dite_eq_left h]
   exact congrArg label (A.core_unique h.choose_spec.1 hi h.choose_spec.2 (A.core_sub hp))
 
 theorem color_single (he : A.color p = single q) : p = q := by

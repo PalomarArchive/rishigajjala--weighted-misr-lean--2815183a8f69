@@ -1,4 +1,8 @@
-import MWISR.GeoBasic
+module
+
+public import MWISR.GeoBasic
+
+@[expose] public section
 
 /-!
 The predecessor count includes containers. A strict vertical span forces

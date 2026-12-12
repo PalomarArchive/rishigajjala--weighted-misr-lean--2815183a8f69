@@ -1,4 +1,8 @@
-import WeightBits.Solution
+module
+
+public import WeightBits.Solution
+
+@[expose] public section
 
 /-!
 # Coordinates used in the global table

@@ -1,5 +1,9 @@
-import Net.Order
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Net.Order
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 /-!
 # Bands of a layering
@@ -51,10 +55,10 @@ theorem div_step {a b : ℕ} (ha : a ≤ b + 1) (hb : b ≤ a + 1)
   · rw [he]
   · subst a
     have hn : ¬ q ∣ b+1 := fun h => ra (Nat.mod_eq_zero_of_dvd h)
-    rw [Nat.succ_div,if_neg hn,Nat.add_zero]
+    rw [Nat.succ_div,ite_eq_right hn,Nat.add_zero]
   · subst b
     have hn : ¬ q ∣ a+1 := fun h => rb (Nat.mod_eq_zero_of_dvd h)
-    rw [Nat.succ_div,if_neg hn,Nat.add_zero]
+    rw [Nat.succ_div,ite_eq_right hn,Nat.add_zero]
 
 theorem cheap_band (S : Finset ℕ) (j : ℕ → ℕ) (w : ℕ → ℝ) (hq : 0 < q) :
     ∃ (p : ℕ) (D : Finset ℕ), D ⊆ S ∧

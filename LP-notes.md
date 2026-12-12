@@ -1,10 +1,12 @@
 # The clique LP
 
-[Challenge.lean](Challenge.lean) states the gap and coloring results. [LPResult.lean](LPResult.lean) connects them to the proofs in [MWISR.lean](MWISR.lean). [Rounding/Solution.lean](Rounding/Solution.lean) proves the guarantee for the rounding algorithm, and [Rounding/Limits.lean](Rounding/Limits.lean) bounds the arithmetic precision used in the rounding stage.
+The [standalone statements](Challenge.lean) use labelled inputs under both conventions. [Audit/Clique.lean](Audit/Clique.lean) connects them to the results below.
+
+[RectangleModel.lean](RectangleModel.lean) states the gap and coloring results. [LPResult.lean](LPResult.lean) connects them to the proofs in [MWISR.lean](MWISR.lean). [Rounding/Solution.lean](Rounding/Solution.lean) proves the guarantee for the rounding algorithm, and [Rounding/Limits.lean](Rounding/Limits.lean) bounds the arithmetic precision used in the rounding stage.
 
 ## Statements and proofs
 
-| Proposition in [Challenge.lean](Challenge.lean) | Proof in [LPResult.lean](LPResult.lean) | Theorem in [MWISR.lean](MWISR.lean) |
+| Proposition in [RectangleModel.lean](RectangleModel.lean) | Proof in [LPResult.lean](LPResult.lean) | Theorem in [MWISR.lean](MWISR.lean) |
 |---|---|---|
 | `WeightedGap` | `solveWeightedGap` | `weighted_gap` |
 | `FractionalCover` | `solveFractionalCover` | `fractional_cover` |
@@ -14,7 +16,7 @@
 * `MWISR.fractional_cover` covers any feasible LP demand vector by nonnegative weights on actual packings of total weight at most 262144. The proof uses a minimum of squared coverage deficits.
 * `MWISR.fractional_coloring` takes a bound ω on the size of every clique and covers every rectangle by packings of total weight at most 262144ω. Coverage at each rectangle is at least one.
 
-In [Challenge.lean](Challenge.lean), an index is a natural number. All substantive quantifiers are restricted to the given finite family. Rectangles are pairs of real closed intervals with ordered endpoints. Different indices can have identical data. Both intervals can have length zero. `Box.Hit` uses weak inequalities at both ends. `Box.Meets` means that there exists a common point. The feasibility condition `Feas` quantifies over the entire real plane. There are no constraints on aspect ratios, input depth, or weight ratios.
+In [RectangleModel.lean](RectangleModel.lean), an index is a natural number. All substantive quantifiers are restricted to the given finite family. Rectangles are pairs of real closed intervals with ordered endpoints. Different indices can have identical data. Both intervals can have length zero. `Box.Hit` uses weak inequalities at both ends. `Box.Meets` means that there exists a common point. The feasibility condition `Feas` quantifies over the entire real plane. There are no constraints on aspect ratios, input depth, or weight ratios.
 
 ## Dependency map
 

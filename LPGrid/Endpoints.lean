@@ -1,4 +1,8 @@
-import MWISR.GeoRemoval
+module
+
+public import MWISR.GeoRemoval
+
+@[expose] public section
 
 /-!
 # Finite endpoint grids
@@ -70,7 +74,7 @@ def top {α : Type} (f : α → ℕ) (default : α) (v : Finset α) : α :=
 
 theorem top_spec {α : Type} (f : α → ℕ) (default : α) {v : Finset α} (h : v.Nonempty) :
     top f default v ∈ v ∧ ∀ y ∈ v, f y ≤ f (top f default v) := by
-  rw [top,dif_pos h]
+  rw [top,dite_eq_left h]
   exact (exists_max_image v f h).choose_spec
 
 end MWISR.LPGrid

@@ -1,6 +1,10 @@
-import Rounding.Solution
-import LPShare.Weights
-import LPShare.Cache
+module
+
+public import Rounding.Solution
+public import LPShare.Weights
+public import LPShare.Cache
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

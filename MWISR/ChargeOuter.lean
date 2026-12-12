@@ -1,4 +1,8 @@
-import MWISR.ChargeDefs
+module
+
+public import MWISR.ChargeDefs
+
+@[expose] public section
 
 /-! The charges to a fixed source. Its boundary has only six relevant
 points. For rectangles in its interior, the support restriction embodied

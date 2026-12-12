@@ -1,4 +1,8 @@
-import MWISR.ChargeOuter
+module
+
+public import MWISR.ChargeOuter
+
+@[expose] public section
 
 /-! Sum the four charges over all scales. -/
 noncomputable section

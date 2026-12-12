@@ -1,4 +1,8 @@
-import MWISR.ShareStages
+module
+
+public import MWISR.ShareStages
+
+@[expose] public section
 
 /-!
 Every strictly smaller scale than 4w is at most w. Hence the mass below

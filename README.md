@@ -1,68 +1,67 @@
 # A (2 + ε)-approximation for maximum weight independent set of rectangles
 
-**Rishikesh Gajjala, Rajiv Raman, Saurabh Ray**
+**Rishikesh Gajjala, Rajiv Raman and Saurabh Ray**
 
-Lean 4 supplement to the manuscript of 12 December 2026.
+Lean 4 supplement to the manuscript of 12 December 2026, revision 10.
 
-The three main results are the $(2+\varepsilon)$ approximation for arbitrary nonnegative weights, the tight $\Theta(1+\log^* n)$ bound for guillotine packings, and the $2^{18}$ rounding guarantee for the clique LP. The [proof guide](VERIFICATION.md) relates the manuscript sections to the Lean modules.
+[Read the statements](Challenge.lean) · [Read the proofs](Solution.lean) · [Follow the proof guide](VERIFICATION.md) · [Inspect the project metadata](formalization.yaml)
 
-## Start with the statements
+The input is a finite family of labelled axis-parallel rectangles with real coordinates and nonnegative real weights. Distinct labels may describe the same rectangle. When sharing any point counts as a conflict, the input may include segments and points. When only shared interior points count, rectangles must have positive area. Empty families and zero weights are allowed.
 
-[Challenge.lean](Challenge.lean) contains the rectangle model, the objectives for Theorems 1 and 3, and the definition of the enumeration guarantee. It imports only Mathlib. [GuillotineStatement.lean](GuillotineStatement.lean) contains the geometric definitions and Theorem 2. Its only project import is `Challenge`. Neither file contains a proof of a result from the paper.
+## What the five theorems say
 
-[Check.lean](Check.lean) applies these specifications to the actual functions defined in the development and prints the axioms of the resulting theorems. [Solution.lean](Solution.lean) is the root of the proof.
+The [comparison file](comparator.json) selects five theorems in the namespace `Article`. The statements specify the values of the integral and fractional optima independently of the algorithms.
 
-| Paper | Specification | Lean theorem to check |
-| --- | --- | --- |
-| Theorem 1, arbitrary nonnegative weights | `MWISR.Approximation MWISR.tableAlgorithm` | [`MWISR.tableCertified`](Median/Table.lean) |
-| Theorem 1, interior conflicts | `MWISR.InteriorApproximation MWISR.interiorTableAlgorithm` | [`MWISR.interiorTableCertified`](Median/Table.lean) |
-| Theorem 1, polynomial enumeration for fixed ε | `MWISR.Enumeration MWISR.tableAlgorithm MWISR.tableEnumeration` | [`MWISR.tableEnumerationCertified`](Median/Table.lean) |
-| Theorem 2, the ordinary dynamic program, the partition and both ratio bounds | `Guillotine.LogStarBound Guillotine.best` | [`Guillotine.logStarCertified`](Guillotine/LogBound.lean) |
-| Theorem 2, strict cuts on labelled closed inputs | `Guillotine.ClosedRatio Guillotine.closedBest` | [`Guillotine.closedRatioCertified`](Guillotine/Closed.lean) |
-| Theorem 3, rounding | `MWISR.LPApproximation MWISR.lpAlgorithm` | [`MWISR.lpCertified`](Rounding/Solution.lean) |
-| Theorem 3, integrality gap | `MWISR.WeightedGap` | [`MWISR.solveWeightedGap`](LPResult.lean) |
-| Corollary 33 | `MWISR.FractionalColoring` | [`MWISR.solveFractionalColoring`](LPResult.lean) |
+| Lean theorem | Mathematical claim |
+| --- | --- |
+| `modified_table` | For every ε > 0, the modified program returns a packing weighing at least OPT/(2 + ε). The weight cutoff holds with one positive parameter α for every instance at that accuracy. |
+| `guillotine_bounds` | Every packing of size s admits a partition into O(1 + log* s) guillotine-separable classes chosen before the weights. The same order bounds the worst-case weight ratio. A unit-weight example for each positive n gives both lower bounds, with factor 1/16. |
+| `ordinary_dp` | The original dynamic program optimizes over cuts along sides for interior conflicts, and over strict gaps for closed conflicts. With no ties between an end and a different rectangle's start on the same axis, both rules give the same value. |
+| `clique_lp` | The clique LP attains its optimum, the optimum is at most 2¹⁸ OPT, and rounding returns a packing worth at least LP/2¹⁸. |
+| `fractional_coloring` | For every rectangle intersection graph there is a fractional coloring of cost at most 2¹⁸ times the clique number. |
 
-The comparison packing in Theorem 1 and the fractional vector in Theorem 3 are quantified **after** the output has been specified. Neither one is an argument to the respective algorithm. Theorem 2 uses one partition for all assignments of weights.
+Here log* uses base two and stops at one. The ratio is considered only when OPT is positive. The guillotine bound permits cuts along sides even on closed inputs. [A four-rectangle example](Audit/Tie.lean) shows why the separate statement of dynamic programming exactness must specify the cut rule.
 
-## Check the statements alone
+## What is checked
 
-With Elan installed, run these commands from the root of the project. The first fetches just the dependencies used by the statements. The second checks the definitions and statements without importing the proofs.
+[Challenge.lean](Challenge.lean) imports only Mathlib modules. It gives the definitions and statements, with deliberate `sorry` placeholders for five proofs and three algorithm definitions. [Solution.lean](Solution.lean) imports an independent development with the same definitions and supplies the proofs. No proof imports the Challenge. Comparator checks that the statements agree, checks the three named function types and follows the dependencies of the actual proofs and functions.
+
+The three function bodies are supplied by the following modules.
+
+* [`Article.table`](Audit/TwoPlus.lean) uses the [modified table program](Median/Table.lean). It receives ε, the intersection convention and the weighted input. An optimal packing appears only in the comparison. The output must omit any rectangle whose weight is below α times the maximum weight divided by the number of rectangles. [Two separated squares](Audit/CutoffTest.lean) show that an always-exact solver would fail this condition.
+* [`Article.dp`](Audit/Slicing.lean) uses the endpoint table for the ordinary guillotine program. The proof compares the weight of its output with the maximum over all packings that admit the specified recursive cuts.
+* [`Article.rounded`](Audit/Clique.lean) uses an optimal fractional vector and the [rounding procedure](Rounding/Solution.lean). The proof works for any choice of optimum. The same file relates the clique constraints to the original point constraints.
+
+The output requirements do not uniquely specify implementations. The proof uses classical choice for finite selections and an LP optimum. It assumes no additional axioms beyond `propext`, `Classical.choice` and `Quot.sound`. The [counting results](Audit/Counts.lean) and [rounding bounds](Rounding/Limits.lean) cover specified table updates, search choices, tests and bit lengths. **The manuscript supplies the deterministic tie rules and the full running-time proofs.** The formalization supplies neither an executable solver nor a verification of every predicate evaluation and arithmetic operation.
+
+## Reproducing the checks
+
+Install Lean through Elan. The toolchain and manifest pin Lean and Mathlib to v4.36.0. To read and compile just the statement, use
 
 ```sh
-lake exe cache get $(grep -h '^import Mathlib\.' Challenge.lean GuillotineStatement.lean | cut -d' ' -f2 | sort -u)
-lake build Challenge GuillotineStatement
+lake exe cache get $(awk '/^public import Mathlib\./ {print $3}' Challenge.lean)
+lake build Challenge
 ```
 
-## Check the proofs
-
-The project pins Lean 4.33.0 and Mathlib v4.33.0. The manifest fixes the dependency commits. From the root directory, run
+For the proof build, type and axiom checks, and fresh kernel replay, use
 
 ```sh
 lake exe cache get $(cat mathlib-modules.txt)
 sh verify.sh
 ```
 
-The first command fetches the cache for the imported Mathlib modules and their dependencies. With dependencies and their compiled files already present, only the second command is needed. To inspect the steps individually, run
+On Linux with Bubblewrap and user namespaces available, run the comparison from the same directory.
 
 ```sh
-lake build Solution
-lake env lean -DwarningAsError=true Check.lean
-lake env leanchecker -v --fresh Solution
+lake comparator --config comparator.json
 ```
 
-The last command replays the declarations in a fresh environment. On a machine with limited memory, setting `LEAN_NUM_THREADS=2` reduces parallelism. [CHECKED.txt](CHECKED.txt) records the checks for this distribution. [VERIFICATION.md](VERIFICATION.md) describes the correspondence with the proof, the conventions and the scope of the running-time analysis.
+The eight placeholder warnings in the Challenge are intentional. The solution and its dependencies have no proof holes. [CHECKED.txt](CHECKED.txt) and [Audit/CHECKED.txt](Audit/CHECKED.txt) record the two sets of declaration checks. [VERIFICATION.md](VERIFICATION.md) maps the paper to the modules and describes the precise scope of the counts.
 
-## What is formalized
+## Sources and credit
 
-The proofs quantify over real coordinates and real nonnegative weights. The labelled model permits repetitions, segments and points when a shared boundary is a conflict. The interior convention requires positive area. For fixed positive ε the development bounds the number of specified table entries and search choices by a polynomial. Separate lemmas bound several integer encodings for rational weights.
+The [earlier Lean 4.33.0 supplement](https://github.com/rishigajjala/weighted-misr-lean/tree/8bae6e56e2a377efef8d37adb7ab24d487b815b8) is the revision cited in the manuscript. This version ports the proofs and adds the separate comparison, an independent set of definitions for the paper, and checks of both cut rules. The unit-weight lower bound uses the construction in [Gajjala, Raman and Ray](https://arxiv.org/abs/2612.06102v1). The LP proof adapts the label, crossing and allocation arguments of [Zerbib](https://hexagonmath.org/pdf/2612.01301v1) to arbitrary weights. See the [LP guide](LP-notes.md) and [source list](formalization.yaml) for the individual contributions. This deposit makes no claim about priority.
 
-The code is a mathematical specification. It uses classical choice for finite selections and, in the LP branch, an optimal fractional solution. It provides no extracted executable, verified LP implementation or count of all bit operations. The paper explains how to implement the finite selections deterministically and accounts for bit complexity.
+OpenAI’s ChatGPT was used to develop the proofs and prepare the manuscript. OpenAI’s Codex assisted with the Lean development, the statement audit and the migration. The audit proves implications from the existing formal proofs. The project metadata describes the review and its limits.
 
-The main approximation uses median lines. A second construction using integer scores is documented in [Grid-without-LP.md](Grid-without-LP.md). It uses the LP bound only in its analysis.
-
-## Sources and acknowledgments
-
-The [earlier LP formalization](https://github.com/rishigajjala/weighted-misr-lean/tree/ebbcefd45ae97912fe4a948ba6ad9845ebc11258) remains available. [LP notes](LP-notes.md) give the notation and file map for that argument. The LP proof adapts Sections 3–5 of Shira Zerbib’s [*A linear bound for piercing axis-parallel rectangles*](https://hexagonmath.org/pdf/2612.01301v1). The lower bound for the guillotine program uses the construction of Gajjala, Raman and Ray in [*Guillotine cuts for rectangle packings and independent sets*](https://arxiv.org/abs/2612.06102). All the required Lean modules are included.
-
-OpenAI’s ChatGPT was used to develop the proofs and prepare the manuscript. OpenAI’s Codex assisted with the Lean formalization.
+The Lean source in this repository is distributed under the [MIT License](LICENSE).

@@ -1,5 +1,9 @@
-import Layer.Cache
-import Layer.Grid
+module
+
+public import Layer.Cache
+public import Layer.Grid
+
+@[expose] public section
 
 /-! Polynomial majorants with exponents depending only on the prescribed
 ranking height. The short-list bound is independent of the original

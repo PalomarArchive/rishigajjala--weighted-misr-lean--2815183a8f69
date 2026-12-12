@@ -1,4 +1,8 @@
-import Guillotine.Geometry
+module
+
+public import Guillotine.Geometry
+
+@[expose] public section
 
 /-!
 A finite obstruction has more than one rectangle and covers both open projections

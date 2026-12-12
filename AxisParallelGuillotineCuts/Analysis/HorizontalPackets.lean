@@ -1,5 +1,9 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section

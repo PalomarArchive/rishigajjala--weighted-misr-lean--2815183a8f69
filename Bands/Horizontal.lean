@@ -1,4 +1,8 @@
-import Bands.Combine
+module
+
+public import Bands.Combine
+
+@[expose] public section
 
 /-! Subdividing a band. The same certificate works for a costly middle
 box and for the special case of a full-width current fragment. -/

@@ -1,4 +1,8 @@
-import Growth.Basic
+module
+
+public import Growth.Basic
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

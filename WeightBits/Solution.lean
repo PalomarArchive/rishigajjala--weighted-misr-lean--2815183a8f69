@@ -1,5 +1,9 @@
-import WeightBits.Trial
-import Growth.Solution
+module
+
+public import WeightBits.Trial
+public import Growth.Solution
+
+@[expose] public section
 
 /-!
 # Polynomial length of the numerical data in the global table

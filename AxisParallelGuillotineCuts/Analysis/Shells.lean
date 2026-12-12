@@ -1,5 +1,9 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Staircase
-import AxisParallelGuillotineCuts.Analysis.Knots
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Staircase
+public import AxisParallelGuillotineCuts.Analysis.Knots
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 open AxisParallelGuillotineCuts.Guillotine
@@ -34,7 +38,7 @@ lemma intervals_order {C : ℕ} (hC : 16 ≤ C) (i : ℕ) {j l : ℕ} (jl : j < 
     (interval C hC true i j).hi < (interval C hC true i l).lo ∧
     (interval C hC false i l).hi < (interval C hC false i j).lo := by
   have h := far_before hC jl
-  simp only [interval,if_true,Bool.false_eq_true,if_false]; constructor <;> linarith
+  simp only [interval,ite_true,Bool.false_eq_true,ite_false]; constructor <;> linarith
 
 lemma intervals_inside {C k : ℕ} (hC : 16 ≤ C) (s : Bool) (i : Fin (C^k)) (j : Fin k) :
     (host s i).left < (interval C hC s i j).lo ∧

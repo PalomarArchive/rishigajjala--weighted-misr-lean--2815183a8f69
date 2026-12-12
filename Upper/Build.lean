@@ -1,5 +1,9 @@
-import Upper.Choices
-import Markers.Guarantee
+module
+
+public import Upper.Choices
+public import Markers.Guarantee
+
+@[expose] public section
 
 /-! Grid and parameter bounds in terms of the original input size. -/
 open Classical Finset CutCount Bands

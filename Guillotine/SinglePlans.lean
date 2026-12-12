@@ -1,4 +1,8 @@
-import Guillotine.SingleBatch
+module
+
+public import Guillotine.SingleBatch
+
+@[expose] public section
 
 /-!
 # Isolating a singleton while protecting a line in either direction
@@ -83,7 +87,7 @@ lemma direction (axes : Axes f g) (v : Local A C) (small : A.card â‰¤ 1) (t : â„
     have prot : (f q).Hit t := by
       by_contra no
       have safe := (avoid q hq d hd).1
-      rw [guard,if_neg no] at safe
+      rw [guard,ite_eq_right no] at safe
       exact side.elim (safe _ (mem_insert_self _ _))
         (safe _ (mem_insert_of_mem (mem_singleton_self _)))
     have fit := axes.inside (w q hq d hd)
@@ -100,7 +104,7 @@ lemma direction (axes : Axes f g) (v : Local A C) (small : A.card â‰¤ 1) (t : â„
     by_cases line : (f p).Hit t
     Â· exact miss p hp line (bz.up (axes.inside (w p hp b bp)).2)
     have safe := (avoid p hp b bp).2
-    rw [guard,if_neg line] at safe
+    rw [guard,ite_eq_right line] at safe
     exact safe _ zD bz
   intro q _
   by_cases h : (f q).Hit t

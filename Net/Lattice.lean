@@ -1,6 +1,10 @@
-import Net.Edges
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Finset.Prod
+module
+
+public import Net.Edges
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 /-!
 # Lattice points inside a square

@@ -1,5 +1,9 @@
-import Net.Levels
-import Mathlib.Tactic.Linarith
+module
+
+public import Net.Levels
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # A deterministic weighted treedepth deletion

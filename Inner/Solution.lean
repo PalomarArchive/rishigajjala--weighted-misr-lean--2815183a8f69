@@ -1,5 +1,9 @@
-import Inner.Contact
-import Inner.Rounding
+module
+
+public import Inner.Contact
+public import Inner.Rounding
+
+@[expose] public section
 
 /-!
 # Application of the local packing method to a small box

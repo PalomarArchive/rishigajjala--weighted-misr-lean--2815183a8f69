@@ -1,4 +1,8 @@
-import Guillotine.ForestAxis
+module
+
+public import Guillotine.ForestAxis
+
+@[expose] public section
 
 /-!
 # Root boxes inside the span of the current unassigned family

@@ -1,4 +1,8 @@
-import MWISR.TickDefs
+module
+
+public import MWISR.TickDefs
+
+@[expose] public section
 
 /-! Each eligible window comprises precisely W ticks. The windows on one
 rectangle are disjoint, and two different scales imply a signed label gap. -/
@@ -106,11 +110,11 @@ theorem tick_range (G : GeoCert s R m L) (a : Shares) (ha : SharesOK G a)
         · have hgap := (tick_separation G hw hW hlt
             ⟨t.2, mem_inter.mpr ⟨ht',ht⟩⟩).1
           omega
-      rw [GeoCert.z, sum_eq_single_of_mem W hW (fun w hw hne => if_neg (uniq w hw hne)),
-        if_pos ht]
+      rw [GeoCert.z, sum_eq_single_of_mem W hW (fun w hw hne => ite_eq_right (uniq w hw hne)),
+        ite_eq_left ht]
       exact TickProof.share_bound ha hW hi t.1
     · push Not at h
-      have hz : G.z a t i = 0 := sum_eq_zero fun W hW => if_neg (h W hW)
+      have hz : G.z a t i = 0 := sum_eq_zero fun W hW => ite_eq_right (h W hW)
       rw [hz]
       norm_num
 

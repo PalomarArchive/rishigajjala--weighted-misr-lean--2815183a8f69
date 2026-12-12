@@ -1,4 +1,8 @@
-import CutGeometry
+module
+
+public import CutGeometry
+
+@[expose] public section
 
 /-! Data of one box in which horizontal cuts are made. -/
 noncomputable section

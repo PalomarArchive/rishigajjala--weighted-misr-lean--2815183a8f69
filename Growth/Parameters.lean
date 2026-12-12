@@ -1,8 +1,12 @@
-import Growth.Exponential
-import Glue.Local
-import Markers.Tuning
-import Inner.Candidates
-import Layer.Powers
+module
+
+public import Growth.Exponential
+public import Glue.Local
+public import Markers.Tuning
+public import Inner.Candidates
+public import Layer.Powers
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

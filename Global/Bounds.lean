@@ -1,6 +1,10 @@
-import Global.Basic
-import Global.Large
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Global.Basic
+public import Global.Large
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

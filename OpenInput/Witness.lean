@@ -1,4 +1,8 @@
-import OpenInput.Rank
+module
+
+public import OpenInput.Rank
+
+@[expose] public section
 
 /-!
 # Witnesses for point constraints
@@ -21,7 +25,7 @@ open GridMW (endpoints Xends Yends marker mark_sep mark_mono)
 
 theorem shrink_hit (a : I.lo ∈ X) (h : I.lo < I.hi) :
     (shrink X I).Hit x ↔ marker X I.lo + 1 ≤ x ∧ x ≤ marker X I.hi - 1 := by
-  rw [shrink,dif_pos ⟨a,h⟩]
+  rw [shrink,dite_eq_left ⟨a,h⟩]
   rfl
 
 theorem shrink_forward (a : I.lo ∈ X) (h : I.InteriorHit x) :
@@ -78,7 +82,7 @@ theorem shrunk_forward (s : Family) (R : Rectangles) :
   intro p
   refine ⟨(marker (Xends s R) p.1 - 2,marker (Yends s R) p.2 - 2),?_⟩
   intro i hi h
-  rw [shrunk,if_pos hi]
+  rw [shrunk,ite_eq_left hi]
   exact ⟨shrink_forward (start_mem _ hi) h.1,shrink_forward (start_mem _ hi) h.2⟩
 
 theorem widened_forward (s : Family) (R : Rectangles) :
@@ -86,7 +90,7 @@ theorem widened_forward (s : Family) (R : Rectangles) :
   intro p
   refine ⟨(marker (Xends s R) p.1,marker (Yends s R) p.2),?_⟩
   intro i hi h
-  rw [widened,if_pos hi]
+  rw [widened,ite_eq_left hi]
   exact ⟨widen_forward _ h.1,widen_forward _ h.2⟩
 
 theorem shrunk_back (hR : ∀ i ∈ s, (R i).PositiveArea) :
@@ -97,7 +101,7 @@ theorem shrunk_back (hR : ∀ i ∈ s, (R i).PositiveArea) :
       (shrink (Yends s R) (R i).Y).Hit p.2 := by
     intro i hi
     obtain ⟨m,e⟩ := mem_filter.mp hi
-    rw [shrunk,if_pos m] at e
+    rw [shrunk,ite_eq_left m] at e
     exact ⟨m,e⟩
   obtain ⟨x,hx⟩ := shrink_recover (X := Xends s R) T (fun i => (R i).X) p.1
     (fun i hi => ⟨start_mem _ (h i hi).1,(hR _ (h i hi).1).1,(h i hi).2.1⟩)
@@ -116,7 +120,7 @@ theorem widened_back (s : Family) (R : Rectangles) :
       (widen (Yends s R) (R i).Y).Hit p.2 := by
     intro i hi
     obtain ⟨m,e⟩ := mem_filter.mp hi
-    rw [widened,if_pos m] at e
+    rw [widened,ite_eq_left m] at e
     exact ⟨m,e⟩
   obtain ⟨x,hx⟩ := widen_recover (X := Xends s R) T (fun i => (R i).X) p.1
     (fun i hi => ⟨end_mem _ (h i hi).1,(h i hi).2.1⟩)

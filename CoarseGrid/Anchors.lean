@@ -1,4 +1,8 @@
-import CoarseGrid.Greedy
+module
+
+public import CoarseGrid.Greedy
+
+@[expose] public section
 
 /-! The two local grids and their mass bounds. -/
 open Classical Finset CutCount Bands

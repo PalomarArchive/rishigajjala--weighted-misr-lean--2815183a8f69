@@ -1,6 +1,10 @@
-import Guillotine.ClosedSplits
-import Guillotine.DPGrid
-import OpenInput.Rank
+module
+
+public import Guillotine.ClosedSplits
+public import Guillotine.DPGrid
+public import OpenInput.Rank
+
+@[expose] public section
 
 /-!
 # Strictly separated endpoint ranks
@@ -37,7 +41,7 @@ def asBox (a : Rect) : Box :=
 
 theorem embed_widened (R : Rectangles) (hi : i ∈ s) :
     asBox (embed s R i) = widened s R i := by
-  rw [widened,if_pos hi]
+  rw [widened,ite_eq_left hi]
   rfl
 
 theorem small (R : Rectangles) (hi : i ∈ s) :

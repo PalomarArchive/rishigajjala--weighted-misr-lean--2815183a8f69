@@ -1,4 +1,8 @@
-import WeightBits.Formula
+module
+
+public import WeightBits.Formula
+
+@[expose] public section
 
 /-!
 # Length of the explicit integer operands

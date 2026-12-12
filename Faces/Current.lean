@@ -1,5 +1,9 @@
-import Faces.Pinch
-import Faces.Integrate
+module
+
+public import Faces.Pinch
+public import Faces.Integrate
+
+@[expose] public section
 
 /-! Integer currents on directed unit edges of the lattice. The current
 on a positive edge has an arbitrary sign. Rotating a divergence-free
@@ -123,7 +127,7 @@ theorem Path.mono (h : Path R v w) (hs : ∀ x a, R x a → S x a) : Path S v w 
 
 theorem line_supported (a : Bool) (fix lo hi : ℤ) :
     Supported (Segment a fix lo hi) (lineFlow a fix lo hi) :=
-  fun _ _ h => by_contra fun e => h (if_neg e)
+  fun _ _ h => by_contra fun e => h (ite_eq_right e)
 
 theorem straight_path (a : Bool) (fix x y : ℤ) (R : Cell → Bool → Prop)
     (h : ∀ v, axis v (!a) = fix → min x y ≤ axis v a → axis v a < max x y → R v a) :

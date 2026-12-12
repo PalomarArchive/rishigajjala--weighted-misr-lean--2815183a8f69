@@ -1,4 +1,8 @@
-import Global.Bounds
+module
+
+public import Global.Bounds
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

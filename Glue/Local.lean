@@ -1,7 +1,11 @@
-import Glue.Deletion
-import Layer.Solution
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.Order.Ring.Pow
+module
+
+public import Glue.Deletion
+public import Layer.Solution
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Order.Ring.Pow
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

@@ -1,4 +1,8 @@
-import Guillotine.ForestCuts
+module
+
+public import Guillotine.ForestCuts
+
+@[expose] public section
 
 /-!
 # Restoring an empty wall

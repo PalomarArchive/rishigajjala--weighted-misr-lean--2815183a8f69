@@ -1,4 +1,8 @@
-import Bands.Horizontal
+module
+
+public import Bands.Horizontal
+
+@[expose] public section
 
 /-! The at most three vertical children between two chosen probes.
 Only proper intervals are created, so coincident walls pose no problem. -/
@@ -33,7 +37,7 @@ lemma mem_sliver : Q ∈ sliver Y l r ↔ Q.X.lo = l ∧ Q.X.hi = r ∧ Q.Y = Y 
     · exact (notMem_empty _ h).elim
   · rintro ⟨a,b,c⟩
     have h : l < r := by rw [← a,← b]; exact Q.X.proper
-    rw [sliver,dif_pos h]
+    rw [sliver,dite_eq_left h]
     exact mem_singleton.mpr (box_ext a b c)
 
 def sides (P : Box) (a b : ℝ) :=

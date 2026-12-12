@@ -1,4 +1,8 @@
-import Net.Bands
+module
+
+public import Net.Bands
+
+@[expose] public section
 
 /-!
 # Lowering the width by one
@@ -58,11 +62,11 @@ theorem Elim.levels (g : Elim S H o) : ∃ j, Greedy S H o j := by
       obtain ⟨f,hf⟩ := ih _ (erase_ssubset hx) (g.restrict sub)
       obtain ⟨n,hstep,hlower⟩ := choose_level g hx f hf
       let j := fun v => if v = x then n else f v
-      have hxj : j x = n := if_pos rfl
+      have hxj : j x = n := ite_eq_left rfl
       have hj : ∀ u ∈ S, ∀ v ∈ earlier S H o u, j v = f v := by
         intro u hu v hv
         have hlt := lt_of_lt_of_le (mem_earlier.mp hv).2.2 (hmax u hu)
-        exact if_neg fun e => hlt.ne (congrArg o e)
+        exact ite_eq_right fun e => hlt.ne (congrArg o e)
       have hear : ∀ u ∈ S, earlier S H o u = earlier (S.erase x) H o u := by
         intro u hu
         ext v
@@ -77,7 +81,7 @@ theorem Elim.levels (g : Elim S H o) : ∃ j, Greedy S H o j := by
         · subst u
           rw [hxj]
           exact hstep v hv
-        rw [show j u = f u from if_neg e]
+        rw [show j u = f u from ite_eq_right e]
         exact hf.step u (mem_erase.mpr ⟨e,hu⟩) v ((hear u hu) ▸ hv)
       · intro u hu hne
         by_cases e : u = x
@@ -87,7 +91,7 @@ theorem Elim.levels (g : Elim S H o) : ∃ j, Greedy S H o j := by
         rw [hear u hu] at hne
         obtain ⟨v,hv,hl⟩ := hf.lower u (mem_erase.mpr ⟨e,hu⟩) hne
         rw [← hear u hu] at hv
-        exact ⟨v,hv,by rw [hj u hu v hv,show j u = f u from if_neg e]; exact hl⟩
+        exact ⟨v,hv,by rw [hj u hu v hv,show j u = f u from ite_eq_right e]; exact hl⟩
     · refine ⟨fun _ => 0,?_,?_⟩ <;> intro u hu <;> exact (hn ⟨u,hu⟩).elim
 
 theorem Greedy.drop (g : Greedy S H o j) (bound : Width S H o (w+1)) :

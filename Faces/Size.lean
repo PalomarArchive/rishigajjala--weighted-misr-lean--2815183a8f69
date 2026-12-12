@@ -1,4 +1,8 @@
-import Faces.Bounds
+module
+
+public import Faces.Bounds
+
+@[expose] public section
 
 /-! A cavity is identified by a pair of obstacle endpoints. Its possible
 diagonal neighbors occupy only cells incident to obstacle corners. -/

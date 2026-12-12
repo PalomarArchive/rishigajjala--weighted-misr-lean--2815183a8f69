@@ -1,5 +1,9 @@
-import Upper.Solve
-import Upper.Scans
+module
+
+public import Upper.Solve
+public import Upper.Scans
+
+@[expose] public section
 
 /-!
 # The finite cached algorithm

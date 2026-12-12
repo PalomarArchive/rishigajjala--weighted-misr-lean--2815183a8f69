@@ -1,8 +1,12 @@
-import Inner.Model
-import Global.Table
-import CoarseGrid.Solution
-import Library.Grid
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Inner.Model
+public import Global.Table
+public import CoarseGrid.Solution
+public import Library.Grid
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # A public candidate list for a small box

@@ -1,4 +1,8 @@
-import Counting.Progress
+module
+
+public import Counting.Progress
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -55,7 +59,7 @@ lemma Ready.cheap (a : Ready A) (p : Opt A x) :
   obtain ⟨I,m,b⟩ := exists_max_image (MWISR.packings A.s A.R) (fun I => ∑ i ∈ I, A.w i)
     (show (MWISR.packings A.s A.R).Nonempty from ⟨_,nil_legal _ _⟩)
   have w : A.W ≤ ∑ i ∈ I, A.w i := by
-    rw [Instance.W,dif_pos a.ne]
+    rw [Instance.W,dite_eq_left a.ne]
     refine sup'_le _ _ ?_
     intro i mi
     simpa using b _ (single_legal mi)

@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section
@@ -68,7 +72,7 @@ lemma len_poly (b : ι → ℕ) : Poly b (len b) :=
 lemma len_upper (b : ι → ℕ) (i : ι) : 2^len b i ≤ 2 * (b i + 2) := by
   have p : 1 < b i + 2 := by omega
   have t : 0 < len b i := Nat.clog_pos (by decide) p
-  have q : 2^(len b i).pred < b i + 2 := Nat.pow_pred_clog_lt_self (by decide) p
+  have q : 2^(len b i).pred < b i + 2 := Nat.pow_pred_clog_lt_self 2 p
   calc
     _ = 2^((len b i).pred+1) := by rw [← Nat.succ_eq_add_one,Nat.succ_pred_eq_of_pos t]
     _ = 2 * 2^(len b i).pred := by rw [pow_succ,mul_comm]

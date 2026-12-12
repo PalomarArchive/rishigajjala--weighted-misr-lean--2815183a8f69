@@ -1,6 +1,10 @@
-import Guillotine.ForestBasic
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Guillotine.ForestBasic
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.EquivFin
+
+@[expose] public section
 
 /-!
 # Four directed wall coordinates

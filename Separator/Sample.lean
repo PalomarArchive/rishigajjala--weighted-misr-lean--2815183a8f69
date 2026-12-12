@@ -1,4 +1,8 @@
-import Short.Model
+module
+
+public import Short.Model
+
+@[expose] public section
 
 /-!
 # Deterministic hitting sets
@@ -101,7 +105,7 @@ private theorem hit_all (pos : 0 < q) (hw : ∀ i ∈ O, 0 ≤ w i)
     exact hit T (rest T ht (fun i hi => no i (mem_union_right U hi)))
       (fun i hi => no i (mem_union_left S hi))
 
-private def from_corners (deflt : Box) (t : (ℝ × ℝ) × (ℝ × ℝ)) : Box :=
+def from_corners (deflt : Box) (t : (ℝ × ℝ) × (ℝ × ℝ)) : Box :=
   if h : t.1.1 < t.1.2 ∧ t.2.1 < t.2.2 then
     ⟨⟨t.1.1,t.1.2,h.1⟩,⟨t.2.1,t.2.2,h.2⟩⟩
   else deflt

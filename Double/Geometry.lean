@@ -1,5 +1,9 @@
-import Double.Count
-import Mathlib.Data.Finset.Max
+module
+
+public import Double.Count
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! Open-interval geometry and windows certified by a single interval. -/
 noncomputable section

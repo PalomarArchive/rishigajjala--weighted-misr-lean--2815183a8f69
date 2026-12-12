@@ -1,6 +1,10 @@
-import GuillotineStatement
-import Guillotine.SharpBridge
-import AxisParallelGuillotineCuts.Analysis.Main
+module
+
+public import GuillotineStatement
+public import Guillotine.SharpBridge
+public import AxisParallelGuillotineCuts.Analysis.Main
+
+@[expose] public section
 
 /-!
 # The matching lower bound at every positive input size

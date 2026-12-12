@@ -1,5 +1,9 @@
-import Global.Constants
-import Double.Total
+module
+
+public import Global.Constants
+public import Double.Total
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

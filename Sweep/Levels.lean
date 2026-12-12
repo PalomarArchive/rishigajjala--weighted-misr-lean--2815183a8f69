@@ -1,4 +1,8 @@
-import Sweep.Count
+module
+
+public import Sweep.Count
+
+@[expose] public section
 
 /-! Allowed levels, chosen at the endpoints of the current highest-rank
 protected intervals. None can pass through any protected interval. -/

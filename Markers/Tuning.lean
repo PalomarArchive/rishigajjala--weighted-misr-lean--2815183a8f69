@@ -1,6 +1,10 @@
-import Global.Model
-import Mathlib.Data.Nat.Log
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Global.Model
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

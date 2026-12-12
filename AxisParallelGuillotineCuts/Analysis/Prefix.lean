@@ -1,11 +1,15 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
-import AxisParallelGuillotineCuts.Analysis.Geometry.Intervals
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Guillotine
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Intervals
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
-private def mix (a b t : ℝ) : ℝ := (1 - t) * a + t * b
+def mix (a b t : ℝ) : ℝ := (1 - t) * a + t * b
 private theorem mix_strict {a b t u : ℝ} (h : a < b) (htu : t < u) :
     mix a b t < mix a b u := by
   dsimp [mix]
@@ -94,7 +98,7 @@ private theorem prefix_mono (F : Finset Box) : Monotone (prefixRank F) := by
 private theorem prefix_le (F : Finset Box) (x : ℝ) : prefixRank F x ≤ g F :=
   g_mono (Finset.filter_subset _ _)
 
-private def edges (F : Finset Box) : Finset ℝ := F.image Rect.left ∪ F.image Rect.right
+def edges (F : Finset Box) : Finset ℝ := F.image Rect.left ∪ F.image Rect.right
 
 private theorem left_edge {F : Finset Box} {r : Box} (h : r ∈ F) : r.left ∈ edges F :=
   Finset.mem_union_left _ (Finset.mem_image_of_mem _ h)

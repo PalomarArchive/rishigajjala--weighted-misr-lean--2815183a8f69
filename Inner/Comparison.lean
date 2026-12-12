@@ -1,4 +1,8 @@
-import Inner.Input
+module
+
+public import Inner.Input
+
+@[expose] public section
 
 /-!
 # The comparison supplied by a reserved partition

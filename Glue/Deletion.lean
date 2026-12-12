@@ -1,7 +1,11 @@
-import Inner.Model
-import Library.Grid
-import Net.Solution
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Inner.Model
+public import Library.Grid
+public import Net.Solution
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

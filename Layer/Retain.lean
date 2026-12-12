@@ -1,4 +1,8 @@
-import Layer.Algorithm
+module
+
+public import Layer.Algorithm
+
+@[expose] public section
 
 /-! One stored answer per pair of integer totals. -/
 open Classical Finset PackingGrid Faces
@@ -17,7 +21,7 @@ theorem retain_subset (w : Profits) (L : Finset IDs) : retain w L ⊆ L := by
   obtain ⟨Y,hy,rfl⟩ := mem_image.mp hz
   have p : (L.filter fun X => totals w X = totals w Y).Nonempty :=
     ⟨Y,mem_filter.mpr ⟨hy,rfl⟩⟩
-  simp only [dif_pos p]
+  simp only [dite_eq_left p]
   exact (mem_filter.mp p.choose_spec).1
 
 theorem retain_total (w : Profits) {L : Finset IDs} {I : IDs} (h : I ∈ L) :
@@ -25,7 +29,7 @@ theorem retain_total (w : Profits) {L : Finset IDs} {I : IDs} (h : I ∈ L) :
   have p : (L.filter fun X => totals w X = totals w I).Nonempty :=
     ⟨I,mem_filter.mpr ⟨h,rfl⟩⟩
   refine ⟨p.choose,mem_image.mpr ⟨totals w I,mem_image_of_mem _ h,?_⟩,?_⟩
-  · simp only [dif_pos p]
+  · simp only [dite_eq_left p]
   · exact congrFun (mem_filter.mp p.choose_spec).2
 
 theorem retain_card {w : Profits} {L : Finset IDs} {k : ℕ}

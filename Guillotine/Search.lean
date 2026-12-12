@@ -1,5 +1,9 @@
-import Guillotine.Core
-import Guillotine.Strips
+module
+
+public import Guillotine.Core
+public import Guillotine.Strips
+
+@[expose] public section
 
 /-! Balanced searches on a finite set of vertical lines. A charge is made
 only at the two endpoint search paths of a box. -/
@@ -80,13 +84,13 @@ theorem search_exists (D : Finset ℝ) : ∃ P, Search D P := by
       · obtain ⟨s,hs,st,here⟩ := hP.common I
           ⟨x,mem_filter.mpr ⟨xd,xh.2.trans_le h⟩,xh⟩
         refine ⟨s,ls.1 hs,st,fun e he => mem_insert_of_mem ?_⟩
-        rw [if_pos (he.2.trans_le h)]
+        rw [ite_eq_left (he.2.trans_le h)]
         exact here _ he
       · have h' : p ≤ I.l := le_of_not_gt fun z => u ⟨z,h⟩
         obtain ⟨s,hs,st,here⟩ := hQ.common I
           ⟨x,mem_filter.mpr ⟨xd,h'.trans_lt xh.1⟩,xh⟩
         refine ⟨s,rs.1 hs,st,fun e he => mem_insert_of_mem ?_⟩
-        rw [if_neg (not_lt.mpr (h'.trans he.1.le))]
+        rw [ite_eq_right (not_lt.mpr (h'.trans he.1.le))]
         exact here _ he
 
 def sides (B : Finset Rect) : Finset ℝ :=

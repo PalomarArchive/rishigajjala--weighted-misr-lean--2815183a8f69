@@ -1,4 +1,8 @@
-import Bands.Core
+module
+
+public import Bands.Core
+
+@[expose] public section
 
 /-! Rectangular faces for the separator. All regions have open interiors. -/
 open Classical Finset CutCount Bands

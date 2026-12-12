@@ -1,5 +1,9 @@
-import CoarseGrid.Anchors
-import CoarseGrid.Tree
+module
+
+public import CoarseGrid.Anchors
+public import CoarseGrid.Tree
+
+@[expose] public section
 
 /-!
 # Explicit local grids for a small box

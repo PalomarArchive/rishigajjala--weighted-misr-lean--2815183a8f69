@@ -1,4 +1,8 @@
-import Small.Bridge
+module
+
+public import Small.Bridge
+
+@[expose] public section
 
 /-!
 # Short-list solver

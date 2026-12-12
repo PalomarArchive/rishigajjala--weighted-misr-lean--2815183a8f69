@@ -1,4 +1,8 @@
-import Faces.Current
+module
+
+public import Faces.Current
+
+@[expose] public section
 
 /-! Edges on a marked side, and lattice paths inside a component of
 touching blocks. The active coordinate of a direction is its normal. -/

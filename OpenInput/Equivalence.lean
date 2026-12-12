@@ -1,4 +1,8 @@
-import OpenInput.Witness
+module
+
+public import OpenInput.Witness
+
+@[expose] public section
 
 /-!
 # Preserving the conflict graph and the entire feasible region

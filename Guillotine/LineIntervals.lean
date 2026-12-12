@@ -1,4 +1,8 @@
-import Guillotine.Interface
+module
+
+public import Guillotine.Interface
+
+@[expose] public section
 
 /-!
 # Horizontal spans of the overlap stars

@@ -1,5 +1,9 @@
-import LPGrid.Crossings
-import LPGrid.Bounds
+module
+
+public import LPGrid.Crossings
+public import LPGrid.Bounds
+
+@[expose] public section
 
 /-!
 # Finite geometric certificate for LP rounding

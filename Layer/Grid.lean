@@ -1,4 +1,8 @@
-import Layer.Flood
+module
+
+public import Layer.Flood
+
+@[expose] public section
 
 /-! The infinite-grid predicates used by the table are equivalent, on
 its input data, to operations on finite cells and finite stored names. -/
@@ -120,7 +124,7 @@ theorem no_far_permissions (hs : s ∈ A.states) (n : p ∉ frame A.plane) :
   obtain ⟨u,_,rfl⟩ := mem_image.mp he
   have k : p ∉ marks A.plane (core v) E := fun m =>
     n (cavity_near (mem_chambers.mp e) ((mem_marks (mem_chambers.mp e) _).1 m).1 (Near.refl _))
-  exact dif_neg k
+  exact dite_eq_right k
 
 theorem state_inj (A : Instance) : Set.InjOn (stamp A.plane) ↑A.states := by
   intro s hs c hc eq

@@ -1,4 +1,8 @@
-import MWISR.GeoCrossings
+module
+
+public import MWISR.GeoCrossings
+
+@[expose] public section
 
 /-!
 The geometric certificate. No generic position assumptions are used.

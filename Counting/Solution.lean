@@ -1,5 +1,9 @@
-import Rounding.Counters
-import Upper.Trace
+module
+
+public import Rounding.Counters
+public import Upper.Trace
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

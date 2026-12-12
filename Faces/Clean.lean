@@ -1,4 +1,8 @@
-import Faces.Attachments
+module
+
+public import Faces.Attachments
+
+@[expose] public section
 
 /-! Outside the exceptional list a component attaches at one marked
 block and all its relevant contacts lie on one side of that block. -/

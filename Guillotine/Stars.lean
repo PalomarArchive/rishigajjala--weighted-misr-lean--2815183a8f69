@@ -1,4 +1,8 @@
-import Guillotine.Search
+module
+
+public import Guillotine.Search
+
+@[expose] public section
 
 /-! At a prescribed horizontal line, the protected boxes form a second row.
 This file checks the three classes in the two-row overlap graph. -/
@@ -88,7 +92,7 @@ theorem parts_star (f : Flat B) (g : Flat P) (i : Fin 3) :
     by_contra neq
     have al : Large P a := ⟨p,hp,q,hq,ap,aq,neq⟩
     have e := (mem_filter.mp ha).2
-    rw [if_pos al] at e
+    rw [ite_eq_left al] at e
     omega
   right
   intro p hp a ha d hd ap dp

@@ -1,4 +1,8 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.CuttingTree
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.CuttingTree
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 variable {α : Type} [LE α] [LT α]

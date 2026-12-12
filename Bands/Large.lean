@@ -1,4 +1,8 @@
-import Bands.BigPieces
+module
+
+public import Bands.BigPieces
+
+@[expose] public section
 
 /-! The large-box step uses one common pair of probe medians and a single
 horizontal support box. Even when the box is empty of surviving labels,

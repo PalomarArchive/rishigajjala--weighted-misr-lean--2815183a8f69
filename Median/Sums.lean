@@ -1,5 +1,9 @@
-import Markers.Guarantee
-import Bands.Choice
+module
+
+public import Markers.Guarantee
+public import Bands.Choice
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -64,7 +68,7 @@ lemma Valid.le (h : Valid s R a) (P : Point → Prop) : amount P a ≤ total a :
   | cons e l ih =>
     have u := (h e (by simp)).1
     have t := ih (fun z m => h z (List.mem_cons_of_mem _ m))
-    simp only [total,amount,if_true] at t ⊢
+    simp only [total,amount,ite_true] at t ⊢
     apply add_le_add _ t
     split_ifs <;> first | exact le_rfl | exact u
 
@@ -75,7 +79,7 @@ lemma split (h : ∀ e ∈ a, P e.1 ↔ ¬ Q e.1) :
   | cons e l ih =>
     have u := h e (by simp)
     have t := ih (fun z m => h z (List.mem_cons_of_mem _ m))
-    simp only [total,amount,if_true] at t ⊢
+    simp only [total,amount,ite_true] at t ⊢
     by_cases v : Q e.1 <;> simp [u,v] <;> linarith
 
 def pricesOf (s : Family) (R : Rectangles) (l : Entries) (u : Atom) :=
@@ -97,11 +101,11 @@ lemma aggregate (h : Valid s R a) (f : Atom → Prop) [DecidablePred f] :
     · rw [sum_eq_single_of_mem _ (mem_filter.mpr ⟨mem,y⟩)]
       · simp [y]
       · intro x _ ne
-        exact if_neg (Ne.symm ne)
-    · rw [if_neg y]
+        exact ite_eq_right (Ne.symm ne)
+    · rw [ite_eq_right y]
       apply sum_eq_zero
       intro x mx
-      apply if_neg
+      apply ite_eq_right
       intro eqx
       exact y (eqx.symm ▸ (mem_filter.mp mx).2)
 

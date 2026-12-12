@@ -1,4 +1,8 @@
-import Faces.Append
+module
+
+public import Faces.Append
+
+@[expose] public section
 
 /-! Add any number of pairwise separated child problems to a base
 forest, keeping their original incoming slots. -/

@@ -1,4 +1,8 @@
-import Upper.Bands
+module
+
+public import Upper.Bands
+
+@[expose] public section
 
 /-!
 # Scan counts for the explicit coarse grid

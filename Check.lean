@@ -1,4 +1,20 @@
-import Solution
+module
+
+public import Solution
+
+@[expose] public section
+
+/-! First check the five results in the Palomar comparison. -/
+#check Article.modified_table
+#check Article.guillotine_bounds
+#check Article.ordinary_dp
+#check Article.clique_lp
+#check Article.fractional_coloring
+#print axioms Article.modified_table
+#print axioms Article.guillotine_bounds
+#print axioms Article.ordinary_dp
+#print axioms Article.clique_lp
+#print axioms Article.fractional_coloring
 
 open MWISR
 

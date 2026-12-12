@@ -1,6 +1,10 @@
-import AxisParallelGuillotineCuts.Analysis.Transport
-import AxisParallelGuillotineCuts.Analysis.Iteration
-import Mathlib.Tactic.Linarith
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Transport
+public import AxisParallelGuillotineCuts.Analysis.Iteration
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section
@@ -36,7 +40,7 @@ private theorem exists_bound (S : Finset Box) (f : Box → ℝ) :
     · exact le_max_left ..
     · exact (hb r h).trans (le_max_right ..)
 
-private def shiftX (d : ℝ) : Box → Box := mapBox (OrderIso.addRight d) (OrderIso.refl ℝ)
+def shiftX (d : ℝ) : Box → Box := mapBox (OrderIso.addRight d) (OrderIso.refl ℝ)
 
 private theorem shiftX_injective (d : ℝ) : Function.Injective (shiftX d) :=
   (orderBoxEquiv (OrderIso.addRight d) (OrderIso.refl ℝ)).injective

@@ -1,4 +1,8 @@
-import Faces.Sides
+module
+
+public import Faces.Sides
+
+@[expose] public section
 
 /-! A closed current within the chosen components or on two marked
 sides can have only one behavior on edges of the first side whose

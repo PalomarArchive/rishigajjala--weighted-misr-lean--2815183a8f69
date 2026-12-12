@@ -1,5 +1,9 @@
-import Upper.Build
-import Upper.Cache
+module
+
+public import Upper.Build
+public import Upper.Cache
+
+@[expose] public section
 
 /-!
 # Validity of every cached small-box instance

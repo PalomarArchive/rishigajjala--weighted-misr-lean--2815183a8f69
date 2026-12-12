@@ -1,5 +1,9 @@
-import Sweep.Round
-import Sweep.Fill
+module
+
+public import Sweep.Round
+public import Sweep.Fill
+
+@[expose] public section
 
 /-! Rectangular tiling theorem with explicit constant 4 * 8^d. -/
 noncomputable section

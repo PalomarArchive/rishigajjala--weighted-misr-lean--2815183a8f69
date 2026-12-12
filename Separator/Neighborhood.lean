@@ -1,4 +1,8 @@
-import Separator.Cover
+module
+
+public import Separator.Cover
+
+@[expose] public section
 
 /-!
 # Following an intersection component through the tiling

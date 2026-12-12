@@ -1,5 +1,9 @@
-import MWISR.Base
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import MWISR.Base
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 /-!
 ## From profit inequalities to an actual fractional cover
@@ -16,15 +20,15 @@ noncomputable section
 open Classical Finset
 namespace MWISR.Cover
 
-private def coverage (P : Finset Family) (a : Family → ℝ) : Values :=
+def coverage (P : Finset Family) (a : Family → ℝ) : Values :=
   fun i => ∑ u ∈ P with i ∈ u, a u
 
-private def candidates (P : Finset Family) (K : ℝ) : Set (Family → ℝ) :=
+def candidates (P : Finset Family) (K : ℝ) : Set (Family → ℝ) :=
   {a | ∀ u, a u ∈ Set.Icc 0 K} ∩ {a | (∑ u ∈ P, a u) ≤ K}
 
-private def deficit (x y : Values) : Values := fun i => max 0 (x i - y i)
+def deficit (x y : Values) : Values := fun i => max 0 (x i - y i)
 
-private def objective (s : Family) (x y : Values) : ℝ :=
+def objective (s : Family) (x y : Values) : ℝ :=
   ∑ i ∈ s, (deficit x y i)^2
 
 private lemma best_candidate (s : Family) (P : Finset Family) (x : Values)
@@ -49,7 +53,7 @@ private lemma best_candidate (s : Family) (P : Finset Family) (x : Values)
   obtain ⟨a, ha, hmin⟩ := hcompact.exists_isMinOn hn hcont.continuousOn
   exact ⟨a, ha, fun _ hb => hmin hb⟩
 
-private def blend {α : Type} (t : ℝ) (a b : α → ℝ) : α → ℝ :=
+def blend {α : Type} (t : ℝ) (a b : α → ℝ) : α → ℝ :=
   fun u => (1 - t) * a u + t * b u
 
 private lemma blend_admissible {P : Finset Family} {K t : ℝ} {a b : Family → ℝ}
@@ -162,7 +166,7 @@ theorem of_prices (s : Family) (P : Finset Family) (x : Values) {K : ℝ}
       · exact ⟨hK, le_rfl⟩
       · exact ⟨le_rfl, hK⟩
     · change (∑ v ∈ P, if v = u then K else 0) ≤ K
-      rw [sum_ite_eq', if_pos hu]
+      rw [sum_ite_eq', ite_eq_left hu]
   have hprice : gain s c x ≤ gain s c (coverage P b) := by
     refine hprofit.trans (le_of_eq ?_)
     calc

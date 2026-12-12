@@ -1,6 +1,10 @@
-import Markers.Rank
-import Markers.Tuning
-import Global.Solution
+module
+
+public import Markers.Rank
+public import Markers.Tuning
+public import Global.Solution
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

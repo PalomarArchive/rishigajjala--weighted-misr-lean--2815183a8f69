@@ -1,5 +1,9 @@
-import WeightBits.Solution
-import Counting.Cover
+module
+
+public import WeightBits.Solution
+public import Counting.Cover
+
+@[expose] public section
 
 /-!
 # Integer arithmetic of the counting grid
@@ -34,7 +38,7 @@ lemma needs_division (a : Ready X) (m : i ∈ X.s) (e : (E.factor : ℝ)*X.W = K
 lemma top_scaled (a : Ready X) :
     ∃ K : ℕ, 0 < K ∧ K ≤ 2^E.bits ∧ (E.factor : ℝ)*X.W = K := by
   obtain ⟨i,m,h⟩ := exists_mem_eq_sup' a.ne X.w
-  rw [Instance.W,dif_pos a.ne,h]
+  rw [Instance.W,dite_eq_left a.ne,h]
   refine ⟨cleared E i,?_,cleared_bound E m,cleared_eq E m⟩
   have pos := mul_pos (cast_pos E.factor_pos) (a.pos i m)
   rw [cleared_eq E m] at pos

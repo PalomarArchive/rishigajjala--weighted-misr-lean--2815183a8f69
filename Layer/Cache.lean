@@ -1,4 +1,8 @@
-import Layer.Costs
+module
+
+public import Layer.Costs
+
+@[expose] public section
 
 /-! A concrete finite cache formulation of the recurrence. Each state is
 evaluated once, using only table lookups for earlier states. -/
@@ -60,7 +64,7 @@ theorem not_yet (k : ℕ) (h : k ≤ A.level s) : A.entries f k s = ∅ := by
   | zero => rfl
   | succ n ih =>
     have ne : A.level s ≠ n := by omega
-    simpa only [Instance.entries,ne,and_false,if_false] using ih (by omega)
+    simpa only [Instance.entries,ne,and_false,ite_false] using ih (by omega)
 
 theorem fetch_memory (A : Instance) (f : Solver) (k : ℕ) :
     fetch (A.memory f k) = A.entries f k := by
@@ -72,8 +76,8 @@ theorem fetch_memory (A : Instance) (f : Solver) (k : ℕ) :
     dsimp only
     rw [fetch_update,ih]
     by_cases hs : s ∈ A.stage n
-    · rw [if_pos hs,if_pos (mem_filter.mp hs),not_yet _ (mem_filter.mp hs).2.ge,empty_union]
-    · rw [if_neg hs,if_neg (fun z => hs (mem_filter.mpr z)),union_empty]
+    · rw [ite_eq_left hs,ite_eq_left (mem_filter.mp hs),not_yet _ (mem_filter.mp hs).2.ge,empty_union]
+    · rw [ite_eq_right hs,ite_eq_right (fun z => hs (mem_filter.mpr z)),union_empty]
 
 theorem cached_eq (D : Plane) (U : IDs) (w : Profits) (g J t : ℕ) (f : Solver) :
     cached ⟨D,U,w,g,J,t⟩ f = compute D U w g J t f := by

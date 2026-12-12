@@ -1,4 +1,8 @@
-import Faces.Reach
+module
+
+public import Faces.Reach
+
+@[expose] public section
 
 /-! From an exposed structure to the layout used by representative selection. -/
 open Classical Finset PackingGrid
@@ -73,7 +77,7 @@ theorem layoutTheorem : LayoutTheorem := by
     have eq : get (rep B) hm = B :=
       hr.inj vf (get_spec _ hm).1 hb (get_spec _ hm).2
     dsimp only [tier]
-    rw [dif_pos hm,eq]
+    rw [dite_eq_left hm,eq]
   refine ⟨tier,?_,?_,?_⟩
   · exact image_subset_iff.mpr hr.pool
   · intro i hi

@@ -1,4 +1,8 @@
-import MWISR.Interface
+module
+
+public import MWISR.Interface
+
+@[expose] public section
 
 /-!
 ## Averaging and thinning
@@ -62,7 +66,7 @@ theorem average (s : Family) (R : Rectangles) (m : Mass) (c : Values) (L : ℕ)
   have hmax : ∀ v ∈ t, F v ≤ F u := by
     unfold u bestTick
     dsimp only
-    rw [dif_pos hn]
+    rw [dite_eq_left hn]
     exact (exists_max_image t F hn).choose_spec.2
   have hle := sum_le_card_nsmul t F (F u) hmax
   rw [nsmul_eq_mul, ht] at hle

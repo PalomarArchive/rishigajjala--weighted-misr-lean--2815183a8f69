@@ -1,6 +1,10 @@
-import GuillotineStatement
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import GuillotineStatement
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

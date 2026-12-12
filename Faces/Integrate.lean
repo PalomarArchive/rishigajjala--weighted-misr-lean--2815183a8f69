@@ -1,4 +1,8 @@
-import Faces.Reach
+module
+
+public import Faces.Reach
+
+@[expose] public section
 /-! An integer edge field with zero circulation on elementary squares
 admits a potential. We also integrate outside one rectangular hole. -/
 open Classical Finset PackingGrid
@@ -148,20 +152,20 @@ theorem integrate_outside (f : Field) (clear : Cell → Prop)
   · simp only [shape] at hp hq
     dsimp only [P]
     by_cases m : x+1 < l
-    · rw [if_pos m,if_pos (show x < l by omega)]
+    · rw [ite_eq_left m,ite_eq_left (show x < l by omega)]
       exact chart_x _ _ _ _
-    · rw [if_neg m]
+    · rw [ite_eq_right m]
       by_cases n : x < l
-      · rw [if_pos n,agree x y (by omega)]
+      · rw [ite_eq_left n,agree x y (by omega)]
         exact chart_x _ _ _ _
-      · rw [if_neg n]
+      · rw [ite_eq_right n]
         exact chart_x _ _ _ _
   · simp only [shape] at hp hq
     dsimp only [P]
     by_cases m : x < l
-    · rw [if_pos m,if_pos m]
+    · rw [ite_eq_left m,ite_eq_left m]
       exact chart_y f a x y fun z hz lt => full z y (by omega)
-    · rw [if_neg m,if_neg m]
+    · rw [ite_eq_right m,ite_eq_right m]
       exact chart_y f b x y fun z hz lt => full z y (by omega)
 
 end Faces

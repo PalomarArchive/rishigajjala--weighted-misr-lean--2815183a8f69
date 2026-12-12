@@ -1,5 +1,9 @@
-import Global.Choices
-import Short.Problem
+module
+
+public import Global.Choices
+public import Short.Problem
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

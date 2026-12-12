@@ -1,5 +1,9 @@
-import AxisParallelGuillotineCuts.Analysis.Assembly
-import AxisParallelGuillotineCuts.Analysis.StaircaseHits
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Assembly
+public import AxisParallelGuillotineCuts.Analysis.StaircaseHits
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 noncomputable section

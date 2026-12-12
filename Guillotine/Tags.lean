@@ -1,6 +1,10 @@
-import Guillotine.Pass
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Guillotine.Pass
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

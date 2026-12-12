@@ -1,4 +1,8 @@
-import Short.Model
+module
+
+public import Short.Model
+
+@[expose] public section
 
 /-!
 # A separator of faces with real coordinates
@@ -21,14 +25,14 @@ def Joined (F : Finset Box) : Prop :=
 
 variable {F G : Finset Box} {Q A B : Box} {gx gy : Finset ℝ}
 
-private def code (F : Finset Box) (T : Box) : ℕ :=
+def code (F : Finset Box) (T : Box) : ℕ :=
   if ht : T ∈ F then (F.equivFin ⟨T,ht⟩).val else 0
 
-private def read (F : Finset Box) (Q : Box) (i : ℕ) : Box :=
+def read (F : Finset Box) (Q : Box) (i : ℕ) : Box :=
   if hi : i < F.card then (F.equivFin.symm ⟨i,hi⟩).val else Q
 
 private theorem read_code (Q : Box) (h : A ∈ F) : read F Q (code F A) = A := by
-  rw [code,dif_pos h,read,dif_pos (F.equivFin ⟨A,h⟩).isLt]
+  rw [code,dite_eq_left h,read,dite_eq_left (F.equivFin ⟨A,h⟩).isLt]
   simp
 
 private theorem code_injective (hg : G ⊆ F) : Set.InjOn (code F) ↑G := by
@@ -36,7 +40,7 @@ private theorem code_injective (hg : G ⊆ F) : Set.InjOn (code F) ↑G := by
   have e := congrArg (read F T) h
   rwa [read_code T (hg ht),read_code T (hg hu)] at e
 
-private def pos (g : Finset ℝ) (x : ℝ) : ℤ :=
+def pos (g : Finset ℝ) (x : ℝ) : ℤ :=
   ((g.filter (· < x)).card : ℤ)
 
 private theorem pos_lt {x y : ℝ} (hx : x ∈ gx) (h : x < y) :
@@ -59,11 +63,11 @@ private theorem pos_le {x y : ℝ} (h : x ≤ y) : pos gx x ≤ pos gx y := by
 private theorem unrank {x y : ℝ} (h : pos gx x < pos gx y) : x < y :=
   lt_of_not_ge fun hy => h.not_ge (pos_le hy)
 
-private def lo (gx gy : Finset ℝ) (T : Box) : Bool → ℤ
+def lo (gx gy : Finset ℝ) (T : Box) : Bool → ℤ
   | false => pos gx T.X.lo
   | true  => pos gy T.Y.lo
 
-private def hi (gx gy : Finset ℝ) (T : Box) : Bool → ℤ
+def hi (gx gy : Finset ℝ) (T : Box) : Bool → ℤ
   | false => pos gx T.X.hi
   | true  => pos gy T.Y.hi
 

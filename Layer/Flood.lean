@@ -1,4 +1,8 @@
-import Layer.States
+module
+
+public import Layer.States
+
+@[expose] public section
 
 /-! A finite implementation of the cell tests. Every relevant component
 can be found by at most one propagation round per board cell. -/

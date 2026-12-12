@@ -1,4 +1,8 @@
-import Guillotine.ClosedRank
+module
+
+public import Guillotine.ClosedRank
+
+@[expose] public section
 
 /-!
 # Transporting slicing trees in both directions
@@ -52,7 +56,7 @@ theorem push_sep (h : ClosedSep R T) (m : T ⊆ s) : Sep (T.image (embed s R)) :
     · exact Sep.horizontal _ cut a b
     · exact Sep.vertical _ cut a b
 
-private def Pulls (s : Family) (R : Rectangles) (A : Finset Rect) : Prop :=
+def Pulls (s : Family) (R : Rectangles) (A : Finset Rect) : Prop :=
   ∀ T ⊆ s, Set.InjOn (embed s R) ↑T → T.image (embed s R) ⊆ A → ClosedSep R T
 
 private theorem pull_split (d : Bool) (l : Pulls s R A) (r : Pulls s R B)

@@ -1,5 +1,9 @@
-import Net.Order
-import Mathlib.Logic.Function.Iterate
+module
+
+public import Net.Order
+public import Mathlib.Logic.Function.Iterate
+
+@[expose] public section
 
 /-!
 # Finite rooted graphs
@@ -24,7 +28,7 @@ structure Dist (U : α → Prop) (E : α → α → Prop) (root : α) (d : α �
   step : ∀ x, U x → ∀ y, U y → E x y → d y ≤ d x + 1
   back : ∀ x, U x → x ≠ root → ∃ y, U y ∧ E x y ∧ d y < d x
 
-private def withinSteps (U : α → Prop) (E : α → α → Prop) (root : α) : ℕ → α → Prop
+def withinSteps (U : α → Prop) (E : α → α → Prop) (root : α) : ℕ → α → Prop
   | 0, x => x = root
   | n+1, x => ∃ y, U y ∧ withinSteps U E root n y ∧ E y x
 
@@ -43,12 +47,12 @@ theorem ConnOn.distance (h : ConnOn U E) (hs : ∀ ⦃x y⦄, E x y → E y x) (
   have hit : ∀ x, U x → W (d x) x := by
     intro x hx
     dsimp only [d]
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact Nat.find_spec (reach x hx)
   have least : ∀ x, U x → ∀ n, W n x → d x ≤ n := by
     intro x hx n hn
     dsimp only [d]
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
     exact Nat.find_min' (reach x hx) hn
   refine ⟨d,Nat.eq_zero_of_le_zero (least root hr 0 rfl),?_,?_⟩
   · intro x hx y hy e

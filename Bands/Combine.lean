@@ -1,4 +1,8 @@
-import Bands.Plans
+module
+
+public import Bands.Plans
+
+@[expose] public section
 
 /-! Combining recursive calls in disjoint boxes. -/
 noncomputable section
@@ -108,7 +112,7 @@ lemma combine (pcs : Pieces P C) (m : Box → ℕ)
       Local B Q (q Q) ∧ Budget (q Q) t d (m Q) ∧
         ∀ i ∈ live B Q, (q Q).covers B i := by
     dsimp only [q]
-    rw [dif_pos hQ]
+    rw [dite_eq_left hQ]
     exact Classical.choose_spec (plans Q hQ)
   have valid (Q) (hQ : Q ∈ C) := (hq Q hQ).1
   refine ⟨combined C q, combined.local_ok pcs valid,

@@ -1,5 +1,9 @@
-import LPGrid.Marks
-import MWISR.Geometry
+module
+
+public import LPGrid.Marks
+public import MWISR.Geometry
+
+@[expose] public section
 
 /-!
 # Crossing estimates for the tabulated mark

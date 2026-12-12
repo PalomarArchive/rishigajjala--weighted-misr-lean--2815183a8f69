@@ -1,4 +1,8 @@
-import Guillotine.LineObstruction
+module
+
+public import Guillotine.LineObstruction
+
+@[expose] public section
 
 /-! A separate pair of search paths for each of the three overlap classes. -/
 noncomputable section
@@ -28,7 +32,7 @@ theorem part_plan {k : ℕ} {B C : Finset Rect} (v : Local B C) (small : B.card 
   refine ⟨(mask_count sum q).trans (by omega),mask_count V.level_count q,?_⟩
   intro hit
   have p : q ∈ crossed C t := mem_filter.mpr ⟨hq,hit⟩
-  simp only [mask,if_pos p,true_and]
+  simp only [mask,ite_eq_left p,true_and]
 
 end Line
 

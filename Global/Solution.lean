@@ -1,8 +1,12 @@
-import Global.Compare
-import Global.Table
-import Global.Average
-import Bands.Partition
-import Bands.Large
+module
+
+public import Global.Compare
+public import Global.Table
+public import Global.Average
+public import Bands.Partition
+public import Bands.Large
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

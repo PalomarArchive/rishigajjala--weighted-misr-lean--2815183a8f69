@@ -1,4 +1,8 @@
-import Guillotine.Palette
+module
+
+public import Guillotine.Palette
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

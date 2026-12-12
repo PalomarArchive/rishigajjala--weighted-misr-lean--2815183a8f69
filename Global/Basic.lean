@@ -1,5 +1,9 @@
-import Global.Model
-import Double.Geometry
+module
+
+public import Global.Model
+public import Double.Geometry
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

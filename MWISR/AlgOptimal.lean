@@ -1,5 +1,9 @@
-import MWISR.Base
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import MWISR.Base
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 /-!
 The point relaxation has a maximizer. We may set every coordinate outside
@@ -57,7 +61,7 @@ theorem exists_optimal (s : Family) (R : Rectangles) (c : Values) :
     constructor
     · intro i
       by_cases hi : i ∈ s
-      · simpa only [z, if_pos hi] using
+      · simpa only [z, ite_eq_left hi] using
           (show y i ∈ Set.Icc (0 : ℝ) 1 from ⟨hy.1 i hi, coord_le_one hy hi⟩)
       · simp [z, hi]
     · intro p

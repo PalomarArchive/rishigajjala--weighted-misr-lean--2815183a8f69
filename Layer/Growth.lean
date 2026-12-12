@@ -1,4 +1,8 @@
-import Layer.Keys
+module
+
+public import Layer.Keys
+
+@[expose] public section
 
 /-! Explicit bound on the number of keys and on every solver input. -/
 open Classical Finset PackingGrid Faces

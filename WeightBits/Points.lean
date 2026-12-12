@@ -1,4 +1,8 @@
-import WeightBits.Weights
+module
+
+public import WeightBits.Weights
+
+@[expose] public section
 
 /-!
 # Two ways of representing the point weights
@@ -34,11 +38,11 @@ lemma scale_pos : 0 < p.scale := prod_pos p.pos
 
 lemma scale_bound : p.scale ≤ 2^p.bits := by
   rw [scale,bits,← prod_pow_eq_pow_sum]
-  exact prod_le_prod (fun _ _ => Nat.zero_le _) p.den_le
+  exact prod_le_prod₀ (fun _ _ => Nat.zero_le _) p.den_le
 
 lemma integer_bound {u : Atom} (m : u ∈ C.atoms) : p.integer u ≤ 2^p.bits := by
   rw [integer,bits,← add_sum_erase _ _ m,pow_add,← prod_pow_eq_pow_sum]
-  exact Nat.mul_le_mul (p.num_le _ m) (prod_le_prod (fun _ _ => Nat.zero_le _)
+  exact Nat.mul_le_mul (p.num_le _ m) (prod_le_prod₀ (fun _ _ => Nat.zero_le _)
     (fun _ v => p.den_le _ (mem_of_mem_erase v)))
 
 lemma integer_eq {u : Atom} (m : u ∈ C.atoms) :

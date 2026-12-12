@@ -1,6 +1,10 @@
-import Growth.Entries
-import Upper.Frame
-import Upper.Scans
+module
+
+public import Growth.Entries
+public import Upper.Frame
+public import Upper.Scans
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

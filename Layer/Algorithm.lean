@@ -1,7 +1,11 @@
-import Layer.Model
-import Library.Rank
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Finset.Prod
+module
+
+public import Layer.Model
+public import Library.Rank
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 
 /-!
 # The bounded-ranking layer algorithm

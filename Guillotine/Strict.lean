@@ -1,5 +1,9 @@
-import Guillotine.Results
-import Guillotine.StrictTransport
+module
+
+public import Guillotine.Results
+public import Guillotine.StrictTransport
+
+@[expose] public section
 
 /-!
 # Sharpness on closed-disjoint integer packings

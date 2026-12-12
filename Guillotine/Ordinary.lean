@@ -1,4 +1,8 @@
-import Guillotine.OrdinaryCuts
+module
+
+public import Guillotine.OrdinaryCuts
+
+@[expose] public section
 
 /-!
 An obstruction cannot cross an inherited black coordinate. Thus it lives
@@ -62,7 +66,7 @@ lemma forced (free : Avoid W.x B)
     rintro (e | e)
     · exact front p pw (e.down qp.2.le)
     · exact back p pw (e.1.down qp.1.le)
-  rw [vertical,if_neg g]
+  rw [vertical,ite_eq_right g]
   rcases endpt with l|r
   · refine mem_union_left _ (mem_union_right _ (along_mem (use _ l)
       qp.1 qp.2 (avoid_same free l pw) (front _ l) ?_))

@@ -1,5 +1,9 @@
-import Short.Problem
-import Layer.Retain
+module
+
+public import Short.Problem
+public import Layer.Retain
+
+@[expose] public section
 
 /-!
 # Operations on lists of packings

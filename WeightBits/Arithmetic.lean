@@ -1,5 +1,9 @@
-import LPShare.Weights
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import LPShare.Weights
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 /-!
 # Nonnegative rational arithmetic with an explicit bit budget

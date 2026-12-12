@@ -1,8 +1,12 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.CuttingTree
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Card
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.CuttingTree
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine
 noncomputable section

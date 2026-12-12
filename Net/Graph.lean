@@ -1,8 +1,12 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.SDiff
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.SDiff
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # Finite contact graphs

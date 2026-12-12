@@ -1,4 +1,8 @@
-import Layer.Basic
+module
+
+public import Layer.Basic
+
+@[expose] public section
 
 /-! The finite state list covers all restrictions needed by replacement.
 The number of states depends polynomially on the number of labels for
@@ -92,7 +96,7 @@ theorem canonical_allows (e : Cavity A.plane s.outside s.region)
   refine ⟨h.1,h.2.1,h.2.2.1,?_⟩
   intro p m q
   have z := (mem_marks e _).2 q
-  simp only [canonical,permitted,dif_pos z,restricted,h.2.2.2 _ m q,if_pos (some_mem hi)]
+  simp only [canonical,permitted,dite_eq_left z,restricted,h.2.2.2 _ m q,ite_eq_left (some_mem hi)]
 
 theorem original_allows (h : (canonical A s).Allows A.plane i) : s.Allows A.plane i := by
   refine ⟨h.1,h.2.1,h.2.2.1,?_⟩

@@ -1,4 +1,8 @@
-import Net.Lattice
+module
+
+public import Net.Lattice
+
+@[expose] public section
 
 /-!
 # Faces incident with a grid vertex
@@ -58,7 +62,7 @@ theorem Incident.out (h : Incident n p outside) (hp : p ∈ verts n) : Rim n p :
       outside ≠ cell n x y := by
     intro x y hx hy
     have ih : (x,y) ∈ squares n := by rw [mem_squares]; dsimp only; omega
-    rw [cell,if_pos ih]
+    rw [cell,ite_eq_left ih]
     intro he
     have eq : (-1 : ℤ) = x := congrArg Prod.fst he
     omega
@@ -74,7 +78,7 @@ theorem has_vertex (h : f ∈ faces n) : ∃ p ∈ verts n, Incident n p f := by
     rw [he]
     simp [cell]
   have hq := mem_squares.mp hs
-  exact ⟨f,mem_verts.mpr (by omega),Or.inl (by rw [cell,Prod.mk.eta,if_pos hs])⟩
+  exact ⟨f,mem_verts.mpr (by omega),Or.inl (by rw [cell,Prod.mk.eta,ite_eq_left hs])⟩
 
 theorem around (n : ℕ) (e : Edge) :
     (Incident n (fst e) (upper n e) ∧ Incident n (fst e) (lower n e)) ∧
@@ -136,7 +140,7 @@ theorem around_except (hp : p ∈ verts n) (parent : Point) (c : Point → Prop)
         (Or.inr ⟨rfl,by simp [snd]⟩) h
     have h' : ∀ z, cell n (x-1) z = outside := by
       intro z
-      exact if_neg fun he => hx (mem_squares.mp he).1.1
+      exact ite_eq_right fun he => hx (mem_squares.mp he).1.1
     rw [h',h']
   have north : parent ≠ (x,y+1) → (c (cell n x y) ↔ c (cell n (x-1) y)) := by
     intro h
@@ -151,7 +155,7 @@ theorem around_except (hp : p ∈ verts n) (parent : Point) (c : Point → Prop)
         (Or.inr ⟨rfl,by simp [snd]⟩) h
     have h' : ∀ z, cell n z (y-1) = outside := by
       intro z
-      exact if_neg fun he => hy (mem_squares.mp he).2.1
+      exact ite_eq_right fun he => hy (mem_squares.mp he).2.1
     rw [h',h']
   obtain ⟨ab,ac,ad⟩ := four_sides parent east west north south
   rintro _ (rfl | rfl | rfl | rfl)

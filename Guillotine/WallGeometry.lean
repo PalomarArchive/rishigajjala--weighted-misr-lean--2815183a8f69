@@ -1,4 +1,8 @@
-import Guillotine.Interface
+module
+
+public import Guillotine.Interface
+
+@[expose] public section
 
 /-!
 A single proof treats both walls by optionally reflecting the x-axis.
@@ -57,11 +61,11 @@ def pivot (rev : Bool) (A : Finset Rect) (r : ℝ) : ℝ :=
 
 lemma pivot_mem {r : ℝ} (h : (starts rev A r).Nonempty) :
     pivot rev A r ∈ starts rev A r := by
-  rw [pivot,dif_pos h]
+  rw [pivot,dite_eq_left h]
   exact max'_mem _ h
 
 lemma le_pivot {r x : ℝ} (h : x ∈ starts rev A r) : x ≤ pivot rev A r := by
-  rw [pivot,dif_pos (show (starts rev A r).Nonempty from ⟨x,h⟩)]
+  rw [pivot,dite_eq_left (show (starts rev A r).Nonempty from ⟨x,h⟩)]
   exact le_max' _ _ h
 
 lemma pivot_stable {r x : ℝ} (h : (starts rev A r).Nonempty)
@@ -122,7 +126,7 @@ lemma height_above {P : Finset Rect} (hq : q ∈ P) (h : t < q.y.l) :
   obtain ⟨m,k⟩ := mem_filter.mp (min'_mem _ n)
   obtain ⟨d,hd,eq⟩ := mem_image.mp m
   refine ⟨d,hd,?_⟩
-  rw [eq,heights,dif_pos n]
+  rw [eq,heights,dite_eq_left n]
   exact ⟨mem_insert_self _ _,k,min'_le _ _ e⟩
 
 lemma height_below {P : Finset Rect} (hq : q ∈ P) (h : q.y.r < t) :
@@ -132,7 +136,7 @@ lemma height_below {P : Finset Rect} (hq : q ∈ P) (h : q.y.r < t) :
   obtain ⟨m,k⟩ := mem_filter.mp (max'_mem _ n)
   obtain ⟨d,hd,eq⟩ := mem_image.mp m
   refine ⟨d,hd,?_⟩
-  rw [eq,heights,dif_pos n]
+  rw [eq,heights,dite_eq_left n]
   exact ⟨mem_insert_of_mem (mem_singleton_self _),le_max' _ _ e,k⟩
 
 lemma hit_boundary {I J : Iv} (h : I.Hit x) (e : x = J.l ∨ x = J.r) :

@@ -1,7 +1,11 @@
-import Markers.Guarantee
-import Glue.Local
-import Inner.Solution
-import Small.Solution
+module
+
+public import Markers.Guarantee
+public import Glue.Local
+public import Inner.Solution
+public import Small.Solution
+
+@[expose] public section
 
 /-!
 # Approximation for arbitrary nonnegative weights

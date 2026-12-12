@@ -1,5 +1,9 @@
-import GuillotineStatement
-import Guillotine.DPOptimal
+module
+
+public import GuillotineStatement
+public import Guillotine.DPOptimal
+
+@[expose] public section
 
 /-!
 # Maximum-weight guillotine-separable subfamily

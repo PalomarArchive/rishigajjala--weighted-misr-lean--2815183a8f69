@@ -1,5 +1,9 @@
-import Median.Divide
-import Glue.EndToEnd
+module
+
+public import Median.Divide
+public import Glue.EndToEnd
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

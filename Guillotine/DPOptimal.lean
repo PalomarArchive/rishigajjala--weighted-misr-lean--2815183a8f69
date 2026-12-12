@@ -1,4 +1,8 @@
-import Guillotine.DPTable
+module
+
+public import Guillotine.DPTable
+
+@[expose] public section
 
 /-!
 # Validity and exact optimality

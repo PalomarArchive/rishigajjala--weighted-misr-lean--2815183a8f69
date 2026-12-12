@@ -1,5 +1,9 @@
-import Challenge
-import Markers.Rank
+module
+
+public import RectangleModel
+public import Markers.Rank
+
+@[expose] public section
 
 /-!
 # Closed integer input from endpoint comparisons

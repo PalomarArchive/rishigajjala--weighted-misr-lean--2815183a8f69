@@ -1,5 +1,9 @@
-import WeightBits.Arithmetic
-import Global.Groups
+module
+
+public import WeightBits.Arithmetic
+public import Global.Groups
+
+@[expose] public section
 
 /-!
 # One common scale for every table price
@@ -20,7 +24,7 @@ def clearedSum (I : IDSet) : ℕ := ∑ i ∈ I, cleared e i
 
 theorem factor_bound : e.factor ≤ 2^e.bits := by
   rw [Encoding.factor,Encoding.bits,← prod_pow_eq_pow_sum]
-  exact prod_le_prod (fun _ _ => Nat.zero_le _) fun i m =>
+  exact prod_le_prod₀ (fun _ _ => Nat.zero_le _) fun i m =>
     (e.den_lt _ m).le.trans (grow (Nat.le_add_left _ _))
 
 theorem cleared_bound (m : i ∈ s) : cleared e i ≤ 2^e.bits := by
@@ -62,7 +66,7 @@ variable {A : Board} (E : Encoding A.labels A.w)
 theorem best_integer (h : A.Valid) (ne : A.labels.Nonempty) :
     ∃ K : ℕ, 0 < K ∧ K ≤ 2^E.bits ∧ (E.factor : ℝ) * A.best = K := by
   obtain ⟨i,m,eq⟩ := exists_mem_eq_sup' ne A.w
-  rw [Board.best,dif_pos ne,eq]
+  rw [Board.best,dite_eq_left ne,eq]
   refine ⟨cleared E i,?_,cleared_bound E m,cleared_eq E m⟩
   have pos := mul_pos (cast_pos E.factor_pos) (h.weights _ m)
   rw [cleared_eq E m] at pos
@@ -70,7 +74,7 @@ theorem best_integer (h : A.Valid) (ne : A.labels.Nonempty) :
 
 theorem best_fits (ne : A.labels.Nonempty) : Fits E.bits A.best := by
   obtain ⟨i,m,eq⟩ := exists_mem_eq_sup' ne A.w
-  rw [Board.best,dif_pos ne,eq]
+  rw [Board.best,dite_eq_left ne,eq]
   exact weight_fits E m
 
 end GridMW.WeightBits

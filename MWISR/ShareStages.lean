@@ -1,4 +1,8 @@
-import MWISR.ShareStep
+module
+
+public import MWISR.ShareStep
+
+@[expose] public section
 
 /-!
 A finite descending construction. Outside the processed scales the shares
@@ -58,7 +62,7 @@ lemma reserve_congr (hu : ∀ x ∈ u, w < x) (keep : ∀ x, x ≠ w → b x = a
     reserve b (insert w u) m v = reserve a u m v := by
   funext i
   unfold reserve
-  rw [filter_insert, if_neg (not_lt_of_ge hv)]
+  rw [filter_insert, ite_eq_right (not_lt_of_ge hv)]
   rw [used_congr (fun x hx => hu x (mem_filter.mp hx).1) keep i]
 
 lemma grow (P : Stage G a u) (hw : w ∈ scales L) (hu : ∀ x ∈ u, w < x) :

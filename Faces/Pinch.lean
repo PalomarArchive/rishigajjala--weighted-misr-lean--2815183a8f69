@@ -1,4 +1,8 @@
-import Faces.Reach
+module
+
+public import Faces.Reach
+
+@[expose] public section
 /-! Incidence of diagonal cells and occupied corners at a pinch. -/
 open Classical Finset PackingGrid
 noncomputable section

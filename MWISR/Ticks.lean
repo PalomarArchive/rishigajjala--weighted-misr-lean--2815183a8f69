@@ -1,4 +1,8 @@
-import MWISR.TickSingle
+module
+
+public import MWISR.TickSingle
+
+@[expose] public section
 
 /-!
 For fixed portions the number of simultaneous ticks is the cardinality

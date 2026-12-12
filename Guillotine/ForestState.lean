@@ -1,5 +1,9 @@
-import Guillotine.ForestBundle
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Guillotine.ForestBundle
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-!
 # The preliminary tree invariant

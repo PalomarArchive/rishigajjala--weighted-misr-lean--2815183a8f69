@@ -1,5 +1,9 @@
-import Bands.Fees
-import Global.Bounds
+module
+
+public import Bands.Fees
+public import Global.Bounds
+
+@[expose] public section
 
 /-! Geometry of two vertical cuts followed by one horizontal cut in
 the intervening strip. The medians for both axes may use the same family. -/

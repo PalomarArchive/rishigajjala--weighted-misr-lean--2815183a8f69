@@ -1,4 +1,8 @@
-import Layer.Assign
+module
+
+public import Layer.Assign
+
+@[expose] public section
 
 /-! The cardinality budget is an analysis parameter only. A child
 containing more than half the budget is unique and its answer is not
@@ -79,7 +83,7 @@ theorem Plan.answers (P : Plan A s I) (cap : I.card ≤ 2^i)
   let pick (z) := if h : z ∈ P.slots then (result _ h).choose else ∅
   have ok (z) (hz : z ∈ P.slots) : pick z ∈ prev (P.state z) ∧
       preserves A.profit ((1-θ)^(P.budget i z+1)) (P.residents z) (pick z) := by
-    simp only [pick,dif_pos hz]
+    simp only [pick,dite_eq_left hz]
     exact (result _ hz).choose_spec
   exact ⟨⟨pick,fun z h => (step _ h).legal _ (ok _ h).1,fun z h => (ok _ h).1⟩,
     fun z h => (ok _ h).2⟩
@@ -95,8 +99,8 @@ theorem child (h : Accurate W θ i) (lo : 0 ≤ 1-θ)
   have k := (h z hz).1
   by_cases b : P.large i z
   · simpa [Plan.budget,b,Fill.rest] using k
-  · simp only [Plan.budget,if_neg b] at k
-    simp only [Fill.rest,if_neg b,Nat.cast_zero,zero_add]
+  · simp only [Plan.budget,ite_eq_right b] at k
+    simp only [Fill.rest,ite_eq_right b,Nat.cast_zero,zero_add]
     cases i with
     | zero =>
       rw [P.tiny cap hz,total_empty,Nat.cast_zero,mul_zero]

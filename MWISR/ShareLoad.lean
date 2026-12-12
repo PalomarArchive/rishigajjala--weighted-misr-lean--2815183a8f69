@@ -1,4 +1,8 @@
-import MWISR.ShareGeometry
+module
+
+public import MWISR.ShareGeometry
+
+@[expose] public section
 
 /-!
 The load at scale w is bounded by the two side charges, the marked
@@ -50,8 +54,8 @@ lemma Prior.bill_le (P : Prior G a w) (d : Bool) (hj : j ∈ s)
   refine le_trans ?_ (P.bound d j hj hr)
   refine sum_le_sum fun i hi => sum_le_sum fun e _ => ?_
   by_cases hn : G.narrow w d i j e
-  · rw [if_pos hn, if_pos (narrow_wide hn)]
-  · rw [if_neg hn]
+  · rw [ite_eq_left hn, ite_eq_left (narrow_wide hn)]
+  · rw [ite_eq_right hn]
     split
     · exact P.nn i hi e
     · exact le_rfl
@@ -106,17 +110,17 @@ lemma pair_bound (P : Prior G a (4*w)) (Q : Row G a w) (d : Bool)
       · have hed := sign_of_cross hi hj hc he
         subst e
         rw [sum_eq_single_of_mem d (mem_univ d) (fun f _ hfd =>
-          if_neg (fun hf => hfd (sign_of_cross hi hj hc hf))), if_pos he]
+          ite_eq_right (fun hf => hfd (sign_of_cross hi hj hc hf))), ite_eq_left he]
         by_cases hbase : G.removal i = w ∧ d = true
         · obtain ⟨hrw,rfl⟩ := hbase
           have hcost : baseCost G w j i = (m i : ℝ) :=
-            if_pos ⟨hrw,hc,he.2.1,he.2.2,he.1.2 rfl hrw⟩
+            ite_eq_left ⟨hrw,hc,he.2.1,he.2.2,he.1.2 rfl hrw⟩
           have hmass := (single_le_sum (f := a w i) (fun f _ => Q.nn i hi f)
             (mem_univ true)).trans (Q.sum i hi)
           linarith
         · have hchain : Chain G w d j i := ⟨hr,hc,he.2⟩
           have hpart : a w i d ≤ extra G a w d j i := by
-            rw [extra, if_pos hchain]
+            rw [extra, ite_eq_left hchain]
             exact Q.transfer i hi d hbase
           exact le_add_of_nonneg_of_le (add_nonneg ht hb) hpart
       · have hw := window hi hj hr he.2.1 he.2.2

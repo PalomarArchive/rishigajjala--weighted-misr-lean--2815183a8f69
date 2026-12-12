@@ -1,5 +1,9 @@
-import Rounding.Finite
-import LPGrid.Solution
+module
+
+public import Rounding.Finite
+public import LPGrid.Solution
+
+@[expose] public section
 
 open Classical Finset
 noncomputable section

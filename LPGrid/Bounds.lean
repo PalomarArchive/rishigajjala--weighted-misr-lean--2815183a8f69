@@ -1,4 +1,8 @@
-import LPGrid.Marks
+module
+
+public import LPGrid.Marks
+
+@[expose] public section
 
 /-!
 # Size of the endpoint computations

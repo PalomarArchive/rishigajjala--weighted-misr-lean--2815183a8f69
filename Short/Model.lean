@@ -1,5 +1,9 @@
-import Sweep.Model
-import Net.Graph
+module
+
+public import Sweep.Model
+public import Net.Graph
+
+@[expose] public section
 
 /-! A balanced separator specified by a short list of boxes from the endpoint grid. -/
 open Classical Finset CutCount Bands

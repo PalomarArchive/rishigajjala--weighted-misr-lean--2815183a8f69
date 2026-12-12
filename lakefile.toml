@@ -1,11 +1,11 @@
 name = "weighted_rectangle_approximation"
-defaultTargets = ["Solution"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.33.0"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "AxisParallelGuillotineCuts"
@@ -114,3 +114,12 @@ name = "Upper"
 
 [[lean_lib]]
 name = "WeightBits"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "RectangleModel"
+
+[[lean_lib]]
+name = "CoreProofs"

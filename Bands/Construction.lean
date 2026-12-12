@@ -1,4 +1,8 @@
-import Bands.Median
+module
+
+public import Bands.Median
+
+@[expose] public section
 
 /-! The recursive construction. Vertical peels spend an x endpoint,
 horizontal subdivisions spend a level, and median steps spend one test.

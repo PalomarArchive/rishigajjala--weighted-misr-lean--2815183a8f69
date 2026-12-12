@@ -1,4 +1,8 @@
-import Layer.States
+module
+
+public import Layer.States
+
+@[expose] public section
 
 /-! A comparison induces a partition into layer labels and disjoint
 cavity contents. The plan is only a proof witness, never an input to

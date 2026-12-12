@@ -1,3 +1,84 @@
+Article.modified_table (ε : ℝ) (he : 0 < ε) :
+  ∃ α,
+    0 < α ∧
+      α < 1 / 20 ∧
+        10 * (2 + ε) * α < ε ∧
+          ∀ (c : Article.Convention) (F : Article.Family),
+            Article.Valid c F →
+              ∀ (w : Article.Weights F),
+                Article.Nonnegative w →
+                  Article.Packing c F (Article.table ε c F w) ∧
+                    Article.OPT c F w / (2 + ε) ≤ Article.weight w (Article.table ε c F w) ∧
+                      ∀ i ∈ Article.table ε c F w,
+                        0 < Article.extend w i ∧
+                          ∀ j ∈ F.ids, α * Article.extend w j ≤ ↑(Finset.card F.ids) * Article.extend w i
+Article.guillotine_bounds :
+  ∃ L,
+    Article.Star L ∧
+      (∃ C,
+          0 < C ∧
+            (∀ (F : Article.Family),
+                Article.Valid Article.Convention.interior F →
+                  Article.Packing Article.Convention.interior F F.ids →
+                    Article.Partition F (C * (1 + L (Finset.card F.ids)))) ∧
+              ∀ (c : Article.Convention) (F : Article.Family),
+                Article.Valid c F →
+                  ∀ (w : Article.Weights F),
+                    Article.Nonnegative w →
+                      (∀ (P : Article.Labels),
+                          Article.Packing c F P →
+                            Article.weight w P ≤
+                              ↑(C * (1 + L (Finset.card P))) * Article.OPTg c Article.Rule.boundary F w) ∧
+                        (0 < Article.OPT c F w →
+                          0 < Article.OPTg c Article.Rule.boundary F w ∧
+                            Article.OPT c F w / Article.OPTg c Article.Rule.boundary F w ≤
+                              ↑(C * (1 + L (Finset.card F.ids))))) ∧
+        ∀ (n : ℕ),
+          0 < n →
+            ∃ F,
+              Finset.card F.ids = n ∧
+                Article.Valid Article.Convention.interior F ∧
+                  Article.Packing Article.Convention.closed F F.ids ∧
+                    (∀ (c : Article.Convention),
+                        Article.OPT c F (Article.ones F) = ↑n ∧
+                          0 < Article.OPTg c Article.Rule.boundary F (Article.ones F) ∧
+                            ↑(1 + L n) / 16 ≤
+                              Article.OPT c F (Article.ones F) /
+                                Article.OPTg c Article.Rule.boundary F (Article.ones F)) ∧
+                      ∀ (k : ℕ), Article.Partition F k → 1 + L n ≤ 16 * k
+Article.ordinary_dp (c : Article.Convention) (F : Article.Family) :
+  Article.Valid c F →
+    ∀ (w : Article.Weights F),
+      Article.Nonnegative w →
+        Article.Packing c F (Article.dp c F w) ∧
+          Article.Slices (Article.policy c) F (Article.dp c F w) ∧
+            Article.weight w (Article.dp c F w) = Article.OPTg c (Article.policy c) F w ∧
+              ((∀ i ∈ F.ids,
+                  ∀ j ∈ F.ids, i ≠ j → ∀ (d : Bool), Article.endAt d (F.box i) ≠ Article.startAt d (F.box j)) →
+                Article.weight w (Article.dp c F w) = Article.OPTg c Article.Rule.boundary F w)
+Article.clique_lp (c : Article.Convention) (F : Article.Family) :
+  Article.Valid c F →
+    ∀ (w : Article.Weights F),
+      Article.Nonnegative w →
+        Article.Packing c F (Article.rounded c F w) ∧
+          ∃ x,
+            Article.Feasible c F x ∧
+              (∀ (y : Article.Weights F), Article.Feasible c F y → Article.objective w y ≤ Article.objective w x) ∧
+                Article.objective w x ≤ 2 ^ 18 * Article.OPT c F w ∧
+                  Article.objective w x / 2 ^ 18 ≤ Article.weight w (Article.rounded c F w)
+Article.fractional_coloring (c : Article.Convention) (F : Article.Family) :
+  Article.Valid c F →
+    ∀ (ω : ℕ),
+      (∀ (A : Article.Labels), Article.Clique c F A → Finset.card A ≤ ω) →
+        ∃ z,
+          (∀ A ∈ Article.feasibleSets c F, 0 ≤ z A) ∧
+            ∑ A ∈ Article.feasibleSets c F, z A ≤ 2 ^ 18 * ↑ω ∧
+              ∀ i ∈ F.ids, 1 ≤ ∑ A ∈ Article.feasibleSets c F with i ∈ A, z A
+'Article.modified_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.guillotine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.ordinary_dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.clique_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.fractional_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
 tableCertified : Approximation tableAlgorithm
 interiorTableCertified : InteriorApproximation interiorTableAlgorithm
 tableEnumerationCertified : Enumeration tableAlgorithm tableEnumeration

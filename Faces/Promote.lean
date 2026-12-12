@@ -1,5 +1,9 @@
-import Faces.Parts
-import Faces.Replace
+module
+
+public import Faces.Parts
+public import Faces.Replace
+
+@[expose] public section
 
 /-! Promote the least-ranked block in every exceptional component until
 all remaining components attach safely to the current bag. -/
@@ -18,7 +22,7 @@ theorem root_spec (hr : Net.Ranking (Contact D) X rnk t) (hx : I ⊆ X)
     root rnk I ∈ I ∧ ∀ y ∈ I, y ≠ root rnk I → rnk (root rnk I) < rnk y := by
   have h := hr.2 I hx hn cn
   unfold root
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 def badParts (D : Plane) (X O A : IDs) : Finset IDs :=

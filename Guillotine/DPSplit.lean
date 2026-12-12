@@ -1,4 +1,8 @@
-import Guillotine.DPGrid
+module
+
+public import Guillotine.DPGrid
+
+@[expose] public section
 
 /-!
 # Full cuts and moving a separating coordinate to the grid
@@ -22,21 +26,21 @@ theorem fits_low (hc : c ∈ cuts S q) :
   constructor
   · rintro ⟨m,h⟩
     have f := h c.1
-    simp only [low,if_true] at f
+    simp only [low,ite_true] at f
     refine ⟨⟨m,?_⟩,f.2⟩
     intro d
     by_cases e : d = c.1
     · subst d
       exact ⟨f.1,f.2.trans (mem_cuts.mp hc).2.2.le⟩
-    simpa only [low,if_neg e] using h d
+    simpa only [low,ite_eq_right e] using h d
   · rintro ⟨⟨m,h⟩,f⟩
     refine ⟨m,?_⟩
     intro d
     by_cases e : d = c.1
     · subst d
-      simp only [low,if_true]
+      simp only [low,ite_true]
       exact ⟨(h _).1,f⟩
-    simpa only [low,if_neg e] using h d
+    simpa only [low,ite_eq_right e] using h d
 
 theorem fits_high (hc : c ∈ cuts S q) :
     a ∈ allowed S (high q c) ↔ a ∈ allowed S q ∧ c.2 ≤ (proj c.1 a).l := by
@@ -44,21 +48,21 @@ theorem fits_high (hc : c ∈ cuts S q) :
   constructor
   · rintro ⟨m,h⟩
     have f := h c.1
-    simp only [high,if_true] at f
+    simp only [high,ite_true] at f
     refine ⟨⟨m,?_⟩,f.1⟩
     intro d
     by_cases e : d = c.1
     · subst d
       exact ⟨(mem_cuts.mp hc).2.1.le.trans f.1,f.2⟩
-    simpa only [high,if_neg e] using h d
+    simpa only [high,ite_eq_right e] using h d
   · rintro ⟨⟨m,h⟩,f⟩
     refine ⟨m,?_⟩
     intro d
     by_cases e : d = c.1
     · subst d
-      simp only [high,if_true]
+      simp only [high,ite_true]
       exact ⟨f,(h _).2⟩
-    simpa only [high,if_neg e] using h d
+    simpa only [high,ite_eq_right e] using h d
 
 theorem child_split (hc : c ∈ cuts S q)
     (u : U ⊆ allowed S (low q c)) (v : V ⊆ allowed S (high q c)) :

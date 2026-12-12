@@ -1,6 +1,10 @@
-import Layer.Algorithm
-import Faces.Solution
-import Library.Swap
+module
+
+public import Layer.Algorithm
+public import Faces.Solution
+public import Library.Swap
+
+@[expose] public section
 
 /-! Finite indexing, padded tuples, and elementary packing arithmetic. -/
 open Classical Finset PackingGrid Faces
@@ -21,17 +25,17 @@ variable {α : Type*} {S : Finset α} {a a' : α}
 
 theorem number_lt (ha : a ∈ S) : number S a < S.card := by
   unfold number
-  rw [dif_pos ha]
+  rw [dite_eq_left ha]
   exact Fin.isLt _
 
 theorem number_inj (ha : a ∈ S) (ha' : a' ∈ S) (eq : number S a = number S a') : a = a' := by
   unfold number at eq
-  rw [dif_pos ha,dif_pos ha'] at eq
+  rw [dite_eq_left ha,dite_eq_left ha'] at eq
   exact congrArg Subtype.val (S.equivFin.injective (Fin.ext eq))
 
 theorem look_number [Inhabited α] (ha : a ∈ S) : look S (number S a) = a := by
   unfold look
-  rw [dif_pos (number_lt ha)]
+  rw [dite_eq_left (number_lt ha)]
   have eq : (⟨number S a,number_lt ha⟩ : Fin S.card) = S.equivFin ⟨a,ha⟩ := by
     apply Fin.ext
     simp [number,ha]
@@ -39,7 +43,7 @@ theorem look_number [Inhabited α] (ha : a ∈ S) : look S (number S a) = a := b
 
 theorem look_mem [Inhabited α] (hi : i < S.card) : look S i ∈ S := by
   unfold look
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   exact Subtype.property _
 
 theorem options_card (S : Finset α) : (options S).card ≤ S.card + 1 :=
@@ -91,7 +95,7 @@ theorem pad (sub : I ⊆ U) (n : I.Nonempty) (bound : I.card ≤ b) :
     exact legal k
   · intro hi
     refine ⟨⟨number I i,(number_lt hi).trans_le bound⟩,?_⟩
-    simp only [v,if_pos (number_lt hi),look_number hi]
+    simp only [v,ite_eq_left (number_lt hi),look_number hi]
 
 theorem eligible_of_in (a : A.OK) (hi : I ⊆ A.input) : ∀ x ∈ I, Eligible A.plane x :=
   fun _ hx => a.eligible _ (hi hx)

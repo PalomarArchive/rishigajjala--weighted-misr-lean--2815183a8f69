@@ -1,5 +1,9 @@
-import Bands.Core
-import Double.Challenge
+module
+
+public import Bands.Core
+public import Double.Challenge
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

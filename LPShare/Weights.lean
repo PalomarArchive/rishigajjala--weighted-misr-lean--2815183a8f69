@@ -1,5 +1,9 @@
-import LPShare.Scores
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+module
+
+public import LPShare.Scores
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+
+@[expose] public section
 
 /-!
 # Clearing the binary input denominators
@@ -38,7 +42,7 @@ theorem factor_pos : 0 < E.factor := prod_pos E.positive
 
 theorem factor_lt (h : s.Nonempty) : E.factor < 2^(∑ i ∈ s, E.denBits i) := by
   rw [← prod_pow_eq_pow_sum]
-  exact prod_lt_prod_of_nonempty E.positive E.den_lt h
+  exact prod_lt_prod_of_nonempty₀ E.positive E.den_lt h
 
 /-- The cleared value at i is the numerator times every denominator except its own. -/
 theorem cleared_eq {i : ℕ} (hi : i ∈ s) :
@@ -54,7 +58,7 @@ theorem costs : Costs s (2^E.bits) E.cleared := by
   have pd : (∏ j ∈ s.erase i, E.den j) ≤ 2^(∑ j ∈ s, E.denBits j) := by
     calc
       _ ≤ ∏ j ∈ s.erase i, 2^E.denBits j :=
-        prod_le_prod (fun _ _ => Nat.zero_le _) fun j hj =>
+        prod_le_prod₀ (fun _ _ => Nat.zero_le _) fun j hj =>
           (E.den_lt j (mem_of_mem_erase hj)).le
       _ = _ := prod_pow_eq_pow_sum _ _ _
       _ ≤ _ := Nat.pow_le_pow_right (by decide) (sum_le_sum_of_subset (erase_subset i s))

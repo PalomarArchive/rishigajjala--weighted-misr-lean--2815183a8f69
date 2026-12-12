@@ -1,5 +1,9 @@
-import CoarseGrid.Rank
-import Sweep.Core
+module
+
+public import CoarseGrid.Rank
+public import Sweep.Core
+
+@[expose] public section
 
 /-! The children of a band are all the consecutive gaps of its cut set. -/
 open Classical Finset CutCount Bands

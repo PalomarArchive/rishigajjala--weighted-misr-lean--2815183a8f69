@@ -1,4 +1,8 @@
-import Guillotine.Marks
+module
+
+public import Guillotine.Marks
+
+@[expose] public section
 
 /-! The median split in the strip immediately before the first inherited black
 mark. The argument on the right is the same proof on the reverse order. -/

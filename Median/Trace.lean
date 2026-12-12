@@ -1,5 +1,9 @@
-import Median.Prices
-import Upper.Trace
+module
+
+public import Median.Prices
+public import Upper.Trace
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -32,13 +36,13 @@ theorem node_bound (R : Rectangles) (n : ℕ) (s : Family) :
       obtain ⟨i,m,h⟩ := (picked R ne).chosen
       have pos : 0 < (mid s R x).card :=
         card_pos.mpr ⟨i,mem_filter.mpr ⟨m,h.le,h.ge.trans (R i).X.good⟩⟩
-      rw [if_pos ne]
+      rw [ite_eq_left ne]
       change 1 + nodes R n (west s R x) + nodes R n (east s R x) ≤ _
       have u := sizes s R x
       have v := ih (west s R x)
       have z := ih (east s R x)
       omega
-    · rw [if_neg ne]
+    · rw [ite_eq_right ne]
       omega
 
 /-- Count the calls in the initial division, the price increments,

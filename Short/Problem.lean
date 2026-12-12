@@ -1,5 +1,9 @@
-import Short.Model
-import Layer.Model
+module
+
+public import Short.Model
+public import Layer.Model
+
+@[expose] public section
 
 /-! The short-list problem with two kinds of entries. The algorithm forms the
 grid of endpoints of the sublist on which it is called. -/

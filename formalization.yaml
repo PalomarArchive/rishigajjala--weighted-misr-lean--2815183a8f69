@@ -1,0 +1,239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A (2 + ε)-approximation for maximum weight independent set of rectangles"
+  description: >-
+    Given n axis-parallel rectangles with nonnegative weights, let OPT be the
+    maximum weight of a pairwise disjoint subfamily. For every ε > 0, a
+    modified guillotine dynamic program returns a packing of weight at least
+    OPT/(2 + ε). If successive straight cuts must isolate the rectangles
+    of the packing, the worst-case ratio of OPT to the best such weight is
+    Θ(1 + log* n), even for unit weights. A second algorithm returns a
+    packing of weight at least the optimum of the clique linear program
+    divided by 2^18. This implies that the fractional chromatic number of a
+    rectangle intersection graph is at most 2^18 times its clique number.
+    Lean verifies these mathematical guarantees and selected counting bounds.
+    The manuscript gives the full running-time analyses.
+  authors:
+    - Rishikesh Gajjala
+  responsible_maintainers:
+    - Rishikesh Gajjala
+  license: MIT
+
+classification:
+  arxiv: [cs.CG, cs.DS]
+  msc2020: [68W25, 68U05, 05C69, 52C15, 90C05, 05C15]
+
+sources:
+  - title: "A (2 + ε)-approximation for maximum weight independent set of rectangles"
+    authors: [Rishikesh Gajjala, Rajiv Raman, Saurabh Ray]
+    type: paper
+    id: "Gajjala, Raman and Ray, manuscript of 12 December 2026, revision 10"
+    location: "Theorems 1–3, Corollary 33 and the cut conventions in Section 1.4"
+    relationship: formalizes
+    note: >-
+      This is the authors' draft. The supplement at commit 8bae6e5
+      below records the three main results. The formal statements cover
+      their mathematical guarantees and the fractional coloring consequence.
+  - title: "Guillotine Cuts for Rectangle Packings and Independent Sets"
+    authors: [Rishikesh Gajjala, Rajiv Raman, Saurabh Ray]
+    type: paper
+    id: "https://arxiv.org/abs/2612.06102v1"
+    location: "Theorems 12, 13 and 22 and Sections 5–6"
+    relationship: adapts
+    note: >-
+      The unit-weight examples give the lower bound. The weighted proof
+      partitions a packing before its weights are known and extends the
+      two orders of cuts to weights of arbitrary spread.
+  - title: "A linear bound for piercing axis-parallel rectangles"
+    authors: [Shira Zerbib]
+    type: paper
+    id: "https://hexagonmath.org/pdf/2612.01301v1"
+    location: "Sections 3–5, in particular Lemmas 6–10"
+    relationship: adapts
+    note: >-
+      The LP argument adapts the labels, scales, crossing counts and
+      allocation of mass from the unit-weight proof. It uses an exchange
+      inequality for optimal fractional packings to handle containment.
+  - title: "On Guillotine Cutting Sequences"
+    authors: [Fidaa Abed, Parinya Chalermsook, José Correa, Andreas Karrenbauer, Pablo Pérez-Lantero, José A. Soto, Andreas Wiese]
+    type: paper
+    id: "https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2015.1"
+    location: "Section 4"
+    relationship: adapts
+    note: "The ordinary guillotine recurrence maximizes weight here."
+  - title: "Label placement by maximum independent set in rectangles"
+    authors: [Pankaj K. Agarwal, Marc van Kreveld, Subhash Suri]
+    type: paper
+    id: "https://doi.org/10.1016/S0925-7721(98)00028-5"
+    relationship: background
+    note: "The modified program builds a point cover by dividing at median lines."
+  - title: "Approximation Schemes for Maximum Weight Independent Set of Rectangles"
+    authors: [Anna Adamaszek, Andreas Wiese]
+    type: paper
+    id: "https://doi.org/10.1109/FOCS.2013.50"
+    relationship: background
+    note: "The local packing proof uses recursive separation of a small family."
+  - title: "Coloring and Maximum Weight Independent Set of Rectangles"
+    authors: [Parinya Chalermsook, Bartosz Walczak]
+    type: paper
+    id: "https://doi.org/10.1137/1.9781611976465.54"
+    relationship: background
+    note: "Earlier use of labels and scales for rectangle intersection graphs."
+
+related_formalizations:
+  - id: "https://github.com/rishigajjala/weighted-misr-lean/tree/8bae6e56e2a377efef8d37adb7ab24d487b815b8"
+    relationship: builds-on
+    note: >-
+      This is the Lean 4.33.0 development cited in the manuscript. The
+      present version ports the proofs to Lean 4.36.0, restates the
+      mathematical claims using the original labelled rectangles and
+      proves that the named procedures meet those specifications.
+  - id: "https://github.com/rishigajjala/weighted-misr-lean/tree/ebbcefd45ae97912fe4a948ba6ad9845ebc11258"
+    relationship: builds-on
+    note: >-
+      Rishikesh Gajjala's earlier formalization of the weighted LP bound,
+      fractional covers and fractional coloring supplies the MWISR modules.
+  - id: "https://github.com/rishigajjala/weighted-misr-lean/tree/8bae6e56e2a377efef8d37adb7ab24d487b815b8/AxisParallelGuillotineCuts/Analysis"
+    relationship: adapts
+    note: >-
+      This is the public copy of the lower-bound modules for Guillotine
+      Cuts for Rectangle Packings and Independent Sets. The development
+      uses their base-two iteration and transports the examples to labelled
+      inputs for both intersection conventions.
+
+status:
+  scope: >-
+    The inputs are finite families indexed by distinct labels. Coordinates
+    and nonnegative weights are real. Labels may have identical rectangles.
+    For closed rectangles any common point is a conflict, and points and
+    segments are allowed. The interior convention requires positive area.
+    Empty inputs and zero weights are included. Bounds stated as ratios of
+    optima assume a positive optimum. The comparison covers the five
+    mathematical results below. The proof counts exclude the deliberate
+    placeholders for three functions and five proofs in Challenge.lean. Separate lemmas count selected operations
+    and bound the sizes of certain encodings.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+alignment:
+  namespace: Article
+  statements:
+    - source: "Theorem 1 and the weight cutoff in Section 4"
+      lean: Article.modified_table
+      module: Solution
+      status: "Output guarantee and cutoff proved"
+      note: >-
+        For every ε > 0 the packing returned by Article.table has weight
+        at least OPT/(2 + ε). There is a single α with 0 < α < 1/20 and
+        10(2 + ε)α < ε such that every selected rectangle has positive
+        weight and n times that weight is at least α times every input
+        weight. The proof uses the two orientations of the modified program
+        and the cover obtained from median lines.
+    - source: "Theorem 2"
+      lean: Article.guillotine_bounds
+      module: Solution
+      status: proved
+      note: >-
+        A guillotine cut may run along a side. Let T(0) = 1 and
+        T(t + 1) = 2^T(t). The least t with n ≤ T(t) is log* n.
+        For a universal C, any s positive-area rectangles with disjoint
+        interiors can be partitioned into at most C(1 + log* s) separable
+        classes before the weights are chosen. Every packing of size s has
+        weight at most C(1 + log* s) times the optimum separable weight.
+        For each n ≥ 1 a single unit-weight example needs at least
+        (1 + log* n)/16 classes and attains at least this ratio for both
+        intersection conventions.
+    - source: "Ordinary dynamic program in Sections 1.1 and 1.4"
+      lean: Article.ordinary_dp
+      module: Solution
+      status: proved
+      note: >-
+        Article.dp maximizes weight under boundary cuts for the interior
+        convention and strict-gap cuts for the closed convention. It also
+        maximizes the boundary-cut objective on closed inputs when no
+        projection end equals another rectangle's start on the same axis.
+    - source: "Theorem 3"
+      lean: Article.clique_lp
+      module: Solution
+      status: "Integrality bound and output guarantee proved"
+      note: >-
+        The clique linear program attains its maximum, denoted by LP.
+        Its value is at most 2^18 OPT. Article.rounded returns a packing
+        of weight at least LP/2^18. The proof identifies clique and point
+        constraints and uses an optimal fractional solution.
+    - source: "Corollary 33"
+      lean: Article.fractional_coloring
+      module: Solution
+      status: proved
+      note: >-
+        If every clique has at most ω members, one can assign nonnegative
+        weights to independent sets with total at most 2^18 ω so that the
+        sets containing each vertex have total weight at least one.
+
+fidelity:
+  divergences: >-
+    The solution supplies the three functions left open in the challenge.
+    The output conditions alone do not determine their implementation or
+    complexity. The development uses classical choice for some ties and
+    for an LP maximizer. It proves bounds for table updates, search choices,
+    selected rounding tests and some bit lengths. It does not verify an
+    executable implementation, deterministic tie rules, an LP solver or
+    end-to-end polynomial time. The paper uses binary rational weights for
+    its bit analysis.
+    The Lean proof builds its own layer order and separator bounds and
+    allows larger local constants. For fractional coloring it minimizes
+    squared coverage deficits in place of invoking LP duality. Theorem 2
+    concerns separability allowing boundary cuts even for closed inputs.
+    With tied sides the ranked closed-input program can attain a smaller
+    value, as the four-rectangle example in Audit.Tie shows. The upper
+    bound on the approximation ratio still holds under the stricter rule.
+    The cited LP lower bounds and the observation about boxes in dimension
+    three are outside the formal claims.
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        AI-assisted mathematical development, Lean proof writing and
+        revision using Lean 4, Lake, Mathlib and kernel replay.
+      prompting_notes: >-
+        The author requested proofs of the weighted approximation,
+        tight guillotine bound and LP guarantee, followed by a Lean
+        formalization with readable statements separate from the proofs.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        Separate agents compared the three theorem statements with the
+        manuscript. A further pass restated the mathematics, connected
+        those statements to the existing proofs and prepared the
+        challenge and solution for comparison.
+      prompting_notes: >-
+        Check quantifiers, tie conventions, the roles of the algorithms
+        and comparisons, and the scope of running-time claims.
+  notes: >-
+    Rishikesh Gajjala directed the formalization, requested a separate
+    audit and supplied editorial feedback. AI systems contributed to the
+    mathematical proofs, manuscript, Lean code and review. The precise
+    model versions used in earlier work and the total cost were not
+    recorded here.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    The statement audit checked both intersection conventions, comparisons
+    with attained optima, the weight-independent partition, unit-weight
+    examples and the difference between counting selected operations and
+    proving running time. The audit proofs reuse the earlier Lean
+    development. No independent human certification of the Lean statements
+    or claim of priority is made. Novelty has not been assessed here.
+
+acknowledgements: >-
+  The formalization uses Lean 4 and Mathlib. The mathematical arguments
+  are those of Rishikesh Gajjala, Rajiv Raman and Saurabh Ray, with the
+  earlier results credited above.

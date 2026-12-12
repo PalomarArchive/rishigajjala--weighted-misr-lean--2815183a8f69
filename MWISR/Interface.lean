@@ -1,4 +1,8 @@
-import MWISR.Base
+module
+
+public import MWISR.Base
+
+@[expose] public section
 
 /-!
 Signs are Booleans. The positive sign is true and its geometric direction

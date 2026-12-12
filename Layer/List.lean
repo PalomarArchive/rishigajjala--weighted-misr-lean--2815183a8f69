@@ -1,5 +1,9 @@
-import Layer.Growth
-import Layer.Retain
+module
+
+public import Layer.Growth
+public import Layer.Retain
+
+@[expose] public section
 
 /-! The prescribed winner step is a representative run. Each represented
 bag contributes only its actual labels, so simultaneous replacement
@@ -25,7 +29,7 @@ theorem winner_spec (T : Table b) (S : IDs) (z : Table.Codes b S.card)
   obtain ⟨a,c⟩ := mem_filter.mp p
   unfold winner
   unfold fiber at h
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   exact ⟨a,c,fun i hi q => v _ (mem_filter.mpr ⟨hi,q⟩)⟩
 
 theorem winner_sub (T : Table b) (S : IDs) : winners T S ⊆ T.pool := by
@@ -78,7 +82,7 @@ theorem short_sub (a : A.OK) (prev : Cache) (s : State) (X : IDs) :
 
 theorem offer_eq (a : A.OK) (f : Solver) (prev : Cache) (s : State) (X : IDs) :
     A.offer f prev s X = (f (A.short prev s X)).image fun I => X ∪ I :=
-  if_pos ⟨(short_sub a prev s X).trans (available_sub ..),short_size a prev s X⟩
+  ite_eq_left ⟨(short_sub a prev s X).trans (available_sub ..),short_size a prev s X⟩
 
 theorem short_witness (a : A.OK) (el : ∀ i ∈ I, Eligible A.plane i)
     (hp : Packed A.plane I) (vf : Faces.Valid A.plane I A.t F)

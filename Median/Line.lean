@@ -1,4 +1,8 @@
-import Median.Sums
+module
+
+public import Median.Sums
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -20,7 +24,7 @@ def bottom (R : Rectangles) (t : Family) :=
 
 lemma lowest (R : Rectangles) (h : t.Nonempty) :
     bottom R t ∈ t ∧ ∀ i ∈ t, (R (bottom R t)).Y.lo ≤ (R i).Y.lo := by
-  rw [bottom, dif_pos h]
+  rw [bottom, dite_eq_left h]
   exact (exists_min_image t (fun i => (R i).Y.lo) h).choose_spec
 
 def line (R : Rectangles) (w : Values) (x : ℝ) : ℕ → Family → Entries
@@ -103,7 +107,7 @@ lemma LineSpec.prepend (h : LineSpec (t.erase i) R w x l) (mi : i ∈ t)
     rw [amount]
     by_cases same : j = i
     · subst j
-      rw [if_pos hit]
+      rw [ite_eq_left hit]
       exact sub_le_iff_le_add.mp (le_max_right _ _)
     · apply (h.cover j (mem_erase.mpr ⟨same,mj⟩)).trans
       apply le_add_of_nonneg_left
@@ -117,7 +121,7 @@ lemma LineSpec.prepend (h : LineSpec (t.erase i) R w x l) (mi : i ∈ t)
       refine ⟨insert i I,add_above mi g far,?_,?_⟩
       · intro j m
         exact closed _ _ (min j (legal_sub (add_above mi g far) m)) pay.1
-      · rw [sum_insert ni,if_pos pay.1,max_eq_right pay.2.le]
+      · rw [sum_insert ni,ite_eq_left pay.1,max_eq_right pay.2.le]
         have same : amount (fun p => P p.2) l = total l := by
           have b : ∀ e ∈ l, P e.1.2 := by
             intro e me
@@ -130,7 +134,7 @@ lemma LineSpec.prepend (h : LineSpec (t.erase i) R w x l) (mi : i ∈ t)
           | cons e l ih =>
             have c1 := b e (by simp)
             have c2 := ih (fun z m => b z (List.mem_cons_of_mem _ m))
-            simp only [total,amount,if_true,c1] at c2 ⊢
+            simp only [total,amount,ite_true,c1] at c2 ⊢
             rw [c2]
         rw [same]
         linarith only [low,h.part min cross]
@@ -138,9 +142,9 @@ lemma LineSpec.prepend (h : LineSpec (t.erase i) R w x l) (mi : i ∈ t)
       refine ⟨I,packing_mono g (erase_subset _ _),top,?_⟩
       by_cases p : P (R i).Y.lo
       · have a : w i - amount (R i).Hit l ≤ 0 := le_of_not_gt fun l => pay ⟨p,l⟩
-        rw [if_pos p,max_eq_left a,zero_add]
+        rw [ite_eq_left p,max_eq_left a,zero_add]
         exact low
-      · rw [if_neg p,zero_add]
+      · rw [ite_eq_right p,zero_add]
         exact low
 
 theorem line_ok (R : Rectangles) (w : Values) (n : ℕ) (enough : t.card ≤ n)
@@ -153,12 +157,12 @@ theorem line_ok (R : Rectangles) (w : Values) (n : ℕ) (enough : t.card ≤ n)
   | succ n ih =>
     rw [line]
     by_cases h : t.Nonempty
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       obtain ⟨m,g⟩ := lowest R h
       have p := card_erase_add_one m
       exact (ih (t := t.erase (bottom R t)) (by omega)
         (fun j hj => cross j (mem_of_mem_erase hj))).prepend m g (cross _ m)
-    · rw [if_neg h,not_nonempty_iff_eq_empty.mp h]
+    · rw [ite_eq_right h,not_nonempty_iff_eq_empty.mp h]
       exact LineSpec.empty _ _ _
 
 end LineCover

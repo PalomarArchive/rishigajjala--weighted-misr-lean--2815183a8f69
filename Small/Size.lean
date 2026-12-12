@@ -1,4 +1,8 @@
-import Small.Solution
+module
+
+public import Small.Solution
+
+@[expose] public section
 
 /-!
 # Explicit enumeration bounds for short lists

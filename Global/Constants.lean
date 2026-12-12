@@ -1,4 +1,8 @@
-import Global.Recurse
+module
+
+public import Global.Recurse
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

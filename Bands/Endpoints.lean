@@ -1,4 +1,8 @@
-import Bands.Core
+module
+
+public import Bands.Core
+
+@[expose] public section
 
 /-!
 # Incidences of a fragment with current rectangle endpoints

@@ -1,4 +1,8 @@
-import Guillotine.Stars
+module
+
+public import Guillotine.Stars
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

@@ -1,0 +1,83 @@
+Article.Control.table_can_lose (ε : ℝ) (he : 0 < ε) :
+  ∃ F,
+    Finset.card F.ids = 2 ∧
+      Valid Convention.interior F ∧
+        Packing Convention.closed F F.ids ∧
+          ∃ w, (∀ i ∈ F.ids, 0 < extend w i) ∧ ∀ (c : Convention), weight w (table ε c F w) < OPT c F w
+theorem1 : Theorem1 table
+theorem2 : Theorem2 Guillotine.logStar
+theorem3 : Theorem3 rounded
+corollary33 : FractionalColoring
+exact_policy : ExactDP dp
+Article.exact_untied {F : Family} (no : NoContactTies F) (c : Convention) (w : Weights F) :
+  OPTg c Rule.gap F w = OPTg c Rule.boundary F w
+Article.Tie.one_tie (i : ℕ) :
+  i ∈ Tie.frame.ids →
+    ∀ j ∈ Tie.frame.ids,
+      ∀ (d : Bool), endAt d (Tie.frame.box i) = startAt d (Tie.frame.box j) ↔ i = 0 ∧ j = 2 ∧ d = true
+Article.Tie.different_optima :
+  OPT Convention.closed Tie.frame (ones Tie.frame) = 4 ∧
+    OPTg Convention.closed Rule.boundary Tie.frame (ones Tie.frame) = 4 ∧
+      OPTg Convention.closed Rule.gap Tie.frame (ones Tie.frame) = 3 ∧
+        weight (ones Tie.frame) (dp Convention.closed Tie.frame (ones Tie.frame)) = 3
+Article.original_lp {F : Family} {c : Convention} (v : Valid c F) (x : Weights F) :
+  Feasible c F x ↔
+    match c, v with
+    | Convention.closed, v => MWISR.Feas F.ids (raw F) (extend x)
+    | Convention.interior, v => MWISR.InteriorFeas F.ids (raw F) (extend x)
+Article.Control.counterTest :
+  MWISR.Approximation Control.exhaustive ∧
+    MWISR.Enumeration Control.exhaustive fun ε s R w => (Control.exhaustive ε s R w, 0)
+Article.Work.bracket (ε : ℝ) (ep : 0 < ε) :
+  ∃ k,
+    ∀ (s : GridMW.IDSet) (R : MWISR.Rectangles) (w : MWISR.Values),
+      ((GridMW.positive s w).card + (MWISR.tables ε s (MWISR.OpenInput.widened s R) w).2 ≤
+            (MWISR.tableEnumeration ε s R w).2 ∧
+          (MWISR.tableEnumeration ε s R w).2 ≤ (Finset.card s + 2) ^ k) ∧
+        (GridMW.positive s w).card + (MWISR.tables ε s (MWISR.OpenInput.shrunk s R) w).2 ≤ (interiorCounter ε s R w).2 ∧
+          (interiorCounter ε s R w).2 ≤ (Finset.card s + 2) ^ k
+Article.Minimal.small (F : Family) (w : Weights F) (h : Finset.card F.ids ≤ 3) :
+  OPTg Convention.closed Rule.gap F w = OPT Convention.closed F w ∧
+    OPTg Convention.closed Rule.boundary F w = OPT Convention.closed F w
+Article.Ranking.example_score (p : Ranking.Priority) :
+  OPTg Convention.closed Rule.boundary (Ranking.ranked Tie.frame p) (ones Tie.frame) = 3 ∧
+    OPTg Convention.closed Rule.boundary Tie.frame (ones Tie.frame) = 4
+Article.Ranking.score (F : Family) (p : Ranking.Priority) (r : Rule) (w : Weights F) :
+  OPTg Convention.closed r (Ranking.ranked F p) w = OPTg Convention.closed Rule.gap F w
+'Article.Control.table_can_lose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.theorem3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.corollary33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.exact_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.exact_untied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.optimum_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.axis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.packed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.attain_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.attain_optg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.attain_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.original_lp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.helly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.interiorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Control.counterTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Work.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Work.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Work.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Minimal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Ranking.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Ranking.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Ranking.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Ranking.example_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Tie.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Tie.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Tie.one_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Tie.no_strict_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Article.Tie.different_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.tableEnumerationCertified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.anyOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.PackingLP.solve_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MWISR.PackingLP.score_precision' depends on axioms: [propext, Classical.choice, Quot.sound]

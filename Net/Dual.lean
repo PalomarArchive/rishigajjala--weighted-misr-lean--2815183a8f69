@@ -1,5 +1,9 @@
-import Net.Faces
-import Mathlib.Tactic.Ring
+module
+
+public import Net.Faces
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The complementary edges give a face tree

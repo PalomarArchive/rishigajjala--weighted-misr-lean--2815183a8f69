@@ -1,5 +1,9 @@
-import MWISR.Sampling
-import MWISR.AlgFractional
+module
+
+public import MWISR.Sampling
+public import MWISR.AlgFractional
+
+@[expose] public section
 
 /-!
 # The weighted clique LP and fractional coloring

@@ -1,5 +1,9 @@
-import Global.Model
-import Mathlib.Data.Finset.Powerset
+module
+
+public import Global.Model
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -69,7 +73,7 @@ lemma is_interval {X : Finset ℝ} {I : Span} :
   · intro m
     apply mem_biUnion.mpr
     refine ⟨I.lo,m.1,mem_biUnion.mpr ⟨I.hi,m.2,?_⟩⟩
-    rw [dif_pos I.proper]
+    rw [dite_eq_left I.proper]
     exact mem_singleton_self _
 
 lemma is_box : Q ∈ A.boxes ↔ A.grid Q := by
@@ -123,13 +127,13 @@ lemma split_iff : C ∈ A.splits Q ↔ Pieces Q C ∧ C.card ≤ 4 ∧ (∀ P �
 
 lemma Board.pick_mem (A : Board) {L : Finset IDSet} (m : L.Nonempty) : A.pick L ∈ L := by
   unfold Board.pick
-  rw [dif_pos m]
+  rw [dite_eq_left m]
   exact (exists_max_image L A.W m).choose_spec.1
 
 lemma Board.pick_max (A : Board) {L : Finset IDSet} (m : F ∈ L) :
     A.W F ≤ A.W (A.pick L) := by
   have hn : L.Nonempty := ⟨_,m⟩
-  rw [Board.pick,dif_pos hn]
+  rw [Board.pick,dite_eq_left hn]
   exact (exists_max_image L A.W hn).choose_spec.2 F m
 
 /-- One stage of the table. The recursive calls are only on proper subboxes.

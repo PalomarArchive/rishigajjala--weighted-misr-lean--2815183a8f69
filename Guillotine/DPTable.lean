@@ -1,4 +1,8 @@
-import Guillotine.DPSplit
+module
+
+public import Guillotine.DPSplit
+
+@[expose] public section
 
 /-!
 # A finite table with one entry per box
@@ -57,7 +61,7 @@ theorem pick_ok (S : Family) (q : Box) (M : Table) (w : Weights) :
     pick w (menu S q M) ∈ menu S q M ∧
       ∀ T ∈ menu S q M, (∑ a ∈ T, w a) ≤ ∑ a ∈ pick w (menu S q M), w a := by
   have h : (menu S q M).Nonempty := ⟨_,empty_mem ..⟩
-  rw [pick,dif_pos h]
+  rw [pick,dite_eq_left h]
   exact (exists_max_image _ _ h).choose_spec
 
 /-- The value of the entry when the box is first processed. -/

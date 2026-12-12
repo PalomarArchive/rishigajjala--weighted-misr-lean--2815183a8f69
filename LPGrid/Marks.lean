@@ -1,4 +1,8 @@
-import LPGrid.Labels
+module
+
+public import LPGrid.Labels
+
+@[expose] public section
 
 /-!
 # Finite scale and mark table
@@ -56,7 +60,7 @@ theorem best_spec (A : Labels s R m L) (hi : i ∈ s) : Correct A i (best A i) :
     obtain ⟨scale,inGrid⟩ := mem_product.mp hm
     exact ⟨le_antisymm (A.rem_ge scale hp) (max_scale hi (scale_pos scale) max),
       inGrid,hp.1,fun _ => hp⟩
-  rw [best,top,dif_neg h]
+  rw [best,top,dite_eq_right h]
   exact ⟨le_antisymm (scale_pos (A.rem_mem i))
       (max_scale hi le_rfl (fun z hz => (h ⟨z,hz⟩).elim)),
     mem_product.mpr ⟨mem_image_of_mem (fun j => (R j).X.lo) hi,

@@ -1,6 +1,10 @@
-import Net.Placement
-import Net.Bags
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Net.Placement
+public import Net.Bags
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 /-!
 # The 128 entries in a layer
@@ -50,7 +54,7 @@ private theorem count_witnesses {α : Type*} (T : Finset α) (K : Finset ℕ)
     have hf : ∀ i ∈ K, f i ∈ T ∧ W i (f i) := by
       intro i hi
       dsimp only [f]
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       exact (cover i hi).choose_spec
     apply card_le_card_of_injOn f (fun i hi => (hf i hi).1)
     intro i hi j hj he

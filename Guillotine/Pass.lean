@@ -1,5 +1,9 @@
-import Guillotine.Interface
-import Mathlib.Tactic.Choose
+module
+
+public import Guillotine.Interface
+public import Mathlib.Tactic.Choose
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine
@@ -34,7 +38,7 @@ def use {α : Type} (f : J → Fin c) (u : J → α) (z : α) (i : Fin c) :=
 lemma used {α : Type} (inj : Function.Injective f) (u : J → α) (z : α) (j : J) :
     use f u z (f j) = u j := by
   have h : ∃ k, f k = f j := ⟨j,rfl⟩
-  rw [use,dif_pos h,inj h.choose_spec]
+  rw [use,dite_eq_left h,inj h.choose_spec]
 
 lemma avoid_empty (I : Iv) : Avoid I ∅ := by simp [Avoid]
 
@@ -50,7 +54,7 @@ lemma assign (v : Local A C) (sub : D ⊆ A) (count : D.card ≤ d)
     · obtain ⟨j,rfl⟩ := h
       rw [used inj,used inj,used inj]
       exact ⟨(plans j).1,(plans j).2,fresh j⟩
-    · simp only [use,dif_neg h]
+    · simp only [use,dite_eq_right h]
       refine ⟨empty_subset _,?_,by simp⟩
       intro F w good _
       rw [empty_union]
@@ -67,7 +71,7 @@ lemma assign (v : Local A C) (sub : D ⊆ A) (count : D.card ≤ d)
     · obtain ⟨j,rfl⟩ := h
       rw [used inj,used inj]
       exact p j a w b
-    · simp only [use,dif_neg h]
+    · simp only [use,dite_eq_right h]
       exact ⟨avoid_empty _,avoid_empty _⟩
 
 lemma assign_one {i : Fin c} {B : Finset Rect} {x y : Cuts}

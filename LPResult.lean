@@ -1,5 +1,9 @@
-import Challenge
-import MWISR
+module
+
+public import RectangleModel
+public import MWISR
+
+@[expose] public section
 
 /-! Integrality gap, fractional cover and fractional coloring. -/
 

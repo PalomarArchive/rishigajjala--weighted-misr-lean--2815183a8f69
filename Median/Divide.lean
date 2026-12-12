@@ -1,4 +1,8 @@
-import Median.Line
+module
+
+public import Median.Line
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -28,7 +32,7 @@ def mid (s : Family) (R : Rectangles) (x : ℝ) :=
 
 lemma picked (R : Rectangles) (ne : s.Nonempty) :
     Median s (fun i => (R i).X.lo) (medianX s R) := by
-  rw [medianX, dif_pos ne]
+  rw [medianX, dite_eq_left ne]
   exact (median s _ ne).choose_spec
 
 lemma halves (R : Rectangles) (ne : s.Nonempty) (e : s.card < 2^(k+1)) :
@@ -144,12 +148,12 @@ theorem divide_ok (R : Rectangles) (w : Values) (k : ℕ) (room : s.card < 2^k) 
   | succ k ih =>
     rw [divide]
     by_cases ne : s.Nonempty
-    · rw [if_pos ne]
+    · rw [ite_eq_left ne]
       obtain ⟨a,b⟩ := halves R ne room
       exact Spec.step (picked R ne)
         (line_ok _ _ _ le_rfl (fun _ m => (mem_filter.mp m).2))
         (ih a) (ih b)
-    · rw [if_neg ne,not_nonempty_iff_eq_empty.mp ne]
+    · rw [ite_eq_right ne,not_nonempty_iff_eq_empty.mp ne]
       exact Spec.empty _ _ _
 
 end LineCover

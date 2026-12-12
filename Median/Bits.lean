@@ -1,6 +1,10 @@
-import Median.Prices
-import WeightBits.Greedy
-import WeightBits.Integer
+module
+
+public import Median.Prices
+public import WeightBits.Greedy
+public import WeightBits.Integer
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

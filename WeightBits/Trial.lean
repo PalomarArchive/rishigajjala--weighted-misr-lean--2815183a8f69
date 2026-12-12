@@ -1,5 +1,9 @@
-import WeightBits.Width
-import Global.Weights
+module
+
+public import WeightBits.Width
+public import Global.Weights
+
+@[expose] public section
 
 /-!
 # Numerical data and integer tests at a trial
@@ -54,7 +58,7 @@ lemma Encoded.tariff (e : Encoded A d) (h : A.Valid) (hr : r < A.scale.T)
     (Nat.add_le_add_right (Nat.sub_le A.scale.D j) 1)
   have a : r ≤ WeightBits.powers A.scale := by unfold WeightBits.powers; omega
   have b : (A.scale.D-j+1)*A.scale.T ≤ WeightBits.powers A.scale := by unfold WeightBits.powers; omega
-  rw [Board.tariff,if_pos hj]
+  rw [Board.tariff,ite_eq_left hj]
   exact (e.best.mul (e.powers _ a)).div (e.powers _ b) (pow_pos h.scales.gp _)
 
 lemma Encoded.maxProfit (e : Encoded A d) (h : A.Valid) :

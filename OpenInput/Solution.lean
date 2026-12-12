@@ -1,6 +1,10 @@
-import OpenInput.Equivalence
-import Glue.EndToEnd
-import Rounding.Solution
+module
+
+public import OpenInput.Equivalence
+public import Glue.EndToEnd
+public import Rounding.Solution
+
+@[expose] public section
 
 /-!
 # Approximation via small integer coordinates

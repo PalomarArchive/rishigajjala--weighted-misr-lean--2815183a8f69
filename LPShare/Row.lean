@@ -1,4 +1,8 @@
-import MWISR.Shares
+module
+
+public import MWISR.Shares
+
+@[expose] public section
 
 /-!
 # Descending allocation
@@ -72,7 +76,7 @@ theorem row_ready (hw : w ∈ scales L) (P : Prior G a (4*w))
   have cap : ∀ i ∈ s, (∑ d : Bool, b w i d) ≤ r i := by
     intro i hi
     rcases lt_trichotomy (G.removal i) w with h|h|h
-    · simp only [hon i hi h.le, h.ne, false_and, if_false, add_zero]
+    · simp only [hon i hi h.le, h.ne, false_and, ite_false, add_zero]
       exact request_cap hw P hi (hr i hi).1 h.le
     · exact (last i hi h).le
     · simpa [off i h] using (hr i hi).1
@@ -84,7 +88,7 @@ theorem row_ready (hw : w ∈ scales L) (P : Prior G a (4*w))
       div_le_div_of_nonneg_right
         (mul_le_mul_of_nonneg_right (hr i hi).2 (P.nonneg d i)) (by positivity)
     by_cases hact : G.removal i ≤ w
-    · rw [hon i hi hact, if_neg h, add_zero]
+    · rw [hon i hi hact, ite_eq_right h, add_zero]
       exact hq
     · rw [off i (lt_of_not_ge hact)]
       exact (nnq i hi d).trans hq

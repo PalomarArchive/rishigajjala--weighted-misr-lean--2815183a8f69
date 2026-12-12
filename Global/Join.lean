@@ -1,4 +1,8 @@
-import Global.Move
+module
+
+public import Global.Move
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section

@@ -1,4 +1,8 @@
-import Guillotine.LineIntervals
+module
+
+public import Guillotine.LineIntervals
+
+@[expose] public section
 
 /-!
 # Two batch boundaries for a singleton

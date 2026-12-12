@@ -1,7 +1,11 @@
-import Guillotine.Tower
-import GuillotineStatement
-import Guillotine.DP
-import Guillotine.Sharp
+module
+
+public import Guillotine.Tower
+public import GuillotineStatement
+public import Guillotine.DP
+public import Guillotine.Sharp
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine
@@ -20,7 +24,7 @@ theorem partition : PartitionTheorem := by
   intro a ha
   obtain ⟨m,e⟩ := mem_filter.mp ha
   rw [← e]
-  simpa only [color,dif_pos m] using (cover a m).choose_spec
+  simpa only [color,dite_eq_left m] using (cover a m).choose_spec
 
 /-- Take a heaviest class in the partition. -/
 theorem weighted : WeightTheorem := by

@@ -1,4 +1,8 @@
-import Double.Geometry
+module
+
+public import Double.Geometry
+
+@[expose] public section
 
 /-! Greedy construction of all the windows and their weight bound. -/
 noncomputable section
@@ -60,7 +64,7 @@ lemma certified (pk : Packing S) (T : Tested L S p) :
   have e := runs_exist (I := p.box.X) pk T ((p.anchor).filter p.box.X.hit)
     (fun _ => mem_filter)
   unfold plan
-  rw [dif_pos e]
+  rw [dite_eq_left e]
   exact e.choose_spec
 
 lemma pivot_count (h : 1 ≤ L) (pk : Packing S) (T : Tested L S p) :

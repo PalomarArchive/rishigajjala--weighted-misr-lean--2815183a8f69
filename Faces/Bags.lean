@@ -1,4 +1,8 @@
-import Faces.Merge
+module
+
+public import Faces.Merge
+
+@[expose] public section
 
 /-! Forest construction by induction on the remaining ranking levels. -/
 open Classical Finset PackingGrid

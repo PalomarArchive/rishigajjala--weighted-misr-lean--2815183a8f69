@@ -7,6 +7,7 @@ Mathlib.Algebra.Order.BigOperators.Ring.Finset
 Mathlib.Algebra.Order.Group.Defs
 Mathlib.Algebra.Order.Group.OrderIso
 Mathlib.Algebra.Order.Ring.Pow
+Mathlib.Basic.Real.Basic
 Mathlib.Data.Fin.Rev
 Mathlib.Data.Finset.Card
 Mathlib.Data.Finset.Max
@@ -24,13 +25,12 @@ Mathlib.Data.List.OfFn
 Mathlib.Data.Nat.Log
 Mathlib.Data.Nat.Size
 Mathlib.Data.Nat.Sqrt
-Mathlib.Data.Prod.Lex
-Mathlib.Data.Real.Basic
 Mathlib.Data.Set.Finite.Basic
 Mathlib.Logic.Equiv.Fin.Basic
 Mathlib.Logic.Function.Iterate
 Mathlib.Order.Interval.Finset.Basic
 Mathlib.Order.Interval.Finset.Nat
+Mathlib.Order.Prod.Lex.Basic
 Mathlib.Tactic.ByContra
 Mathlib.Tactic.Choose
 Mathlib.Tactic.FieldSimp

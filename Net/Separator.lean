@@ -1,5 +1,9 @@
-import Net.Bands
-import Mathlib.Tactic.Linarith
+module
+
+public import Net.Bands
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # A weighted separator from an elimination order

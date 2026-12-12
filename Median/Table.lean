@@ -1,5 +1,9 @@
-import Median.Solution
-import Layer.Cache
+module
+
+public import Median.Solution
+public import Layer.Cache
+
+@[expose] public section
 
 /-!
 # Modified dynamic program with both tables materialized

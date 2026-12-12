@@ -1,6 +1,10 @@
-import MWISR.AlgNested
-import MWISR.AlgRound
-import Mathlib.Data.Nat.Log
+module
+
+public import MWISR.AlgNested
+public import MWISR.AlgRound
+public import Mathlib.Data.Nat.Log
+
+@[expose] public section
 
 /-!
 From a multiscale sampling bound to the weighted integrality gap.

@@ -1,4 +1,8 @@
-import Faces.Built
+module
+
+public import Faces.Built
+
+@[expose] public section
 
 /-! Merge one solved subproblem with its parent, preserving the exact
 cavity and frame conditions of the entire forest. -/

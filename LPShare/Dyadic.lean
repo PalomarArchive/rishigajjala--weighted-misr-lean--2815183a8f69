@@ -1,4 +1,8 @@
-import MWISR.Shares
+module
+
+public import MWISR.Shares
+
+@[expose] public section
 
 /-! A finite arithmetic interface for numbers with bounded binary denominators. -/
 noncomputable section

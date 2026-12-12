@@ -1,5 +1,9 @@
-import LibraryChallenge
-import Net.Graph
+module
+
+public import LibraryChallenge
+public import Net.Graph
+
+@[expose] public section
 
 /-!
 # Exposed blocks, the bag forest, and replacement of cavity contents

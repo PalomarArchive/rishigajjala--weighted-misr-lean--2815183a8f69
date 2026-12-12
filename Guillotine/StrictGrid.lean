@@ -1,4 +1,8 @@
-import Guillotine.StrictRanks
+module
+
+public import Guillotine.StrictRanks
+
+@[expose] public section
 
 /-!
 # A packing on the integer grid and its inverse labeling
@@ -58,7 +62,7 @@ def back (S : Finset Rect) (A : Rect) : Rect :=
 
 theorem back_placed (a : ↥S) : back S (placed a) = a.val := by
   have ex : ∃ b : ↥S, placed b = placed a := ⟨a,rfl⟩
-  rw [back,dif_pos ex,place_inj ex.choose_spec]
+  rw [back,dite_eq_left ex,place_inj ex.choose_spec]
 
 theorem back_image (S : Finset Rect) : (family S).image (back S) = S := by
   ext A

@@ -1,4 +1,8 @@
-import Global.Bounds
+module
+
+public import Global.Bounds
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -19,7 +23,7 @@ lemma Board.Valid.top_pos (h : A.Valid) : 0 < A.best := by
   next => exact zero_lt_one
 
 lemma Board.le_top (A : Board) (hi : i ∈ A.labels) : A.w i ≤ A.best := by
-  rw [Board.best,dif_pos (show A.labels.Nonempty from ⟨i,hi⟩)]
+  rw [Board.best,dite_eq_left (show A.labels.Nonempty from ⟨i,hi⟩)]
   exact le_sup' _ hi
 
 lemma Scale.Valid.trials {a : Scale} {n : ℕ} (h : a.Valid n) : 0 < a.T := by
@@ -42,7 +46,7 @@ lemma Board.Valid.option (h : A.Valid) (hi : i ∈ A.labels) :
     · have := h.scales.large
       omega
     · simpa using A.le_top hi
-  rw [Board.bucket,dif_pos hc]
+  rw [Board.bucket,dite_eq_left hc]
   exact max'_mem _ _
 
 lemma Board.Valid.bin (h : A.Valid) (hi : i ∈ A.labels) (hv : A.visible i) :
@@ -58,7 +62,7 @@ lemma Board.Valid.bin (h : A.Valid) (hi : i ∈ A.labels) (hv : A.visible i) :
     have hh : A.bucket i + 1 ≤ A.bucket i := by
       calc
         _ ≤ (A.options i).max' ne := le_max' _ _ z
-        _ = _ := (dif_pos ne).symm
+        _ = _ := (dite_eq_left ne).symm
     omega
   · have e : A.bucket i+1 = A.scale.D-4 := by omega
     rw [e]
@@ -110,7 +114,7 @@ lemma Board.Valid.window (h : A.Valid) (hr : r < A.scale.T) (hi : i ∈ A.labels
     (A.scale.D - (A.trial r).tag i)*A.scale.T < A.bucket i + r ∧
     A.bucket i + r < (A.scale.D - (A.trial r).tag i+1)*A.scale.T := by
   have ok := (h.kept_iff hr hi).mp seen
-  simp only [Board.trial,if_pos ok,Nat.sub_sub_self (h.index hr hi).le]
+  simp only [Board.trial,ite_eq_left ok,Nat.sub_sub_self (h.index hr hi).le]
   have tp := h.scales.trials
   constructor
   · have a := Nat.div_add_mod (A.bucket i+r) A.scale.T

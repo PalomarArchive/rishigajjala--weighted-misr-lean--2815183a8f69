@@ -1,5 +1,9 @@
-import Markers.Guarantee
-import Decay.Solution
+module
+
+public import Markers.Guarantee
+public import Decay.Solution
+
+@[expose] public section
 
 open Classical Finset CutCount Bands
 noncomputable section
@@ -65,7 +69,7 @@ theorem Ready.size (a : Ready A) : 0 < A.n := card_pos.mpr a.ne
 theorem Ready.sizeR (a : Ready A) : (0:ℝ) < A.n := Nat.cast_pos.mpr a.size
 
 lemma Ready.below (a : Ready A) (m : i ∈ A.s) : A.w i ≤ A.W := by
-  rw [Instance.W,dif_pos a.ne]
+  rw [Instance.W,dite_eq_left a.ne]
   exact le_sup' _ m
 
 lemma Ready.top (a : Ready A) : 0 < A.W := by
@@ -90,11 +94,11 @@ lemma Ready.need_cost (a : Ready A) (m : i ∈ A.s) :
 lemma Ready.some (a : Ready A) : A.V.Nonempty := (a.ne.product a.ne).image _
 
 lemma Ready.chosen (a : Ready A) (L : List Atom) : A.pick L ∈ A.V := by
-  rw [Instance.pick,dif_pos a.some]
+  rw [Instance.pick,dite_eq_left a.some]
   exact (exists_max_image A.V (A.score L) a.some).choose_spec.1
 
 lemma Ready.maximal (a : Ready A) (L : List Atom) (m : u ∈ A.V) : A.score L u ≤ A.best L := by
-  rw [Instance.best,Instance.pick,dif_pos a.some]
+  rw [Instance.best,Instance.pick,dite_eq_left a.some]
   exact (exists_max_image A.V (A.score L) a.some).choose_spec.2 u m
 
 lemma Ready.alone (a : Ready A) (L : List Atom) (m : i ∈ A.s) : A.reward L i ≤ A.best L := by

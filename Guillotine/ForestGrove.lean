@@ -1,4 +1,8 @@
-import Guillotine.ForestBounds
+module
+
+public import Guillotine.ForestBounds
+
+@[expose] public section
 
 /-!
 # A forest as a separable set of roots
@@ -40,8 +44,8 @@ theorem Grove.join (cut : SplitAt (edge w) p U V)
   obtain ⟨R,g,sr,wr,tr,mr,rr,cr⟩ := hr
   let F := fun q => if q ∈ L then f q else g q
   have e := split_tight cut tl tr
-  have fl : ∀ q ∈ L, F q = f q := fun _ h => if_pos h
-  have fr : ∀ q ∈ R, F q = g q := fun _ h => if_neg (split_disjoint e h)
+  have fl : ∀ q ∈ L, F q = f q := fun _ h => ite_eq_left h
+  have fr : ∀ q ∈ R, F q = g q := fun _ h => ite_eq_right (split_disjoint e h)
   refine ⟨L ∪ R,F,cut_sep _ _ e sl sr,?_,?_,?_,?_,?_⟩
   · intro q hq
     rcases mem_union.mp hq with h|h

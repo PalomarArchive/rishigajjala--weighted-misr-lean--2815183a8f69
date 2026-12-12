@@ -1,6 +1,10 @@
-import Faces.Four
-import Faces.Size
-import Faces.Split
+module
+
+public import Faces.Four
+public import Faces.Size
+public import Faces.Split
+
+@[expose] public section
 
 /-! Counting corner contacts, multiple side contacts, and cavities
 incident to a corner. -/
@@ -86,7 +90,7 @@ theorem Islands.pair_card (σ : Islands D Z M U) (hs : s.1 ∈ M) (ht : t.1 ∈ 
     mem_filter.mp hi
   let f (I : IDs) : ℤ := if h : I ∈ W then ((info _ h).2.2.2.1).choose else 0
   have land (I) (hi : I ∈ W) : Land D I s (f I) := by
-    simp only [f,dif_pos hi]
+    simp only [f,dite_eq_left hi]
     exact ((info _ hi).2.2.2.1).choose_spec
   have inj (I) (hi : I ∈ W) (J) (hj : J ∈ W) (eq : f I = f J) : I = J :=
     σ.distinct_vertex (info _ hi).1 (info _ hj).1 (land _ hi).vertex

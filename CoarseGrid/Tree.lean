@@ -1,4 +1,8 @@
-import CoarseGrid.Children
+module
+
+public import CoarseGrid.Children
+
+@[expose] public section
 
 /-!
 # The finite hierarchy

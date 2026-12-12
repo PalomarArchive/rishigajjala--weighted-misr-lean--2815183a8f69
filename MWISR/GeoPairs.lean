@@ -1,4 +1,8 @@
-import MWISR.Interface
+module
+
+public import MWISR.Interface
+
+@[expose] public section
 
 /-! Classification of intersecting pairs, including endpoint contacts and
 rectangles of zero width or height. -/

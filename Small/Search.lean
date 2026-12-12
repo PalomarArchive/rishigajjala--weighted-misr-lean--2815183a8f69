@@ -1,6 +1,10 @@
-import Small.Base
-import Small.Join
-import Small.Plan
+module
+
+public import Small.Base
+public import Small.Join
+public import Small.Plan
+
+@[expose] public section
 
 /-!
 # Bounded-depth search

@@ -1,6 +1,10 @@
-import LPShare.Solution
-import LPShare.Dyadic
-import MWISR.TickDefs
+module
+
+public import LPShare.Solution
+public import LPShare.Dyadic
+public import MWISR.TickDefs
+
+@[expose] public section
 
 /-!
 # Fractional bits for portions and coordinates
@@ -82,7 +86,7 @@ theorem step_bits (P : Stage G a u) (hu : u ⊆ scales L)
     have hrest := ((hr i).mono hle).sub (Dyadic.sum (S := (univ : Finset Bool))
       (f := request G a w r i) fun e _ => hq e)
     change Dyadic _ (row G a w r w i d)
-    simp only [row,if_true]
+    simp only [row,ite_true]
     exact ((hq d).add (hrest.cond _)).cond _
   · rw [step,row_keep _ _ _ _ _ hv]
     exact (ha _ _ _).mono hle

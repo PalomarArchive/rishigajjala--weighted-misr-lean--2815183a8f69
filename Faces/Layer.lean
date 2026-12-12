@@ -1,4 +1,8 @@
-import Faces.Pinch
+module
+
+public import Faces.Pinch
+
+@[expose] public section
 
 /-! The complement of a cavity is accessible from infinity after its
 contents become the only obstacles. The exposed layer cuts off exactly

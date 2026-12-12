@@ -1,4 +1,8 @@
-import MWISR.GeoRemoval
+module
+
+public import MWISR.GeoRemoval
+
+@[expose] public section
 
 /-!
 Two nearest witnesses control the vertical predecessors selected by a side

@@ -1,4 +1,8 @@
-import MWISR.ChargeCover
+module
+
+public import MWISR.ChargeCover
+
+@[expose] public section
 
 /-! Sum out the second portion and charge each unordered edge at most
 once in each orientation. -/

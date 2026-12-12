@@ -1,5 +1,9 @@
-import Net.Drawing
-import Net.Dual
+module
+
+public import Net.Drawing
+public import Net.Dual
+
+@[expose] public section
 
 /-!
 # Rectangle occurrences in the face tree

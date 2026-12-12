@@ -1,6 +1,10 @@
-import MWISR.Algorithm
-import MWISR.AlgCover
-import Mathlib.Data.Finset.Powerset
+module
+
+public import MWISR.Algorithm
+public import MWISR.AlgCover
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 /-!
 ## Fractional coloring

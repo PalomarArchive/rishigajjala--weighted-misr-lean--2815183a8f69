@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Article.modified_table",
+    "Article.guillotine_bounds",
+    "Article.ordinary_dp",
+    "Article.clique_lp",
+    "Article.fractional_coloring"
+  ],
+  "definition_names": [
+    "Article.table",
+    "Article.dp",
+    "Article.rounded"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

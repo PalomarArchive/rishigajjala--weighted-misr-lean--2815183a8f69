@@ -1,8 +1,12 @@
-import AxisParallelGuillotineCuts.Analysis.Geometry.Staircase
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Finset.Union
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.Ring
+module
+
+public import AxisParallelGuillotineCuts.Analysis.Geometry.Staircase
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Finset.Union
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace AxisParallelGuillotineCuts.Guillotine.Staircase
 open AxisParallelGuillotineCuts.Guillotine Finset

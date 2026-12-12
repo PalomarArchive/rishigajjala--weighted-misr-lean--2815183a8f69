@@ -1,6 +1,10 @@
-import MWISR.GeoPairs
-import MWISR.ShareLoad
-import MWISR.Ticks
+module
+
+public import MWISR.GeoPairs
+public import MWISR.ShareLoad
+public import MWISR.Ticks
+
+@[expose] public section
 
 /-!
 An ordered charge for one pair of portions. We write the two charges paid

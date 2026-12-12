@@ -1,5 +1,9 @@
-import Layer.Fill
-import Layer.List
+module
+
+public import Layer.Fill
+public import Layer.List
+
+@[expose] public section
 
 /-! Every bag with its selected cavity fillings is an enumerated record.
 The library compares to the sum of these records, excluding the one
@@ -77,7 +81,7 @@ theorem assign :
   have spec (B) (hb : B ∈ P.forest) :
       pick B ∈ A.records prev s (W.extra H) ∧ core (pick B).slot = B.core ∧
       (pick B).incoming = B.incoming ∧ (pick B).labels = W.labels H B := by
-    simp only [pick,dif_pos hb]
+    simp only [pick,dite_eq_left hb]
     exact (W.record H hb).choose_spec
   exact ⟨pick,⟨fun B h => (spec B h).1,fun B h => (spec B h).2.1,
     fun B h => (spec B h).2.2.1⟩,fun B h => (spec B h).2.2.2⟩

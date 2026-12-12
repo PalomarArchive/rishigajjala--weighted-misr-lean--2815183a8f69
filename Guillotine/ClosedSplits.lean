@@ -1,6 +1,10 @@
-import GuillotineStatement
-import Guillotine.Geometry
-import Challenge
+module
+
+public import GuillotineStatement
+public import Guillotine.Geometry
+public import RectangleModel
+
+@[expose] public section
 
 /-!
 # Strict separation in the original coordinates
@@ -85,20 +89,20 @@ theorem ClosedSep.direct (h : ClosedSep R T) (pos : ∀ i ∈ T, (R i).PositiveA
     · refine Sep.horizontal p ⟨?_,?_⟩ l' r'
       · intro a ha
         obtain ⟨i,hi,rfl⟩ := mem_image.mp ha
-        simp only [directRect,directInterval,dif_pos (pos i (mem_union_left _ hi)).2]
+        simp only [directRect,directInterval,dite_eq_left (pos i (mem_union_left _ hi)).2]
         exact (cut.1 i hi).le
       · intro a ha
         obtain ⟨i,hi,rfl⟩ := mem_image.mp ha
-        simp only [directRect,directInterval,dif_pos (pos i (mem_union_right _ hi)).2]
+        simp only [directRect,directInterval,dite_eq_left (pos i (mem_union_right _ hi)).2]
         exact (cut.2 i hi).le
     · refine Sep.vertical p ⟨?_,?_⟩ l' r'
       · intro a ha
         obtain ⟨i,hi,rfl⟩ := mem_image.mp ha
-        simp only [directRect,directInterval,dif_pos (pos i (mem_union_left _ hi)).1]
+        simp only [directRect,directInterval,dite_eq_left (pos i (mem_union_left _ hi)).1]
         exact (cut.1 i hi).le
       · intro a ha
         obtain ⟨i,hi,rfl⟩ := mem_image.mp ha
-        simp only [directRect,directInterval,dif_pos (pos i (mem_union_right _ hi)).1]
+        simp only [directRect,directInterval,dite_eq_left (pos i (mem_union_right _ hi)).1]
         exact (cut.2 i hi).le
 
 end Guillotine

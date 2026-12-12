@@ -1,4 +1,8 @@
-import Sweep.Model
+module
+
+public import Sweep.Model
+
+@[expose] public section
 
 /-!
 # Geometry and finite sets for the rectangular sweep
@@ -88,7 +92,7 @@ lemma mem_spans : I ∈ spans L ↔ Ends L I := by
       exact ⟨ha,hb⟩
     · exact (notMem_empty _ m).elim
   · rintro ⟨l,r⟩
-    exact mem_biUnion.mpr ⟨_,l,mem_biUnion.mpr ⟨_,r,by rw [dif_pos I.proper]; exact mem_singleton_self I⟩⟩
+    exact mem_biUnion.mpr ⟨_,l,mem_biUnion.mpr ⟨_,r,by rw [dite_eq_left I.proper]; exact mem_singleton_self I⟩⟩
 
 def boxes (gx gy : Finset ℝ) : Finset Box :=
   ((spans gx) ×ˢ (spans gy)).image fun p => ⟨p.1,p.2⟩

@@ -1,6 +1,10 @@
-import Guillotine.Tags
-import Guillotine.Ordinary
-import Mathlib.Tactic.Ring
+module
+
+public import Guillotine.Tags
+public import Guillotine.Ordinary
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 namespace Guillotine

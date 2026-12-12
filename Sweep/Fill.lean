@@ -1,4 +1,8 @@
-import Sweep.Count
+module
+
+public import Sweep.Count
+
+@[expose] public section
 
 /-!
 # Filling the complement

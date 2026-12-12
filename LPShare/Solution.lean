@@ -1,4 +1,8 @@
-import LPShare.Row
+module
+
+public import LPShare.Row
+
+@[expose] public section
 
 /-!
 # Allocation at all scales
@@ -50,7 +54,7 @@ theorem descend_insert (G : GeoCert s R m L) (hu : ∀ v ∈ u, w < v) :
     rcases mem_insert.mp hx with rfl|hx
     · exact le_rfl
     exact (hu _ hx).le
-  rw [descend, dif_pos h]
+  rw [descend, dite_eq_left h]
   simp only [hm,erase_insert hwu]
 
 theorem step_ok (P : Stage G a u) (hw : w ∈ scales L) (hu : ∀ x ∈ u, w < x) :

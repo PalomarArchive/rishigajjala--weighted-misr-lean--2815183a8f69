@@ -1,4 +1,8 @@
-import MWISR.GeoLabels
+module
+
+public import MWISR.GeoLabels
+
+@[expose] public section
 
 /-!
 Each rectangle is removed at its largest passing scale, or at scale one.

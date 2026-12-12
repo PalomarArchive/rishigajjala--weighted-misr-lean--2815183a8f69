@@ -1,4 +1,8 @@
-import Layer.Solution
+module
+
+public import Layer.Solution
+
+@[expose] public section
 
 /-! Explicit bounds on finite enumerations and on all calls to the
 supplied short-list routine. -/
@@ -43,7 +47,7 @@ theorem combinations_card {α : Type*} (S : Finset α) (L : α → Finset IDs) {
   apply card_image_le.trans
   rw [Fintype.card_piFinset]
   calc
-    _ ≤ ∏ _ : ↥S, m := prod_le_prod' (fun x _ => h x.val)
+    _ ≤ ∏ _ : ↥S, m := prod_le_prod (fun x _ => h x.val)
     _ = _ := by simp
 
 theorem records_card (a : A.OK) (sol : A.Solves θ f) (k : ℕ) (s : State) (X : IDs) :
